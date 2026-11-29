@@ -3,6 +3,19 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.2.14</title>
+            <pubDate>Sun, 29 Nov 2026 22:44:49 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>107</sparkle:version>
+            <sparkle:shortVersionString>1.2.14</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Deadline reminders now recognise more ways of naming a day: countdowns like “3 days left”, the end of a month, and German.
+- On-device sorting no longer spends time looking for deadlines; Private Cloud Compute still finds them.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.14/Karui-1.2.14-mac.zip" length="4250430" type="application/octet-stream" sparkle:edSignature="JNZ36BI/EimP3OCTj3mnfAC3Z9EDR4uAVG6gpBlAONPTAZnHk2w5JQ8NZh1N6n9Gh/7k21zvCvpPGDFxXsFYBA=="/>
+        </item>
+        <item>
             <title>1.2.13</title>
             <pubDate>Sun, 29 Nov 2026 13:20:00 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[- Ready for Expecting, coming in the next Karui for iPhone update: tell Karui what you’re waiting for, such as a delivery or a call, and this Mac sorts the matching notification as Important too. Nothing changes on the Mac until then.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.12/Karui-1.2.12-mac.zip" length="4246143" type="application/octet-stream" sparkle:edSignature="HACyFKoz+792EdxS48TGmXIBEBv6YcriZRmxS+SR6DyQrGLV9rDZr0HcMN0hbBj403Z+lg2OXZX7anfF4SPXCA=="/>
-        </item>
-        <item>
-            <title>1.2.11</title>
-            <pubDate>Fri, 27 Nov 2026 17:49:38 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>104</sparkle:version>
-            <sparkle:shortVersionString>1.2.11</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- When an app sends a notification identical to an earlier one, such as a second “Verify your email”, Karui for Mac no longer treats the new one as already read. Reading it on the Mac now clears the alert on your iPhone, and the link opens the new email.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.11/Karui-1.2.11-mac.zip" length="4167383" type="application/octet-stream" sparkle:edSignature="L9utrpQ6LE6bLAlb5ZiXp8/TmwleWuDXzyrMAdd40iqB+IfrlVqyXW2ugleMniiH3brcTpkLxsHskrzNxltxBA=="/>
         </item>
     </channel>
 </rss>

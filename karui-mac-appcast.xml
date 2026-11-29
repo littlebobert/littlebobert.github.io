@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.2.13</title>
+            <pubDate>Sun, 29 Nov 2026 13:20:00 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>106</sparkle:version>
+            <sparkle:shortVersionString>1.2.13</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Expecting no longer marks unrelated notifications Important. Karui for Mac now asks Apple Intelligence about what you’re waiting for on its own, and an item that names an app, such as “a Reddit reply”, only matches notifications from or about that app.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.13/Karui-1.2.13-mac.zip" length="4238275" type="application/octet-stream" sparkle:edSignature="4Y+Umq1m1GoCD8biJbxNxXAeulQmTAywg/zb5R1ozaXEDcJtXVPFr/2udmIz4JhErh0NY9AiDLhX+2R1dWRXDg=="/>
+        </item>
+        <item>
             <title>1.2.12</title>
             <pubDate>Fri, 27 Nov 2026 17:55:29 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,18 +37,6 @@
             <description sparkle:format="markdown"><![CDATA[- When an app sends a notification identical to an earlier one, such as a second “Verify your email”, Karui for Mac no longer treats the new one as already read. Reading it on the Mac now clears the alert on your iPhone, and the link opens the new email.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.11/Karui-1.2.11-mac.zip" length="4167383" type="application/octet-stream" sparkle:edSignature="L9utrpQ6LE6bLAlb5ZiXp8/TmwleWuDXzyrMAdd40iqB+IfrlVqyXW2ugleMniiH3brcTpkLxsHskrzNxltxBA=="/>
-        </item>
-        <item>
-            <title>1.2.10</title>
-            <pubDate>Fri, 27 Nov 2026 03:33:20 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>103</sparkle:version>
-            <sparkle:shortVersionString>1.2.10</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Nothing changes on the Mac. This update carries Auto Reply changes for Karui for iPhone: a new icon for the custom message, and the meeting reply now ends “will reply after.”
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.10/Karui-1.2.10-mac.zip" length="4165441" type="application/octet-stream" sparkle:edSignature="OQ9DPi+nizBslnmc1jkFRGb5ZUKSm0YM0+Pt1CzDyaEEoSiKS2WjJl4PQGPftjezkMSuGGRt/+nIYqBYt+8WDw=="/>
         </item>
     </channel>
 </rss>

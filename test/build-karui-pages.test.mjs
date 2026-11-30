@@ -174,7 +174,7 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
 
   assert.match(specsPage, /<h1[^>]*>Tech Specs<\/h1>/);
   assert.match(technotesPage, /<h1[^>]*>Technical Notes<\/h1>/);
-  assert.match(kn001Page, /<h1[^>]*>KN001: Apple’s On-Device Model Refuses About Half of Karui’s Background Requests<\/h1>/);
+  assert.match(kn001Page, /<h1[^>]*>KN001: Apple’s On-Device Model Refuses Most of Karui’s Background Requests Unless the iPhone Is Plugged In<\/h1>/);
   assert.match(kn001Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn001">/);
   assert.match(kn001Page, /src="\/assets\/karui-icon-sketch\.jpg\?v=\d+"/);
   assert.match(technotesPage, /href="\/technotes\/kn001"/);

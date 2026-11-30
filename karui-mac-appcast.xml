@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.2.16</title>
+            <pubDate>Mon, 30 Nov 2026 15:31:58 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>109</sparkle:version>
+            <sparkle:shortVersionString>1.2.16</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- A hidden setting for trying a quicker on-device sort on this Mac. Nothing changes unless you set it.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.16/Karui-1.2.16-mac.zip" length="4255847" type="application/octet-stream" sparkle:edSignature="Kv+XEArCSx+DIsb0oufeywaOQcTzm4Pz9/ZviCj2tEUMD+hYGyv2Ype8rf7pM+ExJwXCUv8ShT84gdjBa8fADg=="/>
+        </item>
+        <item>
             <title>1.2.15</title>
             <pubDate>Mon, 30 Nov 2026 15:10:49 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -26,18 +38,6 @@
 - On-device sorting no longer spends time looking for deadlines; Private Cloud Compute still finds them.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.14/Karui-1.2.14-mac.zip" length="4250430" type="application/octet-stream" sparkle:edSignature="JNZ36BI/EimP3OCTj3mnfAC3Z9EDR4uAVG6gpBlAONPTAZnHk2w5JQ8NZh1N6n9Gh/7k21zvCvpPGDFxXsFYBA=="/>
-        </item>
-        <item>
-            <title>1.2.13</title>
-            <pubDate>Sun, 29 Nov 2026 13:20:00 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>106</sparkle:version>
-            <sparkle:shortVersionString>1.2.13</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Expecting no longer marks unrelated notifications Important. Karui for Mac now asks Apple Intelligence about what you’re waiting for on its own, and an item that names an app, such as “a Reddit reply”, only matches notifications from or about that app.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.13/Karui-1.2.13-mac.zip" length="4238275" type="application/octet-stream" sparkle:edSignature="4Y+Umq1m1GoCD8biJbxNxXAeulQmTAywg/zb5R1ozaXEDcJtXVPFr/2udmIz4JhErh0NY9AiDLhX+2R1dWRXDg=="/>
         </item>
     </channel>
 </rss>

@@ -100,6 +100,11 @@ gemma = model("gemma", "Gemma 4 E2B", "Gemma", "4.6 billion", "46億",
               ("kn008-gemma-e2b-old", "kn008-gemma-e2b-new"), ("kn009-gemma-3-runs-old", "kn009-gemma-3-runs-new"))
 MODELS = [apple, qwen, gemma]
 THREE_RUNS = qwen["runs"] == 3 and gemma["runs"] == 3
+# Which of the two are still on one run, for the lines that say the note isn't final.
+ONCE = [m for m in (qwen, gemma) if m["runs"] != 3]
+BOTH_ONCE = len(ONCE) == 2
+ONCE_NAME = "Qwen and Gemma" if BOTH_ONCE else (ONCE[0]["short"] if ONCE else "")
+ONCE_NAME_JA = "QwenとGemma" if BOTH_ONCE else ONCE_NAME
 
 for m in MODELS:
     l, y = m["long"], m["yesno"]
@@ -229,24 +234,24 @@ lede = section(
       "AppleのオンデバイスFoundation Modelを、開発者がアプリに同梱しそうな同等のオンデバイスモデル2つ、Qwen 3.5 4BとGemma 4 E2Bと比べました。通知もプロンプトも同じです。どちらもより正確ではなく、重要な通知を最も多く拾えたのはAppleのモデルでした。"),
     mixed(("Why would anyone bundle a third-party model when Apple’s on-device one ships on all the latest devices running iOS 27? Because ",
            "iOS 27を搭載した最新のデバイスにはどれもAppleのオンデバイスモデルが入っているのに、なぜサードパーティのモデルを同梱するのでしょうか。それは、"),
-          f'<a href="karui-technote-kn001.html" {label("iOS refuses about half of Karui’s background requests to Apple’s model", "iOSがAppleのモデルへのKaruiのバックグラウンドリクエストの約半分を拒否し")}>iOS refuses about half of Karui’s background requests to Apple’s model</a>',
+          f'<a href="karui-technote-kn001.html" {label("iOS can refuse background requests to Apple’s model", "iOSがAppleのモデルへのバックグラウンドリクエストを拒否することがあり")}>iOS can refuse background requests to Apple’s model</a>',
           (", and a model an app brings itself isn’t rate limited.", "、アプリが自分で用意したモデルにはレート制限がかからないからです。")),
     p("830 notifications · Run on macOS 27.3 · November 30, 2026", "830件の通知 · macOS 27.3で実行 · 2026年11月30日", "karui-note-meta"),
     # Until Qwen and Gemma have their three runs, the note says it isn't final.
     *([] if THREE_RUNS else [p(
-        "Preliminary: Qwen and Gemma have answered each notification once so far. Two more runs of each are under way, and I’ll update the figures when they finish.",
-        "暫定版です。QwenとGemmaは、まだ各通知に1回ずつしか答えていません。それぞれあと2回の実行が進行中で、終わり次第、数値を更新します。",
+        f"Preliminary: {ONCE_NAME} {'have' if BOTH_ONCE else 'has'} only run the benchmark once so far. Two more runs {'of each ' if BOTH_ONCE else ''}are under way, and I’ll update the figures when they finish.",
+        f"暫定版です。{ONCE_NAME_JA}は、まだベンチマークを1回しか実行していません。{'それぞれ' if BOTH_ONCE else ''}あと2回の実行が進行中で、終わり次第、数値を更新します。",
         "karui-quote")]),
 )
 
 l_apple, l_qwen, l_gemma = apple["long"], qwen["long"], gemma["long"]
 results = [
     "      " + el("h2", "Results", "結果"),
-    mixed(("Each model sorted every notification twice: with Karui’s long on-device prompt, and with the single yes/no question from ",
-           "どのモデルにも、すべての通知を2通りに仕分けさせました。Karuiのオンデバイス用の長いプロンプトと、"),
+    mixed(("Each model categorized every notification twice: with Karui’s long on-device prompt, and with the single yes/no question from ",
+           "どのモデルにも、すべての通知を2通りに分類させました。Karuiのオンデバイス用の長いプロンプトと、"),
           link("karui-technote-kn008.html", "KN008"),
-          (". Important notifications interrupt me, so that is what I compare. The charts start on the long prompt.",
-           "の「はい／いいえ」の質問1つです。重要な通知は私の手を止めるので、そこを比べます。グラフは最初、長いプロンプトの結果を表示しています。")),
+          (". Notifications marked as important interrupt me, so that is what I measure. The charts start on the long prompt.",
+           "の「はい／いいえ」の質問1つです。重要とされた通知は私の手を止めるので、そこを測ります。グラフは最初、長いプロンプトの結果を表示しています。")),
     '      <p class="karui-prompt-switch" role="group" aria-label="Prompt">' + span("Asked with ", "質問の方法：")
     + '<button type="button" data-prompt="long" aria-pressed="true" ' + label("long prompt", "長いプロンプト") + '>long prompt</button>'
     + '<span class="footer-separator" aria-hidden="true">|</span>'
@@ -287,8 +292,8 @@ transfer = [
       f"Appleのモデルはほとんど変わらず、Qwenはより多く拾うようになり、Gemmaは大事な通知のほとんどを見逃すようになりました。その結果、重要な通知でのAppleのモデルのリードは、長いプロンプトのときより、はい／いいえの質問のときのほうが大きくなります。速度はどれも上がり、AppleのモデルとQwenは約6倍、Gemmaは3倍弱でした。アプリが用意するモデルには、Karuiのプロンプトをそのまま使うのではなく、そのモデル用の文面と、そのモデルでのテストが必要です。"),
 ]
 
-runs_en = "Every model answered each notification three times, and the figures use the majority." if THREE_RUNS else "Apple’s model answered each notification three times, and its figures use the majority. Qwen and Gemma answered once."
-runs_ja = "どのモデルも各通知に3回ずつ答え、数値にはその多数決を使っています。" if THREE_RUNS else "Appleのモデルは各通知に3回ずつ答え、数値にはその多数決を使っています。QwenとGemmaは1回ずつです。"
+runs_en = "Every model answered each notification three times, and the figures use the majority." if THREE_RUNS else ("Apple’s model answered each notification three times, and its figures use the majority. Qwen and Gemma answered once." if BOTH_ONCE else f"Apple’s model and {'Gemma' if ONCE_NAME == 'Qwen' else 'Qwen'} answered each notification three times, and their figures use the majority. {ONCE_NAME} answered once.")
+runs_ja = "どのモデルも各通知に3回ずつ答え、数値にはその多数決を使っています。" if THREE_RUNS else ("Appleのモデルは各通知に3回ずつ答え、数値にはその多数決を使っています。QwenとGemmaは1回ずつです。" if BOTH_ONCE else f"Appleのモデルと{'Gemma' if ONCE_NAME == 'Qwen' else 'Qwen'}は各通知に3回ずつ答え、数値にはその多数決を使っています。{ONCE_NAME}は1回だけです。")
 
 how = [
     "      " + el("h2", "How it works", "測定方法"),

@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.2.15</title>
+            <pubDate>Mon, 30 Nov 2026 15:10:49 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>108</sparkle:version>
+            <sparkle:shortVersionString>1.2.15</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Groundwork for a quicker on-device sort on iPhone. Nothing changes on your Mac.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.15/Karui-1.2.15-mac.zip" length="4255394" type="application/octet-stream" sparkle:edSignature="4TEeom75yelnOnppicWJIjwxFd86024loabK8HSIEBfEtH6PG9ZW8z0ph2V38LNPxkbEm6z6J4I1xfqHdFOyDw=="/>
+        </item>
+        <item>
             <title>1.2.14</title>
             <pubDate>Sun, 29 Nov 2026 22:44:49 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -26,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[- Expecting no longer marks unrelated notifications Important. Karui for Mac now asks Apple Intelligence about what you’re waiting for on its own, and an item that names an app, such as “a Reddit reply”, only matches notifications from or about that app.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.13/Karui-1.2.13-mac.zip" length="4238275" type="application/octet-stream" sparkle:edSignature="4Y+Umq1m1GoCD8biJbxNxXAeulQmTAywg/zb5R1ozaXEDcJtXVPFr/2udmIz4JhErh0NY9AiDLhX+2R1dWRXDg=="/>
-        </item>
-        <item>
-            <title>1.2.12</title>
-            <pubDate>Fri, 27 Nov 2026 17:55:29 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>105</sparkle:version>
-            <sparkle:shortVersionString>1.2.12</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Ready for Expecting, coming in the next Karui for iPhone update: tell Karui what you’re waiting for, such as a delivery or a call, and this Mac sorts the matching notification as Important too. Nothing changes on the Mac until then.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.12/Karui-1.2.12-mac.zip" length="4246143" type="application/octet-stream" sparkle:edSignature="HACyFKoz+792EdxS48TGmXIBEBv6YcriZRmxS+SR6DyQrGLV9rDZr0HcMN0hbBj403Z+lg2OXZX7anfF4SPXCA=="/>
         </item>
     </channel>
 </rss>

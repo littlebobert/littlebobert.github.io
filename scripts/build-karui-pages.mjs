@@ -18,6 +18,8 @@ const kn004Directory = path.join(technotesDirectory, 'kn004');
 const kn005Directory = path.join(technotesDirectory, 'kn005');
 const kn006Directory = path.join(technotesDirectory, 'kn006');
 const kn007Directory = path.join(technotesDirectory, 'kn007');
+const kn008Directory = path.join(technotesDirectory, 'kn008');
+const kn009Directory = path.join(technotesDirectory, 'kn009');
 const lightningTalkDirectory = path.join(technotesDirectory, 'lightning-talk');
 
 const siteFiles = [
@@ -86,6 +88,8 @@ await Promise.all([
   mkdir(kn005Directory, { recursive: true }),
   mkdir(kn006Directory, { recursive: true }),
   mkdir(kn007Directory, { recursive: true }),
+  mkdir(kn008Directory, { recursive: true }),
+  mkdir(kn009Directory, { recursive: true }),
   mkdir(lightningTalkDirectory, { recursive: true }),
   mkdir(path.join(outputDirectory, 'guides', 'unwanted-notifications'), { recursive: true }),
   mkdir(path.join(outputDirectory, 'guides', 'unsent-messages'), { recursive: true }),
@@ -143,6 +147,8 @@ function createDeployedPage(source) {
     .replaceAll('href="karui-technote-kn005.html"', 'href="/technotes/kn005"')
     .replaceAll('href="karui-technote-kn006.html"', 'href="/technotes/kn006"')
     .replaceAll('href="karui-technote-kn007.html"', 'href="/technotes/kn007"')
+    .replaceAll('href="karui-technote-kn008.html"', 'href="/technotes/kn008"')
+    .replaceAll('href="karui-technote-kn009.html"', 'href="/technotes/kn009"')
     .replaceAll('href="karui-lightning-talk.html"', 'href="/technotes/lightning-talk"')
     .replaceAll('href="karui-guides.html"', 'href="/guides"')
     .replaceAll('href="karui-guide-unwanted-notifications.html"', 'href="/guides/unwanted-notifications"')
@@ -198,6 +204,8 @@ const technicalPages = [
   ['karui-technote-kn005.html', ['technotes/kn005.html', 'technotes/kn005/index.html']],
   ['karui-technote-kn006.html', ['technotes/kn006.html', 'technotes/kn006/index.html']],
   ['karui-technote-kn007.html', ['technotes/kn007.html', 'technotes/kn007/index.html']],
+  ['karui-technote-kn008.html', ['technotes/kn008.html', 'technotes/kn008/index.html']],
+  ['karui-technote-kn009.html', ['technotes/kn009.html', 'technotes/kn009/index.html']],
   ['karui-lightning-talk.html', ['technotes/lightning-talk.html', 'technotes/lightning-talk/index.html']],
   // Guides: answers to questions people ask about iPhone notifications.
   ['karui-guides.html', ['guides.html', 'guides/index.html']],
@@ -364,6 +372,8 @@ const sitemapRoutes = [
   'technotes/kn005',
   'technotes/kn006',
   'technotes/kn007',
+  'technotes/kn008',
+  'technotes/kn009',
   'technotes/lightning-talk',
   'guides',
   'guides/unwanted-notifications',

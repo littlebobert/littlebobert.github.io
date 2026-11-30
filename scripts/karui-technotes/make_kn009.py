@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""Writes karui-technote-kn009.html from the eval reports, in the other notes' markup.
+
+Run again when a report changes: every figure in the note is computed here. Qwen's and
+Gemma's three-run reports are used once both of a model's sets have them.
+"""
+import html
+import json
+import math
+import os
+import re
+import sys
+
+SITE = sys.argv[1]
+HOME = os.path.expanduser("~")
+REPORTS = HOME + "/Library/Application Support/Karui/Grading/eval-reports"
+
+TITLE_EN = "KN009: Apple’s On-Device Model Matches Larger Open Models at Categorizing Notifications"
+TITLE_JA = "KN009：通知の分類で、Appleのオンデバイスモデルは、より大きなオープンモデルに並ぶ"
+DESC_EN = "Qwen 3.5 4B and Gemma 4 E2B, on the same 830 hand-graded notifications and with Karui’s own prompt, were no more accurate than Apple’s on-device model, which caught the most Important notifications."
+DESC_JA = "Qwen 3.5 4BとGemma 4 E2Bを、手作業で採点した同じ830件の通知とKaruiのプロンプトで試しました。どちらもAppleのオンデバイスモデルより正確ではなく、重要な通知を最も多く拾えたのはAppleのモデルでした。"
+
+
+# ---------------------------------------------------------------- figures
+
+def exists(report):
+    return os.path.exists(f"{REPORTS}/{report}/results.jsonl")
+
+
+def load(reports, variant):
+    rows = []
+    for report in reports:
+        rows += [row for row in (json.loads(line) for line in open(f"{REPORTS}/{report}/results.jsonl", encoding="utf-8")) if row["variant"] == variant]
+    return rows
+
+
+def latency(report, variant):
+    lines = open(f"{REPORTS}/{report}/report.md", encoding="utf-8").read().split("\n")
+    names = [cell.strip() for cell in next(line for line in lines if line.startswith("| | ")).strip("|").split("|")][1:]
+    cells = [cell.strip() for cell in next(line for line in lines if line.startswith("| Latency")).strip("|").split("|")][1:]
+    return float(cells[names.index(variant)].split(" s")[0])
+
+
+class Score:
+    def __init__(self, rows):
+        self.rows = rows
+        self.labels = [row["label"] for row in rows]
+        self.answers = [row.get("majority") for row in rows]
+        self.n = len(rows)
+        important = [i for i in range(self.n) if self.labels[i] == "notifyNow"]
+        others = [i for i in range(self.n) if self.labels[i] != "notifyNow"]
+        self.important, self.others = len(important), len(others)
+        self.caught = sum(self.answers[i] == "notifyNow" for i in important)
+        self.alarms = sum(self.answers[i] == "notifyNow" for i in others)
+        self.right = sum((self.answers[i] == "notifyNow") == (self.labels[i] == "notifyNow") for i in range(self.n))
+        self.unanswered = sum(answer is None for answer in self.answers)
+        # Runs that gave no answer at all, such as a timeout.
+        self.timeouts = sum(sum(1 for answer in row["answers"] if answer.startswith("[no decision")) for row in rows)
+        self.asked = sum(len(row["answers"]) for row in rows)
+
+    def says_important(self, i):
+        return self.answers[i] == "notifyNow"
+
+
+def paired_p(a, b, among=lambda label: True):
+    ok = lambda score, i: score.says_important(i) == (score.labels[i] == "notifyNow")
+    indexes = [i for i in range(a.n) if among(a.labels[i])]
+    x = sum(ok(a, i) and not ok(b, i) for i in indexes)
+    y = sum(ok(b, i) and not ok(a, i) for i in indexes)
+    total, low = x + y, min(x, y)
+    return min(1.0, 2 * sum(math.comb(total, k) for k in range(low + 1)) / 2 ** total) if total else 1.0
+
+
+def p_text(p):
+    if p < 0.001:
+        return "p < 0.001"
+    return f"p ≈ {p:.2f}" if p >= 0.01 else f"p ≈ {p:.3f}"
+
+
+def pct(part, whole, digits=0):
+    return f"{100 * part / whole:.{digits}f}%"
+
+
+def model(key, name, short, parameters_en, parameters_ja, single, triple):
+    reports = triple if all(exists(report) for report in triple) else single
+    return {
+        "key": key, "name": name, "name_ja": "Appleオンデバイス" if key == "apple" else name, "short": short, "parameters_en": parameters_en, "parameters_ja": parameters_ja,
+        "runs": 3 if reports is triple else 1,
+        "long": Score(load(reports, "on-device")), "yesno": Score(load(reports, "interrupt")),
+        "seconds_long": latency(reports[1], "on-device"), "seconds_yesno": latency(reports[1], "interrupt"),
+    }
+
+
+apple = model("apple", "Apple on-device", "Apple", "about 3 billion", "約30億",
+              ("kn008-apple-3-runs-old", "kn008-apple-3-runs-new"), ("kn008-apple-3-runs-old", "kn008-apple-3-runs-new"))
+apple["runs"] = 3
+qwen = model("qwen", "Qwen 3.5 4B", "Qwen", "4.2 billion", "42億",
+             ("kn008-qwen-old", "kn008-qwen-new"), ("kn009-qwen-3-runs-old", "kn009-qwen-3-runs-new"))
+gemma = model("gemma", "Gemma 4 E2B", "Gemma", "4.6 billion", "46億",
+              ("kn008-gemma-e2b-old", "kn008-gemma-e2b-new"), ("kn009-gemma-3-runs-old", "kn009-gemma-3-runs-new"))
+MODELS = [apple, qwen, gemma]
+THREE_RUNS = qwen["runs"] == 3 and gemma["runs"] == 3
+
+for m in MODELS:
+    l, y = m["long"], m["yesno"]
+    print(f"{m['name']} ({m['runs']} runs): long {l.caught}/{l.important} {l.alarms}/{l.others} {pct(l.right, l.n, 1)} {m['seconds_long']}s, timeouts {l.timeouts}/{l.asked}; yes/no {y.caught} {y.alarms} {pct(y.right, y.n, 1)} {m['seconds_yesno']}s, timeouts {y.timeouts}")
+
+overall_ps = [paired_p(a["long"], b["long"]) for a, b in ((apple, qwen), (apple, gemma), (qwen, gemma))]
+caught_gemma = paired_p(apple["long"], gemma["long"], lambda label: label == "notifyNow")
+print("overall p:", [round(p, 3) for p in overall_ps], "| caught, Apple vs Gemma:", round(caught_gemma, 5))
+
+
+# ---------------------------------------------------------------- markup
+
+def esc(text):
+    return html.escape(text, quote=True)
+
+
+def label(en, ja):
+    return f'data-label-en="{esc(en)}" data-label-ja="{esc(ja)}"'
+
+
+def el(tag, en, ja, cls=None):
+    cls = f' class="{cls}"' if cls else ""
+    return f"<{tag}{cls} {label(en, ja)}>{esc(en)}</{tag}>"
+
+
+def p(en, ja, cls=None):
+    return "      " + el("p", en, ja, cls)
+
+
+def span(en, ja):
+    return el("span", en, ja)
+
+
+def link(href, text):
+    return f'<a href="{href}" {label(text, text)}>{esc(text)}</a>'
+
+
+def mixed(*parts):
+    """A paragraph of text and links: (en, ja) pairs and ready-made links."""
+    return "      <p>" + "".join(part if isinstance(part, str) else span(*part) for part in parts) + "</p>"
+
+
+def section(*lines):
+    return '    <section class="karui-section">\n' + "\n".join(lines) + "\n    </section>"
+
+
+def li(en, ja):
+    return el("li", en, ja)
+
+
+def bullets(*items):
+    return "      <ul>" + "".join(item if item.startswith("<li") else f"<li>{item}</li>" for item in items) + "</ul>"
+
+
+PROMPTS = ("long", "yesno")
+
+
+def chart(title_en, title_ja, part, whole, lower_wins=False, among=lambda label: True):
+    """A bar per model, drawn for the long prompt and carrying the yes/no question's
+    figures too, for the switch above the charts. Green only where the lead is clear."""
+    winners = {}
+    for prompt in PROMPTS:
+        ranked = sorted(MODELS, key=lambda m: part(m[prompt]) / whole(m[prompt]), reverse=not lower_wins)
+        winners[prompt] = ranked[0]["key"] if paired_p(ranked[0][prompt], ranked[1][prompt], among) < 0.05 else None
+    out = f'      <figure class="karui-chart">{el("p", title_en, title_ja, "karui-chart-title")}<div class="karui-bars-pair">'
+    for m in MODELS:
+        figures = {prompt: (part(m[prompt]), whole(m[prompt])) for prompt in PROMPTS}
+        fraction = {prompt: a / b for prompt, (a, b) in figures.items()}
+        value = {prompt: pct(a, b) for prompt, (a, b) in figures.items()}
+        count_en = {prompt: f" ({a} of {b})" for prompt, (a, b) in figures.items()}
+        count_ja = {prompt: f"（{b}件中{a}件）" for prompt, (a, b) in figures.items()}
+        won = " ".join(prompt for prompt in PROMPTS if winners[prompt] == m["key"])
+
+        def both(en, ja):
+            return " ".join(f'data-en-{prompt}="{esc(en[prompt])}" data-ja-{prompt}="{esc(ja[prompt])}"' for prompt in PROMPTS)
+
+        out += (
+            f'<span class="karui-bar-label">{el("span", m["name"], m["name_ja"], "karui-bar-label-full")}{el("span", m["short"], m["short"], "karui-bar-label-short")}</span>'
+            f'<div class="karui-bar-row"><span class="karui-bar {"karui-winner" if "long" in won.split() else "karui-other"}" data-long="{fraction["long"]:.3f}" data-yesno="{fraction["yesno"]:.3f}" data-win="{won}" style="width: calc((100% - var(--karui-value-room)) * {fraction["long"]:.3f})"></span>'
+            f'<span class="karui-bar-value"><span {label(value["long"], value["long"])} {both(value, value)}>{esc(value["long"])}</span>'
+            f'<span class="karui-bar-count" {label(count_en["long"], count_ja["long"])} {both(count_en, count_ja)}>{esc(count_en["long"])}</span></span></div>'
+        )
+    return out + "</div></figure>"
+
+
+def time_chart():
+    """Median seconds an answer, for both prompts, on one scale so the bars shrink
+    when the switch goes to the yes/no question. No winner is marked: the models run
+    on different software, so each is only comparable with itself."""
+    slowest = max(m[f"seconds_{prompt}"] for m in MODELS for prompt in PROMPTS)
+    out = f'      <figure class="karui-chart">{el("p", "Median time per answer", "回答1件あたりの時間（中央値）", "karui-chart-title")}<div class="karui-bars-pair">'
+    for m in MODELS:
+        seconds = {prompt: m[f"seconds_{prompt}"] for prompt in PROMPTS}
+        text_en = {prompt: f"{seconds[prompt]:.1f} s" for prompt in PROMPTS}
+        text_ja = {prompt: f"{seconds[prompt]:.1f}秒" for prompt in PROMPTS}
+        both = " ".join(f'data-en-{prompt}="{esc(text_en[prompt])}" data-ja-{prompt}="{esc(text_ja[prompt])}"' for prompt in PROMPTS)
+        out += (
+            f'<span class="karui-bar-label">{el("span", m["name"], m["name_ja"], "karui-bar-label-full")}{el("span", m["short"], m["short"], "karui-bar-label-short")}</span>'
+            f'<div class="karui-bar-row"><span class="karui-bar karui-other" data-long="{seconds["long"] / slowest:.3f}" data-yesno="{seconds["yesno"] / slowest:.3f}" data-win="" style="width: calc((100% - var(--karui-value-room)) * {seconds["long"] / slowest:.3f})"></span>'
+            f'<span class="karui-bar-value"><span {label(text_en["long"], text_ja["long"])} {both}>{esc(text_en["long"])}</span></span></div>'
+        )
+    return out + "</div></figure>"
+
+
+def table(head, rows):
+    out = '      <table class="karui-table"><thead><tr>' + "".join(el("th", en, ja) for en, ja in head) + "</tr></thead><tbody>"
+    for row in rows:
+        out += "<tr>" + "".join(el("td", en, ja) for en, ja in row) + "</tr>"
+    return out + "</tbody></table>"
+
+
+same = lambda text: (text, text)
+
+
+def ran_out_en(count):
+    return "never ran out" if count == 0 else f"ran out {count} time{'' if count == 1 else 's'}"
+
+
+def ran_out_ja(count):
+    return "間に合わなかった答えはありません" if count == 0 else f"間に合わなかったのは{count}件"
+share = lambda score: pct(score.caught, score.important)
+alarms = lambda score: pct(score.alarms, score.others)
+overall = lambda score: pct(score.right, score.n, 1)
+
+lede = section(
+    p("I benchmarked Apple’s on-device Foundation Model versus two other comparable on-device models that a developer might bundle, Qwen 3.5 4B and Gemma 4 E2B, on the same notifications and with the same prompt. Neither was more accurate, and Apple’s caught the most Important notifications.",
+      "AppleのオンデバイスFoundation Modelを、開発者がアプリに同梱しそうな同等のオンデバイスモデル2つ、Qwen 3.5 4BとGemma 4 E2Bと比べました。通知もプロンプトも同じです。どちらもより正確ではなく、重要な通知を最も多く拾えたのはAppleのモデルでした。"),
+    mixed(("Why would anyone bundle a third-party model when Apple’s on-device one ships on all the latest devices running iOS 27? Because ",
+           "iOS 27を搭載した最新のデバイスにはどれもAppleのオンデバイスモデルが入っているのに、なぜサードパーティのモデルを同梱するのでしょうか。それは、"),
+          f'<a href="karui-technote-kn001.html" {label("iOS refuses about half of Karui’s background requests to Apple’s model", "iOSがAppleのモデルへのKaruiのバックグラウンドリクエストの約半分を拒否し")}>iOS refuses about half of Karui’s background requests to Apple’s model</a>',
+          (", and a model an app brings itself isn’t rate limited.", "、アプリが自分で用意したモデルにはレート制限がかからないからです。")),
+    p("830 notifications · Run on macOS 27.3 · November 30, 2026", "830件の通知 · macOS 27.3で実行 · 2026年11月30日", "karui-note-meta"),
+    # Until Qwen and Gemma have their three runs, the note says it isn't final.
+    *([] if THREE_RUNS else [p(
+        "Preliminary: Qwen and Gemma have answered each notification once so far. Two more runs of each are under way, and I’ll update the figures when they finish.",
+        "暫定版です。QwenとGemmaは、まだ各通知に1回ずつしか答えていません。それぞれあと2回の実行が進行中で、終わり次第、数値を更新します。",
+        "karui-quote")]),
+)
+
+l_apple, l_qwen, l_gemma = apple["long"], qwen["long"], gemma["long"]
+results = [
+    "      " + el("h2", "Results", "結果"),
+    mixed(("Each model sorted every notification twice: with Karui’s long on-device prompt, and with the single yes/no question from ",
+           "どのモデルにも、すべての通知を2通りに仕分けさせました。Karuiのオンデバイス用の長いプロンプトと、"),
+          link("karui-technote-kn008.html", "KN008"),
+          (". Important notifications interrupt me, so that is what I compare. The charts start on the long prompt.",
+           "の「はい／いいえ」の質問1つです。重要な通知は私の手を止めるので、そこを比べます。グラフは最初、長いプロンプトの結果を表示しています。")),
+    '      <p class="karui-prompt-switch" role="group" aria-label="Prompt">' + span("Asked with ", "質問の方法：")
+    + '<button type="button" data-prompt="long" aria-pressed="true" ' + label("long prompt", "長いプロンプト") + '>long prompt</button>'
+    + '<span class="footer-separator" aria-hidden="true">|</span>'
+    + '<button type="button" data-prompt="yesno" aria-pressed="false" ' + label("yes/no question", "はい／いいえの質問") + '>yes/no question</button></p>',
+    '      <p class="karui-legend"><span><span class="karui-swatch karui-winner" aria-hidden="true"></span>' + span("Winner, where the lead is clear", "勝者（差がはっきりしている場合）") + "</span></p>",
+    chart("Important notifications caught", "重要な通知を拾えた割合", lambda s: s.caught, lambda s: s.important, among=lambda label: label == "notifyNow"),
+    chart("Notifications incorrectly marked Important", "誤って重要と判定された通知", lambda s: s.alarms, lambda s: s.others, lower_wins=True, among=lambda label: label != "notifyNow"),
+    chart("Overall, Important or not", "全体（重要かどうか）", lambda s: s.right, lambda s: s.n),
+    time_chart(),
+    p("On an M5 Mac. Apple’s model runs through Apple’s own framework and the other two through Ollama, so the times show how each model changes between prompts more than how the models rank.",
+      "M5のMacでの時間です。AppleのモデルはApple自身のフレームワークで、ほかの2つはOllamaで動いているため、この時間はモデル同士の順位よりも、プロンプトによる各モデルの変化を見るためのものです。",
+      "karui-table-note"),
+    p(f"With the long prompt, the three are level overall: {overall(l_apple)} for Apple’s model, {overall(l_qwen)} for Qwen, and {overall(l_gemma)} for Gemma, with no pair clearly apart (exact McNemar p ≥ {min(overall_ps):.2f}).",
+      f"長いプロンプトでは、全体では3つとも並びました。Appleのモデルが{overall(l_apple)}、Qwenが{overall(l_qwen)}、Gemmaが{overall(l_gemma)}で、どの組み合わせにもはっきりした差はありません（正確McNemar検定でp ≥ {min(overall_ps):.2f}）。"),
+    mixed((f"They get there differently. Apple’s model caught {share(l_apple)} of my Important notifications and raised a false alarm on {alarms(l_apple)} of the rest. Gemma caught {share(l_gemma)} with {alarms(l_gemma)}, and Qwen only {share(l_qwen)} with {alarms(l_qwen)}. For a filter, missing what matters is the worse mistake (",
+           f"ただし、そこに至る道筋は違います。Appleのモデルは重要な通知の{share(l_apple)}を拾い、それ以外の{alarms(l_apple)}で誤報を出しました。Gemmaは{share(l_gemma)}を拾って誤報は{alarms(l_gemma)}、Qwenは{share(l_qwen)}しか拾えず誤報は{alarms(l_qwen)}でした。フィルターにとっては、大事なものを見逃すほうが悪い失敗です（"),
+          link("karui-technote-kn006.html", "KN006"),
+          (f"), so of the three I’d still pick Apple’s. Its lead over Gemma on Important notifications is clear ({p_text(caught_gemma)}).",
+           f"）。そのため、3つの中では今もAppleのモデルを選びます。重要な通知については、Gemmaとの差ははっきりしています（{p_text(caught_gemma)}）。")),
+    p(f"Apple’s is also the smallest: {apple['parameters_en']} parameters by Apple’s own description, against {qwen['parameters_en']} for Qwen 3.5 4B and {gemma['parameters_en']} for Gemma 4 E2B, whose name counts the memory it needs, not its size.",
+      f"Appleのモデルは最も小さくもあります。Appleの説明ではパラメータ数は{apple['parameters_ja']}で、Qwen 3.5 4Bは{qwen['parameters_ja']}、Gemma 4 E2Bは{gemma['parameters_ja']}です。Gemmaの名前の「E2B」は、モデルの大きさではなく必要なメモリを表しています。"),
+    p(f"Qwen was slow enough to matter: a median of {qwen['seconds_long']:.1f} seconds an answer on an M5 Mac, and {l_qwen.timeouts} of its {l_qwen.asked} answers ran out of Karui’s 20 seconds. Gemma took {gemma['seconds_long']:.1f} seconds and {ran_out_en(l_gemma.timeouts)}; Apple’s model took {apple['seconds_long']:.1f} and {ran_out_en(l_apple.timeouts)}.",
+      f"Qwenは、無視できないほど遅いモデルでした。M5のMacで回答1件あたり中央値{qwen['seconds_long']:.1f}秒かかり、{l_qwen.asked}件の回答のうち{l_qwen.timeouts}件がKaruiの20秒の制限に間に合いませんでした。Gemmaは{gemma['seconds_long']:.1f}秒で{ran_out_ja(l_gemma.timeouts)}。Appleのモデルは{apple['seconds_long']:.1f}秒で{ran_out_ja(l_apple.timeouts)}です。"),
+]
+
+transfer = [
+    "      " + el("h2", "A prompt doesn’t carry over", "プロンプトはそのまま使い回せない"),
+    mixed(("Karui’s prompts were written against Apple’s model. Swapping the long prompt for one yes/no question (", "KaruiのプロンプトはAppleのモデルに合わせて書いたものです。長いプロンプトを「はい／いいえ」の質問1つに置き換えると（"),
+          link("karui-technote-kn008.html", "KN008"),
+          (") left every model’s overall accuracy where it was, but not what each one caught.", "）、全体の正解率はどのモデルでも変わりませんでしたが、拾える通知は変わりました。")),
+    table(
+        [("Model and prompt", "モデルとプロンプト"), ("Caught", "拾えた"), ("False alarms", "誤報"), ("Overall", "全体")],
+        [row for m in MODELS for row in (
+            [(f"{m['name']}, long prompt", f"{m['name_ja']}、長いプロンプト"), same(share(m["long"])), same(alarms(m["long"])), same(overall(m["long"]))],
+            [(f"{m['name']}, yes/no", f"{m['name_ja']}、はい／いいえ"), same(share(m["yesno"])), same(alarms(m["yesno"])), same(overall(m["yesno"]))],
+        )]),
+    p(f"Apple’s model barely moved, Qwen caught more, and Gemma missed most of what matters, which leaves Apple’s lead on Important notifications wider with the yes/no question than with the long prompt. Each also got faster, Apple’s and Qwen’s by about six times and Gemma’s by under three. A model an app brings needs its own wording and its own test, not Karui’s prompt as it stands.",
+      f"Appleのモデルはほとんど変わらず、Qwenはより多く拾うようになり、Gemmaは大事な通知のほとんどを見逃すようになりました。その結果、重要な通知でのAppleのモデルのリードは、長いプロンプトのときより、はい／いいえの質問のときのほうが大きくなります。速度はどれも上がり、AppleのモデルとQwenは約6倍、Gemmaは3倍弱でした。アプリが用意するモデルには、Karuiのプロンプトをそのまま使うのではなく、そのモデル用の文面と、そのモデルでのテストが必要です。"),
+]
+
+runs_en = "Every model answered each notification three times, and the figures use the majority." if THREE_RUNS else "Apple’s model answered each notification three times, and its figures use the majority. Qwen and Gemma answered once."
+runs_ja = "どのモデルも各通知に3回ずつ答え、数値にはその多数決を使っています。" if THREE_RUNS else "Appleのモデルは各通知に3回ずつ答え、数値にはその多数決を使っています。QwenとGemmaは1回ずつです。"
+
+how = [
+    "      " + el("h2", "How it works", "測定方法"),
+    "      <ul>"
+    + "<li>" + span("The notifications are the same 830 of my own as in ", "通知は、") + link("karui-technote-kn008.html", "KN008")
+    + span(", graded by hand without seeing Karui’s answers; 221 of them are Important.", "と同じ、Karuiの答えを見ずに手作業で採点した自分の通知830件です。そのうち重要は221件です。") + "</li>"
+    + li("Foundation Models lets an app plug in a model of its own, and Karui’s classifier runs on it unchanged: the same instructions, the same prompt, and the same structured answer. Qwen and Gemma ran that way on an M5 Mac through Ollama, in 4-bit builds.",
+         "Foundation Modelsではアプリが独自のモデルを組み込めて、Karuiの分類器はそのまま動きます。指示も、プロンプトも、構造化された答えも同じです。QwenとGemmaは、この方法でM5のMac上のOllama（4ビット版）で動かしました。")
+    + li(runs_en + " An answer that took longer than Karui’s 20 seconds counts as no answer, as it would in the app.",
+         runs_ja + "Karuiの20秒の制限を超えた答えは、アプリと同じく、答えなしとして数えています。")
+    + "</ul>",
+    mixed(("Nothing in this test left my Mac. Karui itself uses only Apple’s on-device model and, with Private Cloud Sorting on, Private Cloud Compute (",
+           "このテストでは、何もMacの外に送っていません。Karui自体が使うのは、Appleのオンデバイスモデルと、Private Cloud分類がオンのときのPrivate Cloud Computeだけです（"),
+          link("karui-technote-kn004.html", "KN004"), (").", "）。")),
+]
+
+caveats = [
+    "      " + el("h2", "Caveats and next", "注意点と今後"),
+    bullets(
+        li("The prompts favor Apple’s model, since that’s the one they were written and adjusted against. With wording of their own, Qwen or Gemma might do better than this.",
+           "プロンプトはAppleのモデルに有利です。そのモデルに合わせて書き、調整してきたものだからです。専用の文面を用意すれば、QwenやGemmaはこれより良い結果になるかもしれません。"),
+        li("Two models, both a little larger than Apple’s. A smaller one would be easier to ship and may be enough for a yes/no question; I haven’t tried one.",
+           "試したのは2つのモデルだけで、どちらもAppleのモデルより少し大きいものです。もっと小さいモデルのほうが同梱しやすく、はい／いいえの質問には十分かもしれませんが、まだ試していません。"),
+        "<li>" + span("This ran on a Mac. On an iPhone, ", "これはMacでの結果です。iPhoneでは、")
+        + f'<a href="https://developer.apple.com/documentation/metal/preparing-your-metal-app-to-run-in-the-background" {label("an app in the background can’t use the GPU", "バックグラウンドのアプリはGPUを使えません")}>an app in the background can’t use the GPU</a>'
+        + span(", which is where models like these usually run. Karui sorts in the background, so a model it brought would have to run on the Neural Engine or the CPU there, and fit the memory an app gets. I haven’t tried either.",
+               "。こうしたモデルは通常GPUで動きます。Karuiはバックグラウンドで仕分けを行うので、同梱したモデルはNeural EngineかCPUで動かし、アプリに与えられるメモリに収める必要があります。どちらもまだ試していません。") + "</li>",
+        li("One grader, me, and of the 830 notifications only 221 are Important, so the share caught could be about 6 points off either way.",
+           "採点者は私1人です。また、830件のうち重要な通知は221件だけなので、重要な通知を拾えた割合は前後6ポイントほどずれる可能性があります。"),
+    ),
+]
+
+# ---------------------------------------------------------------- page, from KN006's frame
+
+frame = open(f"{SITE}/karui-technote-kn006.html", encoding="utf-8").read().split("\n")
+first_section = next(i for i, line in enumerate(frame) if line.strip() == '<section class="karui-section">')
+all_notes = next(i for i, line in enumerate(frame) if "← All Technical Notes" in line)
+assert frame[all_notes - 1].strip() == '<section class="karui-section">'
+head = "\n".join(frame[:first_section])
+tail = "\n".join(frame[all_notes - 1:])
+h1 = re.search(r'<h1 data-label-en="([^"]*)" data-label-ja="([^"]*)"', head)
+description = re.search(r'<meta name="description" content="[^"]*" data-label-en="([^"]*)" data-label-ja="([^"]*)"', head)
+for old, new in ((h1.group(1), esc(TITLE_EN)), (h1.group(2), esc(TITLE_JA)), (description.group(1), esc(DESC_EN)), (description.group(2), esc(DESC_JA))):
+    assert old in head
+    head = head.replace(old, new)
+head = head.replace("technotes/kn006", "technotes/kn009").replace('content="2026-10-29"', 'content="2026-11-30"')
+head = head.replace('data-label-en="KN006"', 'data-label-en="KN009"').replace('data-label-ja="KN006"', 'data-label-ja="KN009"').replace(">KN006</span>", ">KN009</span>")
+assert "KN006" not in head and "kn006" not in head
+
+SWITCH_STYLE = """    /* The prompt switch above the charts, as the changelog's view switch. */
+    .karui-prompt-switch { margin: 8pt 0 2pt !important; color: #555; }
+    .karui-prompt-switch button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+    .karui-prompt-switch button[aria-pressed="true"] { color: #1a211e; font-weight: 600; text-decoration: none; cursor: default; }
+    .karui-prompt-switch .footer-separator { margin: 0 6pt; color: #777; }
+    .karui-bar { transition: width 0.35s ease, background-color 0.35s ease; }
+    @media (prefers-reduced-motion: reduce) { .karui-bar { transition: none; } }
+  </style>"""
+SWITCH_SCRIPT = """  <script>
+    // Each bar carries both prompts' figures; the switch swaps them in place. The
+    // labels are rewritten too, so switching language afterwards keeps the choice.
+    document.querySelectorAll('[data-prompt]').forEach((button) => button.addEventListener('click', () => {
+      const prompt = button.dataset.prompt;
+      const key = prompt === 'long' ? 'Long' : 'Yesno';
+      const japanese = document.documentElement.lang === 'ja';
+      document.querySelectorAll('[data-prompt]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      document.querySelectorAll('.karui-bar[data-long]').forEach((bar) => {
+        const wins = bar.dataset.win.split(' ').includes(prompt);
+        bar.style.width = `calc((100% - var(--karui-value-room)) * ${bar.dataset[prompt]})`;
+        bar.classList.toggle('karui-winner', wins);
+        bar.classList.toggle('karui-other', !wins);
+      });
+      document.querySelectorAll('[data-en-long]').forEach((element) => {
+        element.dataset.labelEn = element.dataset['en' + key];
+        element.dataset.labelJa = element.dataset['ja' + key];
+        element.textContent = japanese ? element.dataset.labelJa : element.dataset.labelEn;
+      });
+    }));
+  </script>
+</body>"""
+assert head.count("  </style>") == 1 and tail.count("</body>") == 1
+head = head.replace("  </style>", SWITCH_STYLE)
+tail = tail.replace("</body>", SWITCH_SCRIPT)
+
+page = "\n".join([head, lede, section(*results), section(*transfer), section(*how), section(*caveats), tail])
+open(f"{SITE}/karui-technote-kn009.html", "w", encoding="utf-8").write(page)
+print("written", len(page), "bytes; three runs for all:", THREE_RUNS)

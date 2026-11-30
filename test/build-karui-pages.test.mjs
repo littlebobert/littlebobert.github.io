@@ -153,7 +153,7 @@ test('publishes llms.txt with links to pages that exist', async () => {
   const llms = await readOutputFile('llms.txt');
   assert.match(llms, /^# Karui\n\n> /);
   const routes = [...llms.matchAll(/\]\(https:\/\/karui\.jp\/([a-z0-9/-]*)\)/g)].map((match) => match[1]);
-  assert.deepEqual(routes, ['guides/unwanted-notifications', 'guides/unsent-messages', 'specs', 'technotes/kn001', 'technotes/kn002', 'technotes/kn004', 'technotes/kn005', 'technotes/kn006', 'technotes/kn007', '', 'changelog', 'support', 'known-issues', 'privacy', 'technotes', 'guides', 'acknowledgements']);
+  assert.deepEqual(routes, ['guides/unwanted-notifications', 'guides/unsent-messages', 'specs', 'technotes/kn001', 'technotes/kn002', 'technotes/kn004', 'technotes/kn005', 'technotes/kn006', 'technotes/kn007', 'technotes/kn008', 'technotes/kn009', '', 'changelog', 'support', 'known-issues', 'privacy', 'technotes', 'guides', 'acknowledgements']);
   for (const route of routes) {
     await readOutputFile(route ? `${route}/index.html` : 'index.html');
   }
@@ -169,34 +169,45 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
   const kn005Page = await readOutputFile('technotes/kn005/index.html');
   const kn006Page = await readOutputFile('technotes/kn006/index.html');
   const kn007Page = await readOutputFile('technotes/kn007/index.html');
+  const kn008Page = await readOutputFile('technotes/kn008/index.html');
+  const kn009Page = await readOutputFile('technotes/kn009/index.html');
 
   assert.match(specsPage, /<h1[^>]*>Tech Specs<\/h1>/);
   assert.match(technotesPage, /<h1[^>]*>Technical Notes<\/h1>/);
-  assert.match(kn001Page, /<h1[^>]*>KN001: Measuring the Background Rate Limit of Apple’s On-Device Foundation Model<\/h1>/);
+  assert.match(kn001Page, /<h1[^>]*>KN001: Apple’s On-Device Model Refuses About Half of an App’s Background Requests<\/h1>/);
   assert.match(kn001Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn001">/);
   assert.match(kn001Page, /src="\/assets\/karui-icon-sketch\.jpg\?v=\d+"/);
   assert.match(technotesPage, /href="\/technotes\/kn001"/);
   assert.match(technotesPage, /href="\/technotes\/kn002"/);
-  assert.match(kn002Page, /<h1[^>]*>KN002: Accessing Private Cloud Compute in an App Through Shortcuts<\/h1>/);
+  assert.match(kn002Page, /<h1[^>]*>KN002: Get a Second Private Cloud Compute Budget With a Shortcut<\/h1>/);
   assert.match(kn002Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn002">/);
   assert.match(kn001Page, /href="\/technotes\/kn002"/);
   assert.doesNotMatch(technotesPage, /kn003/);
   assert.match(technotesPage, /href="\/technotes\/kn004"/);
-  assert.match(kn004Page, /<h1[^>]*>KN004: Verifying What Karui Sends Off Your iPhone<\/h1>/);
+  assert.match(kn004Page, /<h1[^>]*>KN004: Karui Connects Only to Apple by Default, and You Can Check It Yourself<\/h1>/);
   assert.match(kn004Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn004">/);
   assert.match(kn004Page, /href="\/technotes\/kn002"/);
   assert.match(technotesPage, /href="\/technotes\/kn005"/);
-  assert.match(kn005Page, /<h1[^>]*>KN005: Translating Notifications Before a Two-Second Deadline<\/h1>/);
+  assert.match(kn005Page, /<h1[^>]*>KN005: Only Apple’s Fast Translation Model Is Quick Enough for Notifications<\/h1>/);
   assert.match(kn005Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn005">/);
   assert.match(technotesPage, /href="\/technotes\/kn006"/);
-  assert.match(kn006Page, /<h1[^>]*>KN006: Apple’s Private Cloud Compute vs\. Claude Opus 5\.5, etc\. for Categorizing Notifications<\/h1>/);
+  assert.match(kn006Page, /<h1[^>]*>KN006: Frontier Models Beat Private Cloud Compute at Categorizing Notifications<\/h1>/);
   assert.match(kn006Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn006">/);
   assert.match(kn006Page, /href="\/technotes\/kn004"/);
   assert.match(technotesPage, /href="\/technotes\/kn007"/);
-  assert.match(kn007Page, /<h1[^>]*>KN007: Measuring Phone Checks With the Screen Time API<\/h1>/);
+  assert.match(kn007Page, /<h1[^>]*>KN007: While Using Karui, I Picked Up My iPhone to Glance a Third Less Often<\/h1>/);
   assert.match(kn007Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn007">/);
   assert.match(kn007Page, /<figure class="karui-viz" id="kn007-chart">/);
   assert.match(kn007Page, /<noscript><img src="\/assets\/karui-kn007-phone-checks-en\.png"/);
+  assert.match(technotesPage, /href="\/technotes\/kn008"/);
+  assert.match(kn008Page, /<h1[^>]*>KN008: Six Times Faster On-Device Categorization With a Yes\/No Question<\/h1>/);
+  assert.match(kn008Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn008">/);
+  assert.match(kn008Page, /href="\/technotes\/kn006"/);
+  assert.match(kn008Page, /href="\/technotes\/kn009"/);
+  assert.match(technotesPage, /href="\/technotes\/kn009"/);
+  assert.match(kn009Page, /<h1[^>]*>KN009: Apple’s On-Device Model Matches Larger Open Models at Categorizing Notifications<\/h1>/);
+  assert.match(kn009Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn009">/);
+  assert.match(kn009Page, /href="\/technotes\/kn008"/);
   assert.match(specsPage, /href="\/technotes\/kn001"/);
 
   // The lightning talk lives beside the notes, linked from the notes' page only.
@@ -221,7 +232,7 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
     assert.doesNotMatch(page, /href="\/technotes\/lightning-talk"/);
     assert.doesNotMatch(page, /href="karui-(specs|technotes|technote-kn001)\.html"/);
   }
-  for (const page of [specsPage, technotesPage, kn001Page, kn002Page, kn004Page, kn005Page, kn006Page, kn007Page, talkPage]) {
+  for (const page of [specsPage, technotesPage, kn001Page, kn002Page, kn004Page, kn005Page, kn006Page, kn007Page, kn008Page, kn009Page, talkPage]) {
     assert.doesNotMatch(page, /href="karui-[a-z0-9-]+\.html"/);
   }
 });
@@ -230,7 +241,7 @@ test('copies every asset a built page refers to', async () => {
   const files = await readdir(outputDirectory, { recursive: true });
   const pages = await Promise.all(files.filter((file) => file.endsWith('.html')).map(readOutputFile));
   const assets = new Set(pages.flatMap((page) => [...page.matchAll(/"\/assets\/([^"?]+)/g)].map((match) => match[1])));
-  assert.ok(assets.has('karui-app-icon.png'));
+  assert.ok(assets.has('karui-glass-icon.png'));
   for (const asset of assets) {
     await access(path.join(outputDirectory, 'assets', asset));
   }

@@ -114,6 +114,22 @@ overall_ps = [paired_p(a["long"], b["long"]) for a, b in ((apple, qwen), (apple,
 caught_gemma = paired_p(apple["long"], gemma["long"], lambda label: label == "notifyNow")
 print("overall p:", [round(p, 3) for p in overall_ps], "| caught, Apple vs Gemma:", round(caught_gemma, 5))
 
+# The yes/no question. The text below says who leads overall with it, so it's checked
+# here: if a later run changes the order, this stops and the text gets rewritten.
+yesno_overall_ps = {(a["key"], b["key"]): paired_p(a["yesno"], b["yesno"]) for a, b in ((apple, qwen), (apple, gemma), (qwen, gemma))}
+yesno_caught_qwen = paired_p(apple["yesno"], qwen["yesno"], lambda label: label == "notifyNow")
+print("yes/no overall p:", {k: round(v, 4) for k, v in yesno_overall_ps.items()}, "| caught, Apple vs Qwen:", round(yesno_caught_qwen, 5))
+assert yesno_overall_ps[("apple", "qwen")] < 0.05 and qwen["yesno"].right > apple["yesno"].right, "Qwen no longer leads overall with the yes/no question"
+assert yesno_caught_qwen < 0.05 and apple["yesno"].caught > qwen["yesno"].caught, "Apple no longer catches the most with the yes/no question"
+QWEN_LEAD = round(100 * (qwen["yesno"].right - apple["yesno"].right) / apple["yesno"].n)
+# How far each model's overall accuracy moved between the prompts, in points.
+MOVED = max(abs(m["yesno"].right - m["long"].right) / m["long"].n * 100 for m in MODELS)
+assert MOVED < 3, MOVED
+SPEEDUP = {m["key"]: m["seconds_long"] / m["seconds_yesno"] for m in MODELS}
+assert 5.5 <= SPEEDUP["apple"] < 7 and 3.5 <= SPEEDUP["qwen"] < 4.5 and 2.5 <= SPEEDUP["gemma"] < 3, SPEEDUP
+ALARM_RATIO = qwen["yesno"].alarms / apple["yesno"].alarms
+assert 0.45 <= ALARM_RATIO <= 0.55, ALARM_RATIO
+
 
 # ---------------------------------------------------------------- markup
 
@@ -230,13 +246,14 @@ alarms = lambda score: pct(score.alarms, score.others)
 overall = lambda score: pct(score.right, score.n, 1)
 
 lede = section(
-    p("I benchmarked Apple’s on-device Foundation Model versus two other comparable on-device models that a developer might bundle, Qwen 3.5 4B and Gemma 4 E2B, on the same notifications and with the same prompt. Neither was more accurate, and Apple’s caught the most Important notifications.",
-      "AppleのオンデバイスFoundation Modelを、開発者がアプリに同梱しそうな同等のオンデバイスモデル2つ、Qwen 3.5 4BとGemma 4 E2Bと比べました。通知もプロンプトも同じです。どちらもより正確ではなく、重要な通知を最も多く拾えたのはAppleのモデルでした。"),
+    p(f"I benchmarked Apple’s on-device Foundation Model versus two other comparable on-device models that a developer might bundle, Qwen 3.5 4B and Gemma 4 E2B, on the same notifications and with the same prompt. With Karui’s long prompt neither was more accurate. With a single yes/no question Qwen was, by {QWEN_LEAD} points, but Apple’s caught the most Important notifications either way.",
+      f"AppleのオンデバイスFoundation Modelを、開発者がアプリに同梱しそうな同等のオンデバイスモデル2つ、Qwen 3.5 4BとGemma 4 E2Bと比べました。通知もプロンプトも同じです。Karuiの長いプロンプトでは、どちらもより正確ではありませんでした。「はい／いいえ」の質問1つでは、Qwenのほうが{QWEN_LEAD}ポイント正確でしたが、重要な通知を最も多く拾えたのは、どちらの場合もAppleのモデルでした。"),
     mixed(("Why would anyone bundle a third-party model when Apple’s on-device one ships on all the latest devices running iOS 27? Because ",
            "iOS 27を搭載した最新のデバイスにはどれもAppleのオンデバイスモデルが入っているのに、なぜサードパーティのモデルを同梱するのでしょうか。それは、"),
           f'<a href="karui-technote-kn001.html" {label("iOS can refuse background requests to Apple’s model", "iOSがAppleのモデルへのバックグラウンドリクエストを拒否することがあり")}>iOS can refuse background requests to Apple’s model</a>',
           (", and a model an app brings itself isn’t rate limited.", "、アプリが自分で用意したモデルにはレート制限がかからないからです。")),
-    p("830 notifications · Run on macOS 27.3 · November 30, 2026", "830件の通知 · macOS 27.3で実行 · 2026年11月30日", "karui-note-meta"),
+    p("830 notifications · Run on macOS 27.3 · " + ("Updated December 1, 2026" if THREE_RUNS else "November 30, 2026"),
+      "830件の通知 · macOS 27.3で実行 · " + ("2026年12月1日更新" if THREE_RUNS else "2026年11月30日"), "karui-note-meta"),
     # Until Qwen and Gemma have their three runs, the note says it isn't final.
     *([] if THREE_RUNS else [p(
         f"Preliminary: {ONCE_NAME} {'have' if BOTH_ONCE else 'has'} only run the benchmark once so far. Two more runs {'of each ' if BOTH_ONCE else ''}are under way, and I’ll update the figures when they finish.",
@@ -281,15 +298,15 @@ transfer = [
     "      " + el("h2", "A prompt doesn’t carry over", "プロンプトはそのまま使い回せない"),
     mixed(("Karui’s prompts were written against Apple’s model. Swapping the long prompt for one yes/no question (", "KaruiのプロンプトはAppleのモデルに合わせて書いたものです。長いプロンプトを「はい／いいえ」の質問1つに置き換えると（"),
           link("karui-technote-kn008.html", "KN008"),
-          (") left every model’s overall accuracy where it was, but not what each one caught.", "）、全体の正解率はどのモデルでも変わりませんでしたが、拾える通知は変わりました。")),
+          (") moved no model’s overall accuracy by as much as 3 points, but it changed what each one caught.", "）、全体の正解率はどのモデルでも3ポイントも動きませんでしたが、拾える通知は変わりました。")),
     table(
         [("Model and prompt", "モデルとプロンプト"), ("Caught", "拾えた"), ("False alarms", "誤報"), ("Overall", "全体")],
         [row for m in MODELS for row in (
             [(f"{m['name']}, long prompt", f"{m['name_ja']}、長いプロンプト"), same(share(m["long"])), same(alarms(m["long"])), same(overall(m["long"]))],
             [(f"{m['name']}, yes/no", f"{m['name_ja']}、はい／いいえ"), same(share(m["yesno"])), same(alarms(m["yesno"])), same(overall(m["yesno"]))],
         )]),
-    p(f"Apple’s model barely moved, Qwen caught more, and Gemma missed most of what matters, which leaves Apple’s lead on Important notifications wider with the yes/no question than with the long prompt. Each also got faster, Apple’s and Qwen’s by about six times and Gemma’s by under three. A model an app brings needs its own wording and its own test, not Karui’s prompt as it stands.",
-      f"Appleのモデルはほとんど変わらず、Qwenはより多く拾うようになり、Gemmaは大事な通知のほとんどを見逃すようになりました。その結果、重要な通知でのAppleのモデルのリードは、長いプロンプトのときより、はい／いいえの質問のときのほうが大きくなります。速度はどれも上がり、AppleのモデルとQwenは約6倍、Gemmaは3倍弱でした。アプリが用意するモデルには、Karuiのプロンプトをそのまま使うのではなく、そのモデル用の文面と、そのモデルでのテストが必要です。"),
+    p(f"Apple’s model barely moved, Qwen caught more, and Gemma missed most of what matters. With the yes/no question Qwen is the most accurate of the three overall, {overall(qwen['yesno'])} against {overall(apple['yesno'])} for Apple’s model ({p_text(yesno_overall_ps[('apple', 'qwen')])}), because it raises about half as many false alarms. It still misses {pct(qwen['yesno'].important - qwen['yesno'].caught, qwen['yesno'].important)} of my Important notifications, where Apple’s model misses {pct(apple['yesno'].important - apple['yesno'].caught, apple['yesno'].important)}. Each also got faster, Apple’s by about six times, Qwen’s by about four and Gemma’s by under three. A model an app brings needs its own wording and its own test, not Karui’s prompt as it stands.",
+      f"Appleのモデルはほとんど変わらず、Qwenはより多く拾うようになり、Gemmaは大事な通知のほとんどを見逃すようになりました。はい／いいえの質問では、全体で最も正確なのはQwenです。Qwenが{overall(qwen['yesno'])}、Appleのモデルが{overall(apple['yesno'])}で（{p_text(yesno_overall_ps[('apple', 'qwen')])}）、誤報がおよそ半分で済むためです。それでもQwenは重要な通知の{pct(qwen['yesno'].important - qwen['yesno'].caught, qwen['yesno'].important)}を見逃し、Appleのモデルが見逃すのは{pct(apple['yesno'].important - apple['yesno'].caught, apple['yesno'].important)}です。速度はどれも上がり、Appleのモデルは約6倍、Qwenは約4倍、Gemmaは3倍弱でした。アプリが用意するモデルには、Karuiのプロンプトをそのまま使うのではなく、そのモデル用の文面と、そのモデルでのテストが必要です。"),
 ]
 
 runs_en = "Every model answered each notification three times, and the figures use the majority." if THREE_RUNS else ("Apple’s model answered each notification three times, and its figures use the majority. Qwen and Gemma answered once." if BOTH_ONCE else f"Apple’s model and {'Gemma' if ONCE_NAME == 'Qwen' else 'Qwen'} answered each notification three times, and their figures use the majority. {ONCE_NAME} answered once.")
@@ -324,6 +341,14 @@ caveats = [
         li("One grader, me, and of the 830 notifications only 221 are Important, so the share caught could be about 6 points off either way.",
            "採点者は私1人です。また、830件のうち重要な通知は221件だけなので、重要な通知を拾えた割合は前後6ポイントほどずれる可能性があります。"),
     ),
+]
+
+revisions = [
+    "      " + el("h2", "Revision History", "改訂履歴"),
+    "      <ul><li>" + el("span", "2026-12-01", "2026-12-01", "karui-revision-date")
+    + span(" Qwen and Gemma have now answered each notification three times; the first version had one run of each. With three runs, Qwen leads overall with the yes/no question, and the summary says so.",
+           " QwenとGemmaが、各通知に3回ずつ答え終わりました。最初の版ではそれぞれ1回だけでした。3回の結果では、はい／いいえの質問でQwenが全体で最も正確になったため、冒頭の要約もそれに合わせました。")
+    + "</li></ul>",
 ]
 
 # ---------------------------------------------------------------- page, from KN006's frame
@@ -379,6 +404,6 @@ assert head.count("  </style>") == 1 and tail.count("</body>") == 1
 head = head.replace("  </style>", SWITCH_STYLE)
 tail = tail.replace("</body>", SWITCH_SCRIPT)
 
-page = "\n".join([head, lede, section(*results), section(*transfer), section(*how), section(*caveats), tail])
+page = "\n".join([head, lede, section(*results), section(*transfer), section(*how), section(*caveats), *([section(*revisions)] if THREE_RUNS else []), tail])
 open(f"{SITE}/karui-technote-kn009.html", "w", encoding="utf-8").write(page)
 print("written", len(page), "bytes; three runs for all:", THREE_RUNS)

@@ -34,6 +34,9 @@
     .karui-table th { color: #555; font-weight: 600; }
     .karui-table td:first-child, .karui-table th:first-child { white-space: nowrap; padding-right: 14pt; }
     .karui-table-note { color: #555; font-size: 0.85em; margin-top: 3pt !important; }
+    /* A table too wide for a narrow screen scrolls sideways instead of being cut off. */
+    .karui-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4pt 0; }
+    .karui-table-scroll > .karui-table { margin: 0; }
     .karui-quote { margin: 6pt 0 6pt 0; padding: 2pt 0 2pt 10pt; border-left: 3px solid #d8d6ce; color: #333; }
     .karui-revision-date { font-weight: 600; }
     .swift-string { color: #c41a16; }

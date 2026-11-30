@@ -210,10 +210,10 @@ def time_chart():
 
 
 def table(head, rows):
-    out = '      <table class="karui-table"><thead><tr>' + "".join(el("th", en, ja) for en, ja in head) + "</tr></thead><tbody>"
+    out = '      <div class="karui-table-scroll"><table class="karui-table"><thead><tr>' + "".join(el("th", en, ja) for en, ja in head) + "</tr></thead><tbody>"
     for row in rows:
         out += "<tr>" + "".join(el("td", en, ja) for en, ja in row) + "</tr>"
-    return out + "</tbody></table>"
+    return out + "</tbody></table></div>"
 
 
 same = lambda text: (text, text)
@@ -350,6 +350,8 @@ SWITCH_STYLE = """    /* The prompt switch above the charts, as the changelog's 
     .karui-prompt-switch .footer-separator { margin: 0 6pt; color: #777; }
     .karui-bar { transition: width 0.35s ease, background-color 0.35s ease; }
     @media (prefers-reduced-motion: reduce) { .karui-bar { transition: none; } }
+    /* The table's first column is long: on a narrow screen it wraps, so the table fits without scrolling. */
+    @media (max-width: 560px) { .karui-table td:first-child, .karui-table th:first-child { white-space: normal; padding-right: 8pt; } }
   </style>"""
 SWITCH_SCRIPT = """  <script>
     // Each bar carries both prompts' figures; the switch swaps them in place. The

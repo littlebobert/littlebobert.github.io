@@ -224,10 +224,10 @@ def time_chart():
 
 
 def table(head, rows):
-    out = '      <table class="karui-table"><thead><tr>' + "".join(el("th", en, ja) for en, ja in head) + "</tr></thead><tbody>"
+    out = '      <div class="karui-table-scroll"><table class="karui-table"><thead><tr>' + "".join(el("th", en, ja) for en, ja in head) + "</tr></thead><tbody>"
     for row in rows:
         out += "<tr>" + "".join(el("td", en, ja) for en, ja in row) + "</tr>"
-    return out + "</tbody></table>"
+    return out + "</tbody></table></div>"
 
 
 def version_row(en, ja, score):
@@ -374,6 +374,12 @@ old_desc_en, old_desc_ja = description.group(1), description.group(2)
 for old, new in ((old_title_en, esc(TITLE_EN)), (old_title_ja, esc(TITLE_JA)), (old_desc_en, esc(DESC_EN)), (old_desc_ja, esc(DESC_JA))):
     assert old in head
     head = head.replace(old, new)
+# These two notes' tables have a long first column: on a narrow screen it wraps, so
+# the table fits without scrolling.
+NARROW_TABLE_STYLE = """    @media (max-width: 560px) { .karui-table td:first-child, .karui-table th:first-child { white-space: normal; padding-right: 8pt; } }
+  </style>"""
+assert head.count("  </style>") == 1
+head = head.replace("  </style>", NARROW_TABLE_STYLE)
 head = head.replace("technotes/kn006", "technotes/kn008").replace('content="2026-10-29"', 'content="2026-11-30"')
 head = head.replace('data-label-en="KN006"', 'data-label-en="KN008"').replace('data-label-ja="KN006"', 'data-label-ja="KN008"').replace(">KN006</span>", ">KN008</span>")
 assert "KN006" not in head and "kn006" not in head, [m.start() for m in re.finditer("KN006|kn006", head)]

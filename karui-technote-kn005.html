@@ -34,6 +34,9 @@
     .karui-table th { color: #555; font-weight: 600; }
     .karui-table td:first-child, .karui-table th:first-child { white-space: nowrap; padding-right: 14pt; }
     .karui-table-note { color: #555; font-size: 0.85em; margin-top: 3pt !important; }
+    /* A table too wide for a narrow screen scrolls sideways instead of being cut off. */
+    .karui-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4pt 0; }
+    .karui-table-scroll > .karui-table { margin: 0; }
     .karui-quote { margin: 6pt 0 6pt 0; padding: 2pt 0 2pt 10pt; border-left: 3px solid #d8d6ce; color: #333; }
     .karui-revision-date { font-weight: 600; }
     .swift-string { color: #c41a16; }
@@ -105,7 +108,7 @@
     <section class="karui-section">
       <h2 data-label-en="How long translation took" data-label-ja="翻訳にかかった時間">How long translation took</h2>
       <p data-label-en="Karui logs how long each translation takes. These are from an iPhone 17 Pro, 7:00 to 10:35 one morning, mostly Japanese to English:" data-label-ja="Karuiは翻訳ごとにかかった時間を記録しています。以下は、iPhone 17 Proでのある朝7:00〜10:35の、主に日本語から英語への翻訳です。">Karui logs how long each translation takes. These are from an iPhone 17 Pro, 7:00 to 10:35 one morning, mostly Japanese to English:</p>
-      <table class="karui-table"><thead><tr><th data-label-en="Model" data-label-ja="モデル">Model</th><th data-label-en="Translations" data-label-ja="翻訳の回数">Translations</th><th data-label-en="Median" data-label-ja="中央値">Median</th><th data-label-en="Slowest" data-label-ja="最も遅かったもの">Slowest</th></tr></thead><tbody><tr><td data-label-en="Fast" data-label-ja="高速">Fast</td><td>21</td><td data-label-en="0.7 seconds" data-label-ja="0.7秒">0.7 seconds</td><td data-label-en="17.7 seconds" data-label-ja="17.7秒">17.7 seconds</td></tr><tr><td data-label-en="High Quality" data-label-ja="高品質">High Quality</td><td>35</td><td data-label-en="2.7 seconds" data-label-ja="2.7秒">2.7 seconds</td><td data-label-en="128 seconds" data-label-ja="128秒">128 seconds</td></tr></tbody></table>
+      <div class="karui-table-scroll"><table class="karui-table"><thead><tr><th data-label-en="Model" data-label-ja="モデル">Model</th><th data-label-en="Translations" data-label-ja="翻訳の回数">Translations</th><th data-label-en="Median" data-label-ja="中央値">Median</th><th data-label-en="Slowest" data-label-ja="最も遅かったもの">Slowest</th></tr></thead><tbody><tr><td data-label-en="Fast" data-label-ja="高速">Fast</td><td>21</td><td data-label-en="0.7 seconds" data-label-ja="0.7秒">0.7 seconds</td><td data-label-en="17.7 seconds" data-label-ja="17.7秒">17.7 seconds</td></tr><tr><td data-label-en="High Quality" data-label-ja="高品質">High Quality</td><td>35</td><td data-label-en="2.7 seconds" data-label-ja="2.7秒">2.7 seconds</td><td data-label-en="128 seconds" data-label-ja="128秒">128 seconds</td></tr></tbody></table></div>
       <p class="karui-table-note" data-label-en="Times cover the translation itself, not the check for which model is available. One more High Quality translation failed after 10 minutes." data-label-ja="時間は翻訳そのものにかかった時間で、使えるモデルの確認は含みません。このほかに、高品質の翻訳が1件、10分後に失敗しました。">Times cover the translation itself, not the check for which model is available. One more High Quality translation failed after 10 minutes.</p>
       <p data-label-en="Fast usually finishes within the 2 seconds. High Quality usually takes longer." data-label-ja="高速は、たいてい2秒以内に終わります。高品質は、たいていそれより長くかかります。">Fast usually finishes within the 2 seconds. High Quality usually takes longer.</p>
     </section>

@@ -351,7 +351,14 @@ caveats = [
     + "</ul>",
 ]
 
+# What Karui is, for someone who lands on the note: the line KN001 and KN002 open with.
+KARUI_LINE = (
+    '      <p><a href="karui.html" data-label-en="Karui" data-label-ja="Karui">Karui</a>'
+    '<span data-label-en=" is a private iPhone notification filter built on iOS 27’s new notification trigger." data-label-ja="は、iOS 27の新しい通知トリガーを使った、プライベートなiPhone向けの通知フィルターです。"> is a private iPhone notification filter built on iOS 27’s new notification trigger.</span></p>'
+)
+
 lede = section(
+    KARUI_LINE,
     p("Karui uses Apple’s on-device model to categorize notifications. Its older, longer prompt asks for a reason, a category, a confidence, an interest score, and search tags. One question, “Should this notification interrupt the user right now?”, was right about what’s Important just as often, in a sixth of the time.",
       "Karuiは、Appleのオンデバイスモデルを使って通知を分類します。以前の長いプロンプトでは、理由、カテゴリ、確信度、興味度、検索タグを答えさせていました。「この通知は今すぐユーザーの手を止めるべきか」という質問1つでも、何が重要かは同じくらい正しく答え、時間は6分の1でした。"),
     p("830 notifications · Run on macOS 27.3 · November 30, 2026", "830件の通知 · macOS 27.3で実行 · 2026年11月30日", "karui-note-meta"),

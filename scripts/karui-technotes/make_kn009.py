@@ -245,7 +245,14 @@ share = lambda score: pct(score.caught, score.important)
 alarms = lambda score: pct(score.alarms, score.others)
 overall = lambda score: pct(score.right, score.n, 1)
 
+# What Karui is, for someone who lands on the note: the line KN001 and KN002 open with.
+KARUI_LINE = (
+    '      <p><a href="karui.html" data-label-en="Karui" data-label-ja="Karui">Karui</a>'
+    '<span data-label-en=" is a private iPhone notification filter built on iOS 27’s new notification trigger." data-label-ja="は、iOS 27の新しい通知トリガーを使った、プライベートなiPhone向けの通知フィルターです。"> is a private iPhone notification filter built on iOS 27’s new notification trigger.</span></p>'
+)
+
 lede = section(
+    KARUI_LINE,
     p(f"I benchmarked Apple’s on-device Foundation Model versus two other comparable on-device models that a developer might bundle, Qwen 3.5 4B and Gemma 4 E2B, on the same notifications and with the same prompt. With Karui’s long prompt neither was more accurate. With a single yes/no question Qwen was, by {QWEN_LEAD} points, but Apple’s caught the most Important notifications either way.",
       f"AppleのオンデバイスFoundation Modelを、開発者がアプリに同梱しそうな同等のオンデバイスモデル2つ、Qwen 3.5 4BとGemma 4 E2Bと比べました。通知もプロンプトも同じです。Karuiの長いプロンプトでは、どちらもより正確ではありませんでした。「はい／いいえ」の質問1つでは、Qwenのほうが{QWEN_LEAD}ポイント正確でしたが、重要な通知を最も多く拾えたのは、どちらの場合もAppleのモデルでした。"),
     mixed(("Why would anyone bundle a third-party model when Apple’s on-device one ships on all the latest devices running iOS 27? Because ",

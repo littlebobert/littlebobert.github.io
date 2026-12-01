@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T22:10:46.788Z",
+  "updatedAt": "2026-12-01T05:52:23.711Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
@@ -402,31 +402,6 @@
           "alt": "",
           "type": "photo",
           "image": "assets/generated/x/mine-post-2120383454743609664-0.webp"
-        }
-      ]
-    },
-    {
-      "id": "2120139868810694793",
-      "text": "someone told me my pitch for Karui wasn’t good because it’s a free app. I guess there’s no urgency to download it if it’s not “free for a limited time”? anyway someone at a Halloween party with a Duo downloaded it and seemed pleased so I’m happy https://t.co/uWZCBmFvr3",
-      "createdAt": "2026-11-10T13:01:49.000Z",
-      "url": "https://x.com/_bobertdowney/status/2120139868810694793",
-      "urls": [
-        {
-          "url": "https://t.co/uWZCBmFvr3",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2120139868810694793/photo/1",
-          "displayUrl": "pic.x.com/uWZCBmFvr3",
-          "start": 246,
-          "end": 269
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": [
-        {
-          "alt": "",
-          "type": "photo",
-          "image": "assets/generated/x/mine-post-2120139868810694793-0.webp"
         }
       ]
     }

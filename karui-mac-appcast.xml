@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.2.17</title>
+            <pubDate>Tue, 01 Dec 2026 12:22:35 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>110</sparkle:version>
+            <sparkle:shortVersionString>1.2.17</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Expecting: far fewer false matches. When the on-device model says a notification is what you’re waiting for, Karui now checks that the notification’s own words show it.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.17/Karui-1.2.17-mac.zip" length="4263895" type="application/octet-stream" sparkle:edSignature="7oA0JyKyKy6dUOJzqN0UgonnZaSXEcGdctA6IZwseY8UyyrP2t7pUEbJqKcXHrwIfuykSOJyvlOU2rr3LALbBg=="/>
+        </item>
+        <item>
             <title>1.2.16</title>
             <pubDate>Mon, 30 Nov 2026 15:31:58 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,19 +37,6 @@
             <description sparkle:format="markdown"><![CDATA[- Groundwork for a quicker on-device sort on iPhone. Nothing changes on your Mac.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.15/Karui-1.2.15-mac.zip" length="4255394" type="application/octet-stream" sparkle:edSignature="4TEeom75yelnOnppicWJIjwxFd86024loabK8HSIEBfEtH6PG9ZW8z0ph2V38LNPxkbEm6z6J4I1xfqHdFOyDw=="/>
-        </item>
-        <item>
-            <title>1.2.14</title>
-            <pubDate>Sun, 29 Nov 2026 22:44:49 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>107</sparkle:version>
-            <sparkle:shortVersionString>1.2.14</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Deadline reminders now recognise more ways of naming a day: countdowns like “3 days left”, the end of a month, and German.
-- On-device sorting no longer spends time looking for deadlines; Private Cloud Compute still finds them.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.14/Karui-1.2.14-mac.zip" length="4250430" type="application/octet-stream" sparkle:edSignature="JNZ36BI/EimP3OCTj3mnfAC3Z9EDR4uAVG6gpBlAONPTAZnHk2w5JQ8NZh1N6n9Gh/7k21zvCvpPGDFxXsFYBA=="/>
         </item>
     </channel>
 </rss>

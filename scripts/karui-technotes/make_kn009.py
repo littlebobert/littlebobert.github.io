@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Writes karui-technote-kn009.html from the eval reports, in the other notes' markup.
 
-Run again when a report changes: every figure in the note is computed here. Qwen's and
-Gemma's three-run reports are used once both of a model's sets have them.
+Run again when a report changes: every figure in the note is computed here, except
+Bonsai's times and the download sizes, which are set by hand below. Qwen's and Gemma's
+three-run reports are used once both of a model's sets have them.
 """
 import html
 import json
@@ -15,10 +16,10 @@ SITE = sys.argv[1]
 HOME = os.path.expanduser("~")
 REPORTS = HOME + "/Library/Application Support/Karui/Grading/eval-reports"
 
-TITLE_EN = "KN009: Apple’s On-Device Model Matches Larger Open Models at Categorizing Notifications"
-TITLE_JA = "KN009：通知の分類で、Appleのオンデバイスモデルは、より大きなオープンモデルに並ぶ"
-DESC_EN = "Qwen 3.5 4B and Gemma 4 E2B, on the same 830 hand-graded notifications and with Karui’s own prompt, were no more accurate than Apple’s on-device model, which caught the most Important notifications."
-DESC_JA = "Qwen 3.5 4BとGemma 4 E2Bを、手作業で採点した同じ830件の通知とKaruiのプロンプトで試しました。どちらもAppleのオンデバイスモデルより正確ではなく、重要な通知を最も多く拾えたのはAppleのモデルでした。"
+TITLE_EN = "KN009: Apple’s On-Device Model Catches More Important Notifications Than Three Larger Open Models"
+TITLE_JA = "KN009：Appleのオンデバイスモデルは、より大きなオープンモデル3つよりも多くの重要な通知を拾う"
+DESC_EN = "Qwen 3.5 4B, Gemma 4 E2B and Bonsai 2 4B, on the same 830 hand-graded notifications and with Karui’s own prompts, each caught fewer Important notifications than Apple’s on-device model. Two of them were more accurate overall, by raising fewer false alarms."
+DESC_JA = "Qwen 3.5 4B、Gemma 4 E2B、Bonsai 2 4Bを、手作業で採点した同じ830件の通知とKaruiのプロンプトで試しました。重要な通知を拾えた数は、どれもAppleのオンデバイスモデルに及びませんでした。そのうち2つは、誤報が少ないぶん、全体ではより正確でした。"
 
 
 # ---------------------------------------------------------------- figures
@@ -98,7 +99,16 @@ qwen = model("qwen", "Qwen 3.5 4B", "Qwen", "4.2 billion", "42億",
              ("kn008-qwen-old", "kn008-qwen-new"), ("kn009-qwen-3-runs-old", "kn009-qwen-3-runs-new"))
 gemma = model("gemma", "Gemma 4 E2B", "Gemma", "4.6 billion", "46億",
               ("kn008-gemma-e2b-old", "kn008-gemma-e2b-new"), ("kn009-gemma-3-runs-old", "kn009-gemma-3-runs-new"))
-MODELS = [apple, qwen, gemma]
+bonsai = model("bonsai", "Bonsai 2 4B", "Bonsai", "4.2 billion", "42億",
+               ("kn009-bonsai-3-runs-old", "kn009-bonsai-3-runs-new"), ("kn009-bonsai-3-runs-old", "kn009-bonsai-3-runs-new"))
+# Bonsai's run went on into the day, with other work on the Mac slowing its answers.
+# Its times are the medians of the answers it gave overnight, the Mac otherwise idle
+# as it was for the others (699 long-prompt answers and 696 yes/no, from the eval
+# cache's own timings); the reports' medians over the whole run are 5.5 s and 1.7 s.
+bonsai["seconds_long"], bonsai["seconds_yesno"] = 5.2, 1.6
+MODELS = [apple, qwen, gemma, bonsai]
+# What each build takes to download, as Ollama lists it.
+DOWNLOAD_GB = {"qwen": 3.3, "gemma": 4.6, "bonsai": 1.6}
 THREE_RUNS = qwen["runs"] == 3 and gemma["runs"] == 3
 # Which of the two are still on one run, for the lines that say the note isn't final.
 ONCE = [m for m in (qwen, gemma) if m["runs"] != 3]
@@ -111,6 +121,17 @@ for m in MODELS:
     print(f"{m['name']} ({m['runs']} runs): long {l.caught}/{l.important} {l.alarms}/{l.others} {pct(l.right, l.n, 1)} {m['seconds_long']}s, timeouts {l.timeouts}/{l.asked}; yes/no {y.caught} {y.alarms} {pct(y.right, y.n, 1)} {m['seconds_yesno']}s, timeouts {y.timeouts}")
 
 overall_ps = [paired_p(a["long"], b["long"]) for a, b in ((apple, qwen), (apple, gemma), (qwen, gemma))]
+# The long prompt. The text says Bonsai leads Apple's model overall, with Qwen and Gemma
+# between and apart from neither, and that Apple's catches clearly more than the next two.
+bonsai_overall = paired_p(apple["long"], bonsai["long"])
+between_ps = [paired_p(a["long"], b["long"]) for a in (qwen, gemma) for b in (apple, bonsai)]
+caught_bonsai = paired_p(apple["long"], bonsai["long"], lambda label: label == "notifyNow")
+print("long prompt, Apple vs Bonsai overall:", round(bonsai_overall, 4), "| Qwen and Gemma against either:", [round(p, 3) for p in between_ps], "| caught, Apple vs Bonsai:", round(caught_bonsai, 5))
+assert bonsai_overall < 0.05 and bonsai["long"].right > max(m["long"].right for m in (apple, qwen, gemma)), "Bonsai no longer leads overall with the long prompt"
+assert min(between_ps) >= 0.05, "Qwen or Gemma is now clearly apart from Apple's model or Bonsai"
+assert qwen["long"].right == gemma["long"].right, "Qwen and Gemma no longer tie overall"
+assert caught_bonsai < 0.05 and apple["long"].caught > max(m["long"].caught for m in (qwen, gemma, bonsai))
+BONSAI_LEAD = round(100 * (bonsai["long"].right - apple["long"].right) / apple["long"].n)
 caught_gemma = paired_p(apple["long"], gemma["long"], lambda label: label == "notifyNow")
 print("overall p:", [round(p, 3) for p in overall_ps], "| caught, Apple vs Gemma:", round(caught_gemma, 5))
 
@@ -120,13 +141,17 @@ yesno_overall_ps = {(a["key"], b["key"]): paired_p(a["yesno"], b["yesno"]) for a
 yesno_caught_qwen = paired_p(apple["yesno"], qwen["yesno"], lambda label: label == "notifyNow")
 print("yes/no overall p:", {k: round(v, 4) for k, v in yesno_overall_ps.items()}, "| caught, Apple vs Qwen:", round(yesno_caught_qwen, 5))
 assert yesno_overall_ps[("apple", "qwen")] < 0.05 and qwen["yesno"].right > apple["yesno"].right, "Qwen no longer leads overall with the yes/no question"
-assert yesno_caught_qwen < 0.05 and apple["yesno"].caught > qwen["yesno"].caught, "Apple no longer catches the most with the yes/no question"
+assert yesno_caught_qwen < 0.05 and apple["yesno"].caught > max(m["yesno"].caught for m in (qwen, gemma, bonsai)), "Apple no longer catches the most with the yes/no question"
+assert qwen["yesno"].right > max(m["yesno"].right for m in (apple, gemma, bonsai)), "Qwen no longer has the best overall figure with the yes/no question"
+assert bonsai["yesno"].caught < bonsai["long"].caught
+yesno_qwen_bonsai = paired_p(qwen["yesno"], bonsai["yesno"])
+assert yesno_qwen_bonsai >= 0.05 and bonsai["yesno"].right > max(m["yesno"].right for m in (apple, gemma)), "Qwen's lead over Bonsai with the yes/no question is now clear, or Bonsai is no longer second"
 QWEN_LEAD = round(100 * (qwen["yesno"].right - apple["yesno"].right) / apple["yesno"].n)
 # How far each model's overall accuracy moved between the prompts, in points.
 MOVED = max(abs(m["yesno"].right - m["long"].right) / m["long"].n * 100 for m in MODELS)
 assert MOVED < 3, MOVED
 SPEEDUP = {m["key"]: m["seconds_long"] / m["seconds_yesno"] for m in MODELS}
-assert 5.5 <= SPEEDUP["apple"] < 7 and 3.5 <= SPEEDUP["qwen"] < 4.5 and 2.5 <= SPEEDUP["gemma"] < 3, SPEEDUP
+assert 5.5 <= SPEEDUP["apple"] < 7 and 3.5 <= SPEEDUP["qwen"] < 4.5 and 2.5 <= SPEEDUP["gemma"] < 3 and 3 <= SPEEDUP["bonsai"] < 3.5, SPEEDUP
 ALARM_RATIO = qwen["yesno"].alarms / apple["yesno"].alarms
 assert 0.45 <= ALARM_RATIO <= 0.55, ALARM_RATIO
 
@@ -253,8 +278,8 @@ KARUI_LINE = (
 
 lede = section(
     KARUI_LINE,
-    p(f"I benchmarked Apple’s on-device Foundation Model versus two other comparable on-device models that a developer might bundle, Qwen 3.5 4B and Gemma 4 E2B, on the same notifications and with the same prompt. With Karui’s long prompt neither was more accurate. With a single yes/no question Qwen was, by {QWEN_LEAD} points, but Apple’s caught the most Important notifications either way.",
-      f"AppleのオンデバイスFoundation Modelを、開発者がアプリに同梱しそうな同等のオンデバイスモデル2つ、Qwen 3.5 4BとGemma 4 E2Bと比べました。通知もプロンプトも同じです。Karuiの長いプロンプトでは、どちらもより正確ではありませんでした。「はい／いいえ」の質問1つでは、Qwenのほうが{QWEN_LEAD}ポイント正確でしたが、重要な通知を最も多く拾えたのは、どちらの場合もAppleのモデルでした。"),
+    p(f"I benchmarked Apple’s on-device Foundation Model versus three other comparable on-device models that a developer might bundle, Qwen 3.5 4B, Gemma 4 E2B and Bonsai 2 4B, on the same notifications and with the same prompts. With Karui’s long prompt Bonsai was more accurate overall, by {BONSAI_LEAD} points. With a single yes/no question Qwen was, by {QWEN_LEAD} points. Apple’s caught the most Important notifications either way.",
+      f"AppleのオンデバイスFoundation Modelを、開発者がアプリに同梱しそうな同等のオンデバイスモデル3つ、Qwen 3.5 4B、Gemma 4 E2B、Bonsai 2 4Bと比べました。通知もプロンプトも同じです。Karuiの長いプロンプトでは、全体ではBonsaiのほうが{BONSAI_LEAD}ポイント正確でした。「はい／いいえ」の質問1つでは、Qwenのほうが{QWEN_LEAD}ポイント正確でした。重要な通知を最も多く拾えたのは、どちらの場合もAppleのモデルでした。"),
     mixed(("Why would anyone bundle a third-party model when Apple’s on-device one ships on all the latest devices running iOS 27? Because ",
            "iOS 27を搭載した最新のデバイスにはどれもAppleのオンデバイスモデルが入っているのに、なぜサードパーティのモデルを同梱するのでしょうか。それは、"),
           f'<a href="karui-technote-kn001.html" {label("iOS can refuse background requests to Apple’s model", "iOSがAppleのモデルへのバックグラウンドリクエストを拒否することがあり")}>iOS can refuse background requests to Apple’s model</a>',
@@ -268,7 +293,7 @@ lede = section(
         "karui-quote")]),
 )
 
-l_apple, l_qwen, l_gemma = apple["long"], qwen["long"], gemma["long"]
+l_apple, l_qwen, l_gemma, l_bonsai = apple["long"], qwen["long"], gemma["long"], bonsai["long"]
 results = [
     "      " + el("h2", "Results", "結果"),
     mixed(("Each model categorized every notification twice: with Karui’s long on-device prompt, and with the single yes/no question from ",
@@ -285,20 +310,20 @@ results = [
     chart("Notifications incorrectly marked Important", "誤って重要と判定された通知", lambda s: s.alarms, lambda s: s.others, lower_wins=True, among=lambda label: label != "notifyNow"),
     chart("Overall, Important or not", "全体（重要かどうか）", lambda s: s.right, lambda s: s.n),
     time_chart(),
-    p("On an M5 Mac. Apple’s model runs through Apple’s own framework and the other two through Ollama, so the times show how each model changes between prompts more than how the models rank.",
-      "M5のMacでの時間です。AppleのモデルはApple自身のフレームワークで、ほかの2つはOllamaで動いているため、この時間はモデル同士の順位よりも、プロンプトによる各モデルの変化を見るためのものです。",
+    p("On an M5 Mac. Apple’s model runs through Apple’s own framework and the other three through Ollama, so the times show how each model changes between prompts more than how the models rank. Bonsai’s are from the answers it gave overnight; later ones shared the Mac with other work.",
+      "M5のMacでの時間です。AppleのモデルはApple自身のフレームワークで、ほかの3つはOllamaで動いているため、この時間はモデル同士の順位よりも、プロンプトによる各モデルの変化を見るためのものです。Bonsaiの時間は、夜間に出した答えのものです。それ以降の答えは、Macでほかの作業が動いている中で出したものだからです。",
       "karui-table-note"),
-    p(f"With the long prompt, the three are level overall: {overall(l_apple)} for Apple’s model, {overall(l_qwen)} for Qwen, and {overall(l_gemma)} for Gemma, with no pair clearly apart (exact McNemar p ≥ {min(overall_ps):.2f}).",
-      f"長いプロンプトでは、全体では3つとも並びました。Appleのモデルが{overall(l_apple)}、Qwenが{overall(l_qwen)}、Gemmaが{overall(l_gemma)}で、どの組み合わせにもはっきりした差はありません（正確McNemar検定でp ≥ {min(overall_ps):.2f}）。"),
-    mixed((f"They get there differently. Apple’s model caught {share(l_apple)} of my Important notifications and raised a false alarm on {alarms(l_apple)} of the rest. Gemma caught {share(l_gemma)} with {alarms(l_gemma)}, and Qwen only {share(l_qwen)} with {alarms(l_qwen)}. For a filter, missing what matters is the worse mistake (",
-           f"ただし、そこに至る道筋は違います。Appleのモデルは重要な通知の{share(l_apple)}を拾い、それ以外の{alarms(l_apple)}で誤報を出しました。Gemmaは{share(l_gemma)}を拾って誤報は{alarms(l_gemma)}、Qwenは{share(l_qwen)}しか拾えず誤報は{alarms(l_qwen)}でした。フィルターにとっては、大事なものを見逃すほうが悪い失敗です（"),
+    p(f"With the long prompt, Bonsai is the most accurate overall: {overall(l_bonsai)} against {overall(l_apple)} for Apple’s model (exact McNemar {p_text(bonsai_overall)}). Qwen and Gemma, both at {overall(l_qwen)}, sit between the two and aren’t clearly apart from either (p ≥ {min(between_ps):.2f}).",
+      f"長いプロンプトでは、全体で最も正確なのはBonsaiです。Bonsaiが{overall(l_bonsai)}、Appleのモデルが{overall(l_apple)}でした（正確McNemar検定で{p_text(bonsai_overall)}）。QwenとGemmaはどちらも{overall(l_qwen)}でその間にあり、どちらとの差もはっきりしません（p ≥ {min(between_ps):.2f}）。"),
+    mixed((f"They get there differently. Apple’s model caught {share(l_apple)} of my Important notifications and raised a false alarm on {alarms(l_apple)} of the rest. Gemma caught {share(l_gemma)} with {alarms(l_gemma)}, Bonsai {share(l_bonsai)} with {alarms(l_bonsai)}, and Qwen only {share(l_qwen)} with {alarms(l_qwen)}. Bonsai’s lead overall comes from raising about half as many false alarms as Apple’s model, not from catching more. For a filter, missing what matters is the worse mistake (",
+           f"ただし、そこに至る道筋は違います。Appleのモデルは重要な通知の{share(l_apple)}を拾い、それ以外の{alarms(l_apple)}で誤報を出しました。Gemmaは{share(l_gemma)}を拾って誤報は{alarms(l_gemma)}、Bonsaiは{share(l_bonsai)}を拾って誤報は{alarms(l_bonsai)}、Qwenは{share(l_qwen)}しか拾えず誤報は{alarms(l_qwen)}でした。Bonsaiが全体で上回るのは、より多く拾えるからではなく、誤報がAppleのモデルのおよそ半分で済むからです。フィルターにとっては、大事なものを見逃すほうが悪い失敗です（"),
           link("karui-technote-kn006.html", "KN006"),
-          (f"), so of the three I’d still pick Apple’s. Its lead over Gemma on Important notifications is clear ({p_text(caught_gemma)}).",
-           f"）。そのため、3つの中では今もAppleのモデルを選びます。重要な通知については、Gemmaとの差ははっきりしています（{p_text(caught_gemma)}）。")),
-    p(f"Apple’s is also the smallest: {apple['parameters_en']} parameters by Apple’s own description, against {qwen['parameters_en']} for Qwen 3.5 4B and {gemma['parameters_en']} for Gemma 4 E2B, whose name counts the memory it needs, not its size.",
-      f"Appleのモデルは最も小さくもあります。Appleの説明ではパラメータ数は{apple['parameters_ja']}で、Qwen 3.5 4Bは{qwen['parameters_ja']}、Gemma 4 E2Bは{gemma['parameters_ja']}です。Gemmaの名前の「E2B」は、モデルの大きさではなく必要なメモリを表しています。"),
-    p(f"Qwen was slow enough to matter: a median of {qwen['seconds_long']:.1f} seconds an answer on an M5 Mac, and {l_qwen.timeouts} of its {l_qwen.asked} answers ran out of Karui’s 20 seconds. Gemma took {gemma['seconds_long']:.1f} seconds and {ran_out_en(l_gemma.timeouts)}; Apple’s model took {apple['seconds_long']:.1f} and {ran_out_en(l_apple.timeouts)}.",
-      f"Qwenは、無視できないほど遅いモデルでした。M5のMacで回答1件あたり中央値{qwen['seconds_long']:.1f}秒かかり、{l_qwen.asked}件の回答のうち{l_qwen.timeouts}件がKaruiの20秒の制限に間に合いませんでした。Gemmaは{gemma['seconds_long']:.1f}秒で{ran_out_ja(l_gemma.timeouts)}。Appleのモデルは{apple['seconds_long']:.1f}秒で{ran_out_ja(l_apple.timeouts)}です。"),
+          (f"), so of the four I’d still pick Apple’s. Its lead on Important notifications over Gemma and Bonsai, the next two, is clear ({p_text(max(caught_gemma, caught_bonsai))} or less).",
+           f"）。そのため、4つの中では今もAppleのモデルを選びます。重要な通知については、次に多く拾えたGemmaとBonsaiとの差ははっきりしています（{p_text(max(caught_gemma, caught_bonsai))}以下）。")),
+    p(f"Apple’s also has the fewest parameters: {apple['parameters_en']} by Apple’s own description, against {qwen['parameters_en']} each for Qwen 3.5 4B and Bonsai 2 4B, and {gemma['parameters_en']} for Gemma 4 E2B, whose name counts the memory it needs, not its size. Bonsai is the smallest to ship, because each of its weights takes one of only three values: a {DOWNLOAD_GB['bonsai']} GB download, against {DOWNLOAD_GB['qwen']} GB for Qwen and {DOWNLOAD_GB['gemma']} GB for Gemma in the builds I ran.",
+      f"Appleのモデルは、パラメータ数も最も少ないモデルです。Appleの説明では{apple['parameters_ja']}で、Qwen 3.5 4BとBonsai 2 4Bはどちらも{qwen['parameters_ja']}、Gemma 4 E2Bは{gemma['parameters_ja']}です。Gemmaの名前の「E2B」は、モデルの大きさではなく必要なメモリを表しています。同梱するなら最も小さいのはBonsaiです。重みの1つ1つが3通りの値しか取らないためで、今回使ったビルドのダウンロードサイズは、Bonsaiが{DOWNLOAD_GB['bonsai']} GB、Qwenが{DOWNLOAD_GB['qwen']} GB、Gemmaが{DOWNLOAD_GB['gemma']} GBでした。"),
+    p(f"Qwen and Bonsai were slow enough to matter: medians of {qwen['seconds_long']:.1f} and {bonsai['seconds_long']:.1f} seconds an answer on an M5 Mac, and {l_qwen.timeouts} and {l_bonsai.timeouts} of each one’s {l_qwen.asked} answers ran out of Karui’s 20 seconds. Gemma took {gemma['seconds_long']:.1f} seconds and {ran_out_en(l_gemma.timeouts)}; Apple’s model took {apple['seconds_long']:.1f} and {ran_out_en(l_apple.timeouts)}.",
+      f"QwenとBonsaiは、無視できないほど遅いモデルでした。M5のMacで回答1件あたりの中央値はQwenが{qwen['seconds_long']:.1f}秒、Bonsaiが{bonsai['seconds_long']:.1f}秒で、それぞれ{l_qwen.asked}件の回答のうち、Qwenは{l_qwen.timeouts}件、Bonsaiは{l_bonsai.timeouts}件がKaruiの20秒の制限に間に合いませんでした。Gemmaは{gemma['seconds_long']:.1f}秒で{ran_out_ja(l_gemma.timeouts)}。Appleのモデルは{apple['seconds_long']:.1f}秒で{ran_out_ja(l_apple.timeouts)}です。"),
 ]
 
 transfer = [
@@ -312,8 +337,8 @@ transfer = [
             [(f"{m['name']}, long prompt", f"{m['name_ja']}、長いプロンプト"), same(share(m["long"])), same(alarms(m["long"])), same(overall(m["long"]))],
             [(f"{m['name']}, yes/no", f"{m['name_ja']}、はい／いいえ"), same(share(m["yesno"])), same(alarms(m["yesno"])), same(overall(m["yesno"]))],
         )]),
-    p(f"Apple’s model barely moved, Qwen caught more, and Gemma missed most of what matters. With the yes/no question Qwen is the most accurate of the three overall, {overall(qwen['yesno'])} against {overall(apple['yesno'])} for Apple’s model ({p_text(yesno_overall_ps[('apple', 'qwen')])}), because it raises about half as many false alarms. It still misses {pct(qwen['yesno'].important - qwen['yesno'].caught, qwen['yesno'].important)} of my Important notifications, where Apple’s model misses {pct(apple['yesno'].important - apple['yesno'].caught, apple['yesno'].important)}. Each also got faster, Apple’s by about six times, Qwen’s by about four and Gemma’s by under three. A model an app brings needs its own wording and its own test, not Karui’s prompt as it stands.",
-      f"Appleのモデルはほとんど変わらず、Qwenはより多く拾うようになり、Gemmaは大事な通知のほとんどを見逃すようになりました。はい／いいえの質問では、全体で最も正確なのはQwenです。Qwenが{overall(qwen['yesno'])}、Appleのモデルが{overall(apple['yesno'])}で（{p_text(yesno_overall_ps[('apple', 'qwen')])}）、誤報がおよそ半分で済むためです。それでもQwenは重要な通知の{pct(qwen['yesno'].important - qwen['yesno'].caught, qwen['yesno'].important)}を見逃し、Appleのモデルが見逃すのは{pct(apple['yesno'].important - apple['yesno'].caught, apple['yesno'].important)}です。速度はどれも上がり、Appleのモデルは約6倍、Qwenは約4倍、Gemmaは3倍弱でした。アプリが用意するモデルには、Karuiのプロンプトをそのまま使うのではなく、そのモデル用の文面と、そのモデルでのテストが必要です。"),
+    p(f"Apple’s model barely moved, Qwen caught more, Bonsai caught less, and Gemma missed most of what matters. With the yes/no question Qwen is the most accurate of the four overall, {overall(qwen['yesno'])} against {overall(apple['yesno'])} for Apple’s model ({p_text(yesno_overall_ps[('apple', 'qwen')])}), because it raises about half as many false alarms; its lead over Bonsai, at {overall(bonsai['yesno'])}, isn’t clear ({p_text(yesno_qwen_bonsai)}). It still misses {pct(qwen['yesno'].important - qwen['yesno'].caught, qwen['yesno'].important)} of my Important notifications, where Apple’s model misses {pct(apple['yesno'].important - apple['yesno'].caught, apple['yesno'].important)}. Each also got faster, Apple’s by about six times, Qwen’s by about four, Bonsai’s by about three and Gemma’s by under three. A model an app brings needs its own wording and its own test, not Karui’s prompt as it stands.",
+      f"Appleのモデルはほとんど変わらず、Qwenはより多く拾うようになり、Bonsaiは拾える数が減り、Gemmaは大事な通知のほとんどを見逃すようになりました。はい／いいえの質問では、全体で最も正確なのはQwenです。Qwenが{overall(qwen['yesno'])}、Appleのモデルが{overall(apple['yesno'])}で（{p_text(yesno_overall_ps[('apple', 'qwen')])}）、誤報がおよそ半分で済むためです。{overall(bonsai['yesno'])}のBonsaiとの差は、はっきりしません（{p_text(yesno_qwen_bonsai)}）。それでもQwenは重要な通知の{pct(qwen['yesno'].important - qwen['yesno'].caught, qwen['yesno'].important)}を見逃し、Appleのモデルが見逃すのは{pct(apple['yesno'].important - apple['yesno'].caught, apple['yesno'].important)}です。速度はどれも上がり、Appleのモデルは約6倍、Qwenは約4倍、Bonsaiは約3倍、Gemmaは3倍弱でした。アプリが用意するモデルには、Karuiのプロンプトをそのまま使うのではなく、そのモデル用の文面と、そのモデルでのテストが必要です。"),
 ]
 
 runs_en = "Every model answered each notification three times, and the figures use the majority." if THREE_RUNS else ("Apple’s model answered each notification three times, and its figures use the majority. Qwen and Gemma answered once." if BOTH_ONCE else f"Apple’s model and {'Gemma' if ONCE_NAME == 'Qwen' else 'Qwen'} answered each notification three times, and their figures use the majority. {ONCE_NAME} answered once.")
@@ -324,8 +349,8 @@ how = [
     "      <ul>"
     + "<li>" + span("The notifications are the same 830 of my own as in ", "通知は、") + link("karui-technote-kn008.html", "KN008")
     + span(", graded by hand without seeing Karui’s answers; 221 of them are Important.", "と同じ、Karuiの答えを見ずに手作業で採点した自分の通知830件です。そのうち重要は221件です。") + "</li>"
-    + li("Foundation Models lets an app plug in a model of its own, and Karui’s classifier runs on it unchanged: the same instructions, the same prompt, and the same structured answer. Qwen and Gemma ran that way on an M5 Mac through Ollama, in 4-bit builds.",
-         "Foundation Modelsではアプリが独自のモデルを組み込めて、Karuiの分類器はそのまま動きます。指示も、プロンプトも、構造化された答えも同じです。QwenとGemmaは、この方法でM5のMac上のOllama（4ビット版）で動かしました。")
+    + li("Foundation Models lets an app plug in a model of its own, and Karui’s classifier runs on it unchanged: the same instructions, the same prompt, and the same structured answer. Qwen, Gemma and Bonsai ran that way on an M5 Mac through Ollama: Qwen and Gemma in 4-bit builds on Ollama 0.32.4, and Bonsai, Prism ML’s model with three-valued weights, on the newer Ollama 0.40.19.",
+         "Foundation Modelsではアプリが独自のモデルを組み込めて、Karuiの分類器はそのまま動きます。指示も、プロンプトも、構造化された答えも同じです。Qwen、Gemma、Bonsaiは、この方法でM5のMac上のOllamaで動かしました。QwenとGemmaは4ビット版をOllama 0.32.4で、重みが3通りの値を取るPrism MLのモデルであるBonsaiは、より新しいOllama 0.40.19で動かしています。")
     + li(runs_en + " An answer that took longer than Karui’s 20 seconds counts as no answer, as it would in the app.",
          runs_ja + "Karuiの20秒の制限を超えた答えは、アプリと同じく、答えなしとして数えています。")
     + "</ul>",
@@ -337,10 +362,10 @@ how = [
 caveats = [
     "      " + el("h2", "Caveats and next", "注意点と今後"),
     bullets(
-        li("The prompts favor Apple’s model, since that’s the one they were written and adjusted against. With wording of their own, Qwen or Gemma might do better than this.",
-           "プロンプトはAppleのモデルに有利です。そのモデルに合わせて書き、調整してきたものだからです。専用の文面を用意すれば、QwenやGemmaはこれより良い結果になるかもしれません。"),
-        li("Two models, both a little larger than Apple’s. A smaller one would be easier to ship and may be enough for a yes/no question; I haven’t tried one.",
-           "試したのは2つのモデルだけで、どちらもAppleのモデルより少し大きいものです。もっと小さいモデルのほうが同梱しやすく、はい／いいえの質問には十分かもしれませんが、まだ試していません。"),
+        li("The prompts favor Apple’s model, since that’s the one they were written and adjusted against. With wording of their own, the other three might do better than this.",
+           "プロンプトはAppleのモデルに有利です。そのモデルに合わせて書き、調整してきたものだからです。専用の文面を用意すれば、ほかの3つはこれより良い結果になるかもしれません。"),
+        li("Three models, each with more parameters than Apple’s. One with fewer would be easier still to ship and may be enough for a yes/no question; I haven’t tried one.",
+           "試したのは3つのモデルだけで、どれもAppleのモデルよりパラメータ数が多いものです。パラメータ数がもっと少ないモデルのほうがさらに同梱しやすく、はい／いいえの質問には十分かもしれませんが、まだ試していません。"),
         "<li>" + span("This ran on a Mac. On an iPhone, ", "これはMacでの結果です。iPhoneでは、")
         + f'<a href="https://developer.apple.com/documentation/metal/preparing-your-metal-app-to-run-in-the-background" {label("an app in the background can’t use the GPU", "バックグラウンドのアプリはGPUを使えません")}>an app in the background can’t use the GPU</a>'
         + span(", which is where models like these usually run. Karui sorts in the background, so a model it brought would have to run on the Neural Engine or the CPU there, and fit the memory an app gets. I haven’t tried either.",
@@ -355,6 +380,9 @@ revisions = [
     "      <ul><li>" + el("span", "2026-12-01", "2026-12-01", "karui-revision-date")
     + span(" Qwen and Gemma have now answered each notification three times; the first version had one run of each. With three runs, Qwen leads overall with the yes/no question, and the summary says so.",
            " QwenとGemmaが、各通知に3回ずつ答え終わりました。最初の版ではそれぞれ1回だけでした。3回の結果では、はい／いいえの質問でQwenが全体で最も正確になったため、冒頭の要約もそれに合わせました。")
+    + "</li><li>" + el("span", "2026-12-01", "2026-12-01", "karui-revision-date")
+    + span(" Added Bonsai 2 4B. With the long prompt it is more accurate overall than Apple’s model, which the earlier title said matched the open models, so the title and summary now say what held up: Apple’s model catches the most Important notifications.",
+           " Bonsai 2 4Bを追加しました。長いプロンプトでは、全体でAppleのモデルより正確です。以前のタイトルは「Appleのモデルはオープンモデルに並ぶ」としていたため、タイトルと要約を、変わらず成り立つ結果に合わせました。重要な通知を最も多く拾えるのはAppleのモデルです。")
     + "</li></ul>",
 ]
 

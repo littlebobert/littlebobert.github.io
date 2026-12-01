@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.2.18</title>
+            <pubDate>Tue, 01 Dec 2026 12:41:27 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>111</sparkle:version>
+            <sparkle:shortVersionString>1.2.18</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- A reply in a Slack direct-message thread no longer appears twice in the inbox.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.18/Karui-1.2.18-mac.zip" length="4264083" type="application/octet-stream" sparkle:edSignature="ov7QEndUOrF1KIOv4Pn4YftGg9ixG51N6wFG+MM8dHCqpo1khb3OvGFLi2xgr7wEcp5CNp7d3h1EtPeVx6ROAA=="/>
+        </item>
+        <item>
             <title>1.2.17</title>
             <pubDate>Tue, 01 Dec 2026 12:22:35 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,18 +37,6 @@
             <description sparkle:format="markdown"><![CDATA[- A hidden setting for trying a quicker on-device sort on this Mac. Nothing changes unless you set it.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.16/Karui-1.2.16-mac.zip" length="4255847" type="application/octet-stream" sparkle:edSignature="Kv+XEArCSx+DIsb0oufeywaOQcTzm4Pz9/ZviCj2tEUMD+hYGyv2Ype8rf7pM+ExJwXCUv8ShT84gdjBa8fADg=="/>
-        </item>
-        <item>
-            <title>1.2.15</title>
-            <pubDate>Mon, 30 Nov 2026 15:10:49 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>108</sparkle:version>
-            <sparkle:shortVersionString>1.2.15</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Groundwork for a quicker on-device sort on iPhone. Nothing changes on your Mac.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.15/Karui-1.2.15-mac.zip" length="4255394" type="application/octet-stream" sparkle:edSignature="4TEeom75yelnOnppicWJIjwxFd86024loabK8HSIEBfEtH6PG9ZW8z0ph2V38LNPxkbEm6z6J4I1xfqHdFOyDw=="/>
         </item>
     </channel>
 </rss>

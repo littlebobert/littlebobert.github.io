@@ -3,6 +3,18 @@
     <channel>
         <title>Sasu</title>
         <item>
+            <title>0.3.4</title>
+            <pubDate>Wed, 02 Dec 2026 14:08:41 +0900</pubDate>
+            <link>https://sasu.jp</link>
+            <sparkle:version>52</sparkle:version>
+            <sparkle:shortVersionString>0.3.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[Sasu now asks GPT-6 models for lighter reasoning on translations and furigana, so they should arrive faster.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.3.4/Sasu-0.3.4-mac.zip" length="4560646" type="application/octet-stream" sparkle:edSignature="41dFBZhiYP6NR76o/vhmXnEgoBvoHD5JwjMR4QQjijbFbq+1IOfomv/bQL4vY7amFyYJHOCsMrbXyDSmG0C5Ag=="/>
+        </item>
+        <item>
             <title>0.3.3</title>
             <pubDate>Wed, 25 Nov 2026 18:46:31 +0900</pubDate>
             <link>https://sasu.jp</link>
@@ -25,18 +37,6 @@
             <description sparkle:format="markdown"><![CDATA[Sasu now reserves space while furigana load, preventing transcript text from jumping when readings appear.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.3.2/Sasu-0.3.2-mac.zip" length="4978716" type="application/octet-stream" sparkle:edSignature="5iY8HGZpZb6yY1jgfCZEQMkSPch2Vj/FfV10dU9waVQ2Mf7OuU5ykitC6hK39YaTxNbC39ykkwCeEdAKYqLHAg=="/>
-        </item>
-        <item>
-            <title>0.3.1</title>
-            <pubDate>Thu, 05 Nov 2026 09:21:51 +0900</pubDate>
-            <link>https://sasu.jp</link>
-            <sparkle:version>49</sparkle:version>
-            <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[Fixed the transcript scrolling so it stays pinned to the bottom when furigana appear or are toggled.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.3.1/Sasu-0.3.1-mac.zip" length="4974184" type="application/octet-stream" sparkle:edSignature="Amq8v/0yTEtD0AQ5sehmrChx73eTVBKJ3RvwWwtajn2aqCdJwiavWaMoYzYrWFb0TLdHcYW8NgBB3jBDW6CSDg=="/>
         </item>
     </channel>
 </rss>

@@ -3,6 +3,19 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.3.0</title>
+            <pubDate>Wed, 02 Dec 2026 11:40:47 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>114</sparkle:version>
+            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Bulk mail from a sender new to you is no longer sorted Important just because it reads like a personal note. Karui for Mac recognises it from Spark’s own marks (an unsubscribe link and a new sender) and sorts it Neutral.
+- When your iPhone called such an email Important, the Mac now tells it, and the iPhone lowers it to Neutral and withdraws its alert. This part needs the next Karui for iPhone update.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.3.0/Karui-1.3.0-mac.zip" length="4278885" type="application/octet-stream" sparkle:edSignature="NVZzNG9ig0ulVNe5u9/Gcy4zvViu15ZJ1tNJOlVhjUTmZBnPAdi0kXQxG3r0PFwspgA+jCeUJHGR97nfozzMBw=="/>
+        </item>
+        <item>
             <title>1.2.20</title>
             <pubDate>Tue, 01 Dec 2026 15:29:38 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[- A long group message in Messages no longer appears twice in the inbox.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.19/Karui-1.2.19-mac.zip" length="4264400" type="application/octet-stream" sparkle:edSignature="c4OPGkP/P+tDAitlKy+OUKi92pdiXsLQ13Ku7B4HxYk1YYI3yd4K29HN6rZCKxXwbaBuem/zCjPzxEtN8C5oDw=="/>
-        </item>
-        <item>
-            <title>1.2.18</title>
-            <pubDate>Tue, 01 Dec 2026 12:41:27 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>111</sparkle:version>
-            <sparkle:shortVersionString>1.2.18</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- A reply in a Slack direct-message thread no longer appears twice in the inbox.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.18/Karui-1.2.18-mac.zip" length="4264083" type="application/octet-stream" sparkle:edSignature="ov7QEndUOrF1KIOv4Pn4YftGg9ixG51N6wFG+MM8dHCqpo1khb3OvGFLi2xgr7wEcp5CNp7d3h1EtPeVx6ROAA=="/>
         </item>
     </channel>
 </rss>

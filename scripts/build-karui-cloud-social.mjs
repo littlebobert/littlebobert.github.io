@@ -46,7 +46,7 @@ const background = Buffer.from(`
   <text x="82" y="${iconTop + iconSize + 44}" font-family="Verdana" font-size="21" fill="${navy}">OpenAI’s decision model categorizes your notifications.</text>
   <text x="80" y="${iconTop + iconSize + 112}" font-family="Verdana" font-weight="bold" font-size="40" fill="${navy}">30% fewer</text>
   <text x="80" y="${iconTop + iconSize + 160}" font-family="Verdana" font-weight="bold" font-size="40" fill="${navy}">categorization mistakes</text>
-  <text x="82" y="${iconTop + iconSize + 212}" font-family="Verdana" font-size="22" fill="${muted}">Optional. Off by default. Free up to 300 a day.</text>
+  <text x="82" y="${iconTop + iconSize + 212}" font-family="Verdana" font-size="20" fill="${muted}">Optional. Off by default. Free for now, up to 300 a day.</text>
 </svg>
 `);
 

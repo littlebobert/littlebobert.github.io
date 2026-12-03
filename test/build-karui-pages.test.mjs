@@ -377,12 +377,12 @@ test('builds the Karui Cloud page in English and Japanese, linked from every pag
   assert.match(page, /<a href="\/technotes\/kn006"[^>]*>KN006: /);
   assert.match(page, />Keeps categorizing when your iPhone is unplugged and Karui is in the background</);
   assert.match(page, /<a href="\/technotes\/kn001"[^>]*>KN001: /);
-  assert.match(page, />Free up to 300 notifications a day</);
+  assert.match(page, />Free for now, up to 300 notifications a day</);
   assert.match(page, /<a href="\/privacy"[^>]*>Privacy Policy<\/a>/);
 
   const japanesePage = await readOutputFile('ja/cloud/index.html');
-  assert.match(japanesePage, />1日300件の通知まで無料</);
-  assert.doesNotMatch(japanesePage, />Free up to 300 notifications a day</);
+  assert.match(japanesePage, />当面は無料、1日300件の通知まで</);
+  assert.doesNotMatch(japanesePage, />Free for now, up to 300 notifications a day</);
 
   for (const route of ['index.html', 'mac/index.html', 'privacy/index.html', 'changelog/index.html', 'support/index.html', 'specs/index.html', 'technotes/index.html', 'technotes/kn009/index.html', 'guides/index.html', 'acknowledgements/index.html']) {
     assert.match(await readOutputFile(route), /<p class="footer-links">.*<a href="\/cloud"[^>]*>Karui Cloud<\/a>/, route);

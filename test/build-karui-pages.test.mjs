@@ -205,7 +205,7 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
   assert.match(kn008Page, /href="\/technotes\/kn006"/);
   assert.match(kn008Page, /href="\/technotes\/kn009"/);
   assert.match(technotesPage, /href="\/technotes\/kn009"/);
-  assert.match(kn009Page, /<h1[^>]*>KN009: Apple’s On-Device Model Matches Larger Open Models at Categorizing Notifications<\/h1>/);
+  assert.match(kn009Page, /<h1[^>]*>KN009: Apple’s On-Device Model Catches More Important Notifications Than Three Larger Open Models<\/h1>/);
   assert.match(kn009Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn009">/);
   assert.match(kn009Page, /href="\/technotes\/kn008"/);
   assert.match(specsPage, /href="\/technotes\/kn001"/);

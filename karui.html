@@ -103,7 +103,15 @@
        carved it, and the download button, and More at the bottom edge leading to the
        rest of the page. As tall as the window, less the padding above it (the body's
        12pt and the page's 8pt), so the rest starts just below the fold. */
-    .karui-intro { display: flex; flex-direction: column; min-height: calc(100vh - 20pt); min-height: calc(100svh - 20pt); }
+    .karui-intro { --karui-intro-above: 20pt; --karui-intro-under: 0px; display: flex; flex-direction: column; min-height: calc(100vh - var(--karui-intro-above)); }
+    /* On an iPhone, Safari's toolbar floats over the page, and the page shows through
+       and around it, below the window the browser reports. There the first screen runs
+       on to the bottom of the phone's screen, with blank space after More: More stays
+       just above the toolbar, and nothing of the rest of the page is behind it. */
+    @supports (height: 100svh) {
+      .karui-intro { min-height: calc(100svh - var(--karui-intro-above) + var(--karui-intro-under)); }
+      .karui-intro::after { content: ""; flex: none; height: var(--karui-intro-under); }
+    }
     .karui-intro .language-switcher { padding-bottom: 0; }
     .karui-intro-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8pt; padding: 10pt 0; text-align: center; }
     /* The size it is on /hanko, smaller in a short window so the download button stays
@@ -204,7 +212,12 @@
 
     @media (max-width: 560px) {
       .sasu-page { padding-top: 4pt; padding-bottom: 36pt; }
-      .karui-intro { min-height: calc(100vh - 16pt); min-height: calc(100svh - 16pt); }
+      /* The script at the top of the first screen gives the screen's height. Without
+         it, the window at its largest, which covers part of what shows. */
+      .karui-intro { --karui-intro-above: 16pt; }
+      @supports (height: 100svh) {
+        .karui-intro { --karui-intro-under: max(var(--karui-screen-height, 0px) - 100svh, 100lvh - 100svh); }
+      }
       .karui-compare-table tbody th { width: 46%; }
       .karui-compare-table .karui-compare-focus { width: 34%; }
       .karui-compare-table .karui-compare-karui { width: 20%; }
@@ -229,6 +242,13 @@
 <body class="sasu-site">
   <main class="sasu-page">
     <section class="karui-intro">
+      <script>
+        // On a phone, how tall its screen is, for the blank space under More (see the
+        // styles). Not on a computer, where a narrow window is far shorter than the screen.
+        if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
+          document.documentElement.style.setProperty('--karui-screen-height', `${Math.max(screen.width, screen.height)}px`);
+        }
+      </script>
       <div class="language-switcher">
         <select id="language-select" aria-label="Language">
           <option value="en">English</option>

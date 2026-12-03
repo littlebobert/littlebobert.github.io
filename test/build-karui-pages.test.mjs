@@ -154,6 +154,10 @@ test('builds the changelog page and links to it from every page', async () => {
   }
   // More goes away once the page has scrolled a little.
   assert.match(pages[0], /classList\.toggle\('is-scrolled', window\.scrollY > 24\)/);
+  // On a phone the first screen runs to the bottom of the screen, under Safari's toolbar.
+  assert.match(pages[0], /setProperty\('--karui-screen-height', `\$\{Math\.max\(screen\.width, screen\.height\)\}px`\)/);
+  assert.match(pages[0], /--karui-intro-under: max\(var\(--karui-screen-height, 0px\) - 100svh, 100lvh - 100svh\)/);
+  assert.match(pages[0], /\.karui-intro::after \{ content: ""; flex: none; height: var\(--karui-intro-under\); \}/);
   // The seal is on the first screen only: the hero below no longer has a small one.
   // /hanko, with the longer explanation, is still there and inks in the same way.
   assert.doesNotMatch(pages[0], /karui-hero-seal|karui-hero-stamped|karui-seal-tagline\.png/);

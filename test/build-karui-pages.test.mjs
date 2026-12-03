@@ -426,3 +426,14 @@ test('publishes latest-release.json for the portfolio desk accessory without pen
   }
   assert.match(headers, /\/latest-release\.json[\s\S]*Access-Control-Allow-Origin: \*/);
 });
+
+test('lists Apple Intelligence’s tight quotas on Known Issues, with what to do about them', async () => {
+  const [english, japanese] = await Promise.all([readOutputFile('known-issues/index.html'), readOutputFile('ja/known-issues/index.html')]);
+  // First on the page, since it affects every notification a model would have categorized.
+  assert.match(english, /Karui 1\.3\.1<\/p>\s*<\/section>\s*<section class="karui-section">\s*<h2[^>]*>Apple Intelligence’s quotas are tight, so some notifications may be categorized by simple rules<\/h2>/);
+  assert.match(english, /<a href="\/technotes\/kn001"[^>]*>KN001: [^<]*<\/a>/);
+  assert.match(english, /<li><span[^>]*>Turn on <\/span><a href="\/cloud"[^>]*>Karui Cloud<\/a>/);
+  assert.match(japanese, /<h2[^>]*>Apple Intelligenceの利用上限が厳しく、一部の通知は簡単なルールで分類されることがある<\/h2>/);
+  assert.match(japanese, /<a href="\/ja\/technotes\/kn001"[^>]*>KN001：[^<]*<\/a><span[^>]*>にあります。<\/span>/);
+  assert.match(japanese, /<li><span[^>]*><\/span><a href="\/ja\/cloud"[^>]*>Karui Cloud<\/a><span[^>]*>をKaruiの設定でオンにする。/);
+});

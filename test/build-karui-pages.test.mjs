@@ -153,7 +153,7 @@ test('publishes llms.txt with links to pages that exist', async () => {
   const llms = await readOutputFile('llms.txt');
   assert.match(llms, /^# Karui\n\n> /);
   const routes = [...llms.matchAll(/\]\(https:\/\/karui\.jp\/([a-z0-9/-]*)\)/g)].map((match) => match[1]);
-  assert.deepEqual(routes, ['guides/unwanted-notifications', 'guides/unsent-messages', 'specs', 'technotes/kn001', 'technotes/kn002', 'technotes/kn004', 'technotes/kn005', 'technotes/kn006', 'technotes/kn007', 'technotes/kn008', 'technotes/kn009', '', 'changelog', 'support', 'known-issues', 'privacy', 'technotes', 'guides', 'acknowledgements']);
+  assert.deepEqual(routes, ['guides/unwanted-notifications', 'guides/unsent-messages', 'specs', 'technotes/kn001', 'technotes/kn002', 'technotes/kn004', 'technotes/kn005', 'technotes/kn006', 'technotes/kn007', 'technotes/kn008', 'technotes/kn009', '', 'cloud', 'changelog', 'support', 'known-issues', 'privacy', 'technotes', 'guides', 'acknowledgements']);
   for (const route of routes) {
     await readOutputFile(route ? `${route}/index.html` : 'index.html');
   }
@@ -363,6 +363,32 @@ test('builds the guides in English and Japanese, linked from every page footer',
   }
   assert.match(await readOutputFile('ja/index.html'), /href="\/ja\/guides"/);
   assert.match(await readOutputFile('ko/index.html'), />가이드</);
+});
+
+test('builds the Karui Cloud page in English and Japanese, linked from every page footer', async () => {
+  const page = await readOutputFile('cloud/index.html');
+  assert.match(page, /<h1[^>]*>Karui Cloud<\/h1>/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/karui\.jp\/cloud">/);
+  // Its own card when shared, not the site's.
+  assert.match(page, /<meta property="og:image" content="https:\/\/karui\.jp\/assets\/karui-cloud-social\.png\?v=\d+">/);
+  await access(path.join(outputDirectory, 'assets', 'karui-cloud-social.png'));
+  // The three things it's for, and where the first two are measured.
+  assert.match(page, />About 30% fewer mistakes than Apple Intelligence</);
+  assert.match(page, /<a href="\/technotes\/kn006"[^>]*>KN006: /);
+  assert.match(page, />Keeps categorizing when your iPhone is unplugged and Karui is in the background</);
+  assert.match(page, /<a href="\/technotes\/kn001"[^>]*>KN001: /);
+  assert.match(page, />Free up to 300 notifications a day</);
+  assert.match(page, /<a href="\/privacy"[^>]*>Privacy Policy<\/a>/);
+
+  const japanesePage = await readOutputFile('ja/cloud/index.html');
+  assert.match(japanesePage, />1日300件の通知まで無料</);
+  assert.doesNotMatch(japanesePage, />Free up to 300 notifications a day</);
+
+  for (const route of ['index.html', 'mac/index.html', 'privacy/index.html', 'changelog/index.html', 'support/index.html', 'specs/index.html', 'technotes/index.html', 'technotes/kn009/index.html', 'guides/index.html', 'acknowledgements/index.html']) {
+    assert.match(await readOutputFile(route), /<p class="footer-links">.*<a href="\/cloud"[^>]*>Karui Cloud<\/a>/, route);
+  }
+  // Not a link to itself.
+  assert.doesNotMatch(page, /<p class="footer-links">.*<a href="\/cloud"/);
 });
 
 test('publishes latest-release.json for the portfolio desk accessory without pending builds or no-changes lines', async () => {

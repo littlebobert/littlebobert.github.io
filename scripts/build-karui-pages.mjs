@@ -52,6 +52,8 @@ const assetFiles = [
   'karui-seal-tagline.png',
   'karui-seal-tagline-large.png',
   'karui-social.png',
+  // The card for sharing the Karui Cloud page.
+  'karui-cloud-social.png',
   // Apple's Download on the App Store badge, black, in each language the home page has.
   ...['en', 'ja', 'ko', 'de'].map((language) => `karui-app-store-badge-${language}.svg`),
   // KN004's App Privacy Report screenshot.
@@ -94,6 +96,7 @@ await Promise.all([
   mkdir(path.join(outputDirectory, 'guides', 'unwanted-notifications'), { recursive: true }),
   mkdir(path.join(outputDirectory, 'guides', 'unsent-messages'), { recursive: true }),
   mkdir(path.join(outputDirectory, 'known-issues'), { recursive: true }),
+  mkdir(path.join(outputDirectory, 'cloud'), { recursive: true }),
 ]);
 
 await Promise.all(
@@ -130,6 +133,7 @@ function createDeployedPage(source) {
     .replaceAll('href="karui-privacy.html"', 'href="/privacy"')
     .replaceAll('href="karui-support.html"', 'href="/support"')
     .replaceAll('href="karui-known-issues.html"', 'href="/known-issues"')
+    .replaceAll('href="karui-cloud.html"', 'href="/cloud"')
     .replaceAll(
       'href="karui-acknowledgements.html"',
       'href="/acknowledgements"',
@@ -196,6 +200,7 @@ const technicalPages = [
   ['karui-seal.html', ['seal.html', 'seal/index.html']],
   ['karui-qr.html', ['qr.html', 'qr/index.html']],
   ['karui-known-issues.html', ['known-issues.html', 'known-issues/index.html']],
+  ['karui-cloud.html', ['cloud.html', 'cloud/index.html']],
   ['karui-specs.html', ['specs.html', 'specs/index.html']],
   ['karui-technotes.html', ['technotes.html', 'technotes/index.html']],
   ['karui-technote-kn001.html', ['technotes/kn001.html', 'technotes/kn001/index.html']],
@@ -363,6 +368,7 @@ const sitemapRoutes = [
   'mac',
   'support',
   'known-issues',
+  'cloud',
   'privacy',
   'changelog',
   'technotes',

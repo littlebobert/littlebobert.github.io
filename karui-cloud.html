@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Karui Cloud</title>
+  <link href="sasu-common.css?v=5" rel="stylesheet">
+  <link href="karui-animated-icon.css?v=2" rel="stylesheet">
+  <link rel="icon" href="assets/karui-glass-favicon.png?v=1" type="image/png">
+  <link rel="apple-touch-icon" href="assets/karui-glass-icon.png?v=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body.sasu-site { background: #fff; }
+    .sasu-page { padding-top: 8pt; padding-bottom: 24pt; }
+    .karui-section { padding: 6pt 0 5pt; }
+    .karui-section p { margin: 0; }
+    .karui-section p + p, .karui-section ul + p, .karui-section ol + p { margin-top: 7pt; }
+    .karui-section ul, .karui-section ol { padding-left: 20pt; }
+    .karui-footer { padding: 10pt 0 8pt; color: #555; text-align: center; }
+    .karui-footer p { margin: 4pt 0; }
+    .footer-links .footer-separator { margin: 0 6pt; color: #777; }
+    /* Keep two-word links like Tech Specs whole; the row wraps at the <wbr> after each separator. */
+    .footer-links a { white-space: nowrap; }
+    @media (max-width: 560px) { .sasu-page { padding-top: 4pt; padding-bottom: 36pt; } }
+    .karui-section h2 { margin: 6pt 0 4pt; }
+    .karui-section h3 { margin: 8pt 0 3pt; }
+    .karui-section h2 + h3 { margin-top: 0; }
+    .karui-section li + li { margin-top: 3pt; }
+    .karui-section p + ul, .karui-section p + ol { margin-top: 6pt; }
+    .karui-section h2 + ul, .karui-section h2 + ol { margin-top: 0; }
+    .karui-section > ul:last-child, .karui-section > ol:last-child { margin-bottom: 0; }
+    .karui-code { background: #f4f3ee; border-radius: 8px; padding: 8pt 10pt; overflow-x: auto; font-size: calc(0.85em + 1pt); line-height: 1.4; }
+    .karui-table { border-collapse: collapse; width: 100%; margin: 4pt 0; }
+    .karui-table th, .karui-table td { border-bottom: 1px solid #e3e1da; padding: 5pt 6pt 5pt 0; text-align: left; vertical-align: top; }
+    .karui-table th { color: #555; font-weight: 600; }
+    .karui-table td:first-child, .karui-table th:first-child { white-space: nowrap; padding-right: 14pt; }
+    .karui-table-note { color: #555; font-size: 0.85em; margin-top: 3pt !important; }
+    .karui-quote { margin: 6pt 0 6pt 0; padding: 2pt 0 2pt 10pt; border-left: 3px solid #d8d6ce; color: #333; }
+    .karui-revision-date { font-weight: 600; }
+    .swift-string { color: #c41a16; }
+    .swift-keyword { color: #9b2393; font-weight: 600; }
+    .swift-type { color: #3900a0; }
+    .swift-function { color: #326d74; }
+    .karui-note-list li + li { margin-top: 8pt; }
+    .karui-note-meta { color: #555; font-size: 0.9em; }
+    .karui-breadcrumbs { color: #666; margin: 2pt 0 12pt; }
+    .karui-breadcrumbs a { color: #666; }
+    .karui-breadcrumb-separator { margin: 0 5pt; color: #999; }
+    /* The maker line, as the home page has it: photo, name seal, and who made Karui. */
+    .karui-maker { display: flex; flex-direction: column-reverse; align-items: center; gap: 6pt; margin-top: 10pt !important; }
+    .karui-maker-marks { display: flex; align-items: center; justify-content: center; gap: 6pt; }
+    .karui-maker-photo { width: 40px; height: 51px; border-radius: 5px; object-fit: cover; flex: none; }
+    .karui-maker-text { text-align: center; line-height: 1.65em; color: black; }
+    /* A surname seal beside the photo, as tall and with the same corners. */
+    .karui-maker-seal { width: 24px; height: 51px; flex: none; }
+    /* The photo and seal are links; the pointer covers all of each, not just the drawn lines. */
+    .karui-seal-trigger, .karui-maker-photo-link { display: flex; flex: none; cursor: pointer; }
+    .karui-seal-trigger { margin-left: -2pt; }
+    .karui-seal-trigger img, .karui-maker-photo-link img { cursor: pointer; }
+  </style>
+  <link rel="canonical" href="https://karui.jp/cloud">
+  <meta name="description" content="Karui Cloud is an optional way to categorize your notifications: about 30% fewer mistakes than Apple Intelligence, no trouble when your iPhone is unplugged, and free up to 300 notifications a day." data-label-en="Karui Cloud is an optional way to categorize your notifications: about 30% fewer mistakes than Apple Intelligence, no trouble when your iPhone is unplugged, and free up to 300 notifications a day." data-label-ja="Karui Cloudは、通知を分類するための任意の機能です。Apple Intelligenceより間違いが約30%少なく、iPhoneを電源につないでいなくても動き、1日300件まで無料です。">
+  <meta property="og:title" content="Karui Cloud" data-label-en="Karui Cloud" data-label-ja="Karui Cloud">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://karui.jp/cloud">
+  <meta property="og:site_name" content="Karui">
+  <meta property="og:description" content="Karui Cloud is an optional way to categorize your notifications: about 30% fewer mistakes than Apple Intelligence, no trouble when your iPhone is unplugged, and free up to 300 notifications a day." data-label-en="Karui Cloud is an optional way to categorize your notifications: about 30% fewer mistakes than Apple Intelligence, no trouble when your iPhone is unplugged, and free up to 300 notifications a day." data-label-ja="Karui Cloudは、通知を分類するための任意の機能です。Apple Intelligenceより間違いが約30%少なく、iPhoneを電源につないでいなくても動き、1日300件まで無料です。">
+  <meta property="og:image" content="https://karui.jp/assets/karui-cloud-social.png?v=1">
+  <meta property="og:image:secure_url" content="https://karui.jp/assets/karui-cloud-social.png?v=1">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Karui Cloud: OpenAI’s decision model categorizes your notifications. 30% fewer categorization mistakes. Optional, off by default, free up to 300 a day." data-label-en="Karui Cloud: OpenAI’s decision model categorizes your notifications. 30% fewer categorization mistakes. Optional, off by default, free up to 300 a day." data-label-ja="Karui Cloud：OpenAIの判定用モデルが通知を分類。分類の間違いが30%減。任意の機能で、最初はオフ、1日300件まで無料。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Karui Cloud" data-label-en="Karui Cloud" data-label-ja="Karui Cloud">
+  <meta name="twitter:description" content="Karui Cloud is an optional way to categorize your notifications: about 30% fewer mistakes than Apple Intelligence, no trouble when your iPhone is unplugged, and free up to 300 notifications a day." data-label-en="Karui Cloud is an optional way to categorize your notifications: about 30% fewer mistakes than Apple Intelligence, no trouble when your iPhone is unplugged, and free up to 300 notifications a day." data-label-ja="Karui Cloudは、通知を分類するための任意の機能です。Apple Intelligenceより間違いが約30%少なく、iPhoneを電源につないでいなくても動き、1日300件まで無料です。">
+  <meta name="twitter:image" content="https://karui.jp/assets/karui-cloud-social.png?v=1">
+  <meta name="twitter:image:alt" content="Karui Cloud: OpenAI’s decision model categorizes your notifications. 30% fewer categorization mistakes. Optional, off by default, free up to 300 a day." data-label-en="Karui Cloud: OpenAI’s decision model categorizes your notifications. 30% fewer categorization mistakes. Optional, off by default, free up to 300 a day." data-label-ja="Karui Cloud：OpenAIの判定用モデルが通知を分類。分類の間違いが30%減。任意の機能で、最初はオフ、1日300件まで無料。">
+</head>
+<body class="sasu-site">
+  <main class="sasu-page">
+    <div class="language-switcher"><button class="language-switch" type="button" aria-label="日本語に切り替える">日本語</button></div>
+    <nav class="karui-breadcrumbs" aria-label="Breadcrumb"><a href="karui.html" data-label-en="Karui" data-label-ja="Karui">Karui</a><span class="karui-breadcrumb-separator" aria-hidden="true">›</span><span aria-current="page" data-label-en="Karui Cloud" data-label-ja="Karui Cloud">Karui Cloud</span></nav>
+    <section class="sasu-hero">
+      <div class="sasu-hero-header">
+        <a href="karui.html"><span class="karui-icon"><span class="karui-icon-shape"><img src="assets/karui-icon-sketch.jpg?v=16" alt="Karui app icon" data-alt-en="Karui app icon" data-alt-ja="Karuiアプリアイコン" width="64" height="64"><video src="assets/karui-icon-sketch.mp4?v=16" muted loop playsinline preload="auto" aria-hidden="true"></video></span></span></a>
+        <div><h1 data-label-en="Karui Cloud" data-label-ja="Karui Cloud">Karui Cloud</h1><div class="sasu-subtitle">Karui</div></div>
+      </div>
+    </section>
+    <section class="karui-section">
+      <p data-label-en="Karui Cloud is an optional way for Karui to categorize your notifications. OpenAI’s decision model chooses each notification’s category in place of Apple Intelligence. It’s off unless you turn it on." data-label-ja="Karui Cloudは、Karuiが通知を分類するための任意の機能です。Apple Intelligenceの代わりに、OpenAIの判定用モデルが通知ごとのカテゴリを決めます。オンにしない限りオフのままです。">Karui Cloud is an optional way for Karui to categorize your notifications. OpenAI’s decision model chooses each notification’s category in place of Apple Intelligence. It’s off unless you turn it on.</p>
+      <p class="karui-note-meta" data-label-en="Updated December 3, 2026 · Karui 1.3" data-label-ja="2026年12月3日更新 · Karui 1.3">Updated December 3, 2026 · Karui 1.3</p>
+    </section>
+    <section class="karui-section">
+      <h2 data-label-en="About 30% fewer mistakes than Apple Intelligence" data-label-ja="Apple Intelligenceより間違いが約30%少ない">About 30% fewer mistakes than Apple Intelligence</h2>
+      <p><span data-label-en="I graded hundreds of my own notifications by hand and had each model categorize them. OpenAI’s decision model made about 30% fewer mistakes than Apple’s models, and it caught more of the notifications I’d marked Important. The numbers are in " data-label-ja="私自身の通知数百件を手作業で採点し、各モデルに分類させました。OpenAIの判定用モデルは、Appleのモデルより間違いが約30%少なく、私が「重要」とした通知もより多く拾いました。数字は">I graded hundreds of my own notifications by hand and had each model categorize them. OpenAI’s decision model made about 30% fewer mistakes than Apple’s models, and it caught more of the notifications I’d marked Important. The numbers are in </span><a href="karui-technote-kn006.html" data-label-en="KN006: Frontier Models Beat Private Cloud Compute at Categorizing Notifications" data-label-ja="KN006：通知の分類では、最先端のモデルがPrivate Cloud Computeを上回る">KN006: Frontier Models Beat Private Cloud Compute at Categorizing Notifications</a><span data-label-en="." data-label-ja="にあります。">.</span></p>
+    </section>
+    <section class="karui-section">
+      <h2 data-label-en="Keeps categorizing when your iPhone is unplugged and Karui is in the background" data-label-ja="iPhoneを電源につないでいなくても、Karuiがバックグラウンドでも分類が止まらない">Keeps categorizing when your iPhone is unplugged and Karui is in the background</h2>
+      <p><span data-label-en="Apple’s on-device model refuses most of Karui’s requests when your iPhone isn’t plugged in and Karui is in the background, which is when most notifications arrive (" data-label-ja="iPhoneを電源につないでおらず、Karuiがバックグラウンドにあるとき、Appleのオンデバイスモデルは、Karuiのリクエストの大半を拒否します。通知の多くが届くのは、まさにそのときです（">Apple’s on-device model refuses most of Karui’s requests when your iPhone isn’t plugged in and Karui is in the background, which is when most notifications arrive (</span><a href="karui-technote-kn001.html" data-label-en="KN001: Apple’s On-Device Model Refuses Most of Karui’s Background Requests Unless the iPhone Is Plugged In" data-label-ja="KN001：Appleのオンデバイスモデルは、iPhoneを電源につないでいない限り、Karuiのバックグラウンドリクエストの大半を拒否する">KN001: Apple’s On-Device Model Refuses Most of Karui’s Background Requests Unless the iPhone Is Plugged In</a><span data-label-en="). Apple Intelligence’s cloud models now have tight daily quotas as well. When neither answers, Karui falls back to simple rules." data-label-ja="）。Apple Intelligenceのクラウドモデルにも、厳しい1日の利用上限が設けられました。どちらも答えないとき、Karuiは簡単なルールで分類します。">). Apple Intelligence’s cloud models now have tight daily quotas as well. When neither answers, Karui falls back to simple rules.</span></p>
+      <p data-label-en="Karui Cloud is a request to a server, so it answers the same way whether your iPhone is plugged in or not, usually within a second or two. It needs an internet connection." data-label-ja="Karui Cloudはサーバーへのリクエストなので、iPhoneを電源につないでいてもいなくても同じように答えが返ります。たいていは1〜2秒です。インターネット接続が必要です。">Karui Cloud is a request to a server, so it answers the same way whether your iPhone is plugged in or not, usually within a second or two. It needs an internet connection.</p>
+    </section>
+    <section class="karui-section">
+      <h2 data-label-en="Free up to 300 notifications a day" data-label-ja="1日300件の通知まで無料">Free up to 300 notifications a day</h2>
+      <p data-label-en="Karui Cloud is free. Each iPhone can have 300 notifications categorized a day, shared with Karui for Mac if you use it. Notifications Karui decides by its own rules, such as those from your VIPs, don’t count." data-label-ja="Karui Cloudは無料です。iPhone 1台につき1日300件の通知を分類でき、Mac版Karuiを使っている場合はその分も含みます。VIPからの通知など、Karuiが独自のルールで判定する通知は数に入りません。">Karui Cloud is free. Each iPhone can have 300 notifications categorized a day, shared with Karui for Mac if you use it. Notifications Karui decides by its own rules, such as those from your VIPs, don’t count.</p>
+      <p data-label-en="Past 300, Karui categorizes with Apple’s models as it did before, until the day turns over at midnight UTC." data-label-ja="300件を超えると、協定世界時（UTC）の午前0時に日付が変わるまで、Karuiはこれまでどおり Appleのモデルで分類します。">Past 300, Karui categorizes with Apple’s models as it did before, until the day turns over at midnight UTC.</p>
+    </section>
+    <section class="karui-section">
+      <h2 data-label-en="What’s sent, and where" data-label-ja="何がどこに送信されるか">What’s sent, and where</h2>
+      <ul>
+        <li data-label-en="The notification’s text and app name" data-label-ja="通知の本文とアプリ名">The notification’s text and app name</li>
+        <li data-label-en="Whether the app is one of your important apps" data-label-ja="そのアプリが重要なアプリかどうか">Whether the app is one of your important apps</li>
+        <li data-label-en="Your names" data-label-ja="あなたの名前">Your names</li>
+        <li data-label-en="Your Important, Neutral, and Spam terms" data-label-ja="「重要」「通常」「スパム」の語句">Your Important, Neutral, and Spam terms</li>
+      </ul>
+      <p><span data-label-en="This goes through Karui’s server and Vercel’s AI Gateway to OpenAI under zero-data-retention terms, though OpenAI may still keep content its safety checks flag. Karui’s server never stores or logs notifications; it keeps a count of how many your copy of Karui had categorized today. Unlike Apple’s Private Cloud Compute, this is a promise, not something your iPhone can verify. The " data-label-ja="これらは、KaruiのサーバーとVercelのAI Gatewayを経由し、データを保持しない条件でOpenAIに送られます。ただしOpenAIは、安全性チェックで検出された内容を保持することがあります。Karuiのサーバーが通知を保存・記録することはなく、あなたのKaruiが今日分類を依頼した回数だけを数えます。AppleのPrivate Cloud Computeとは違い、これは約束であり、iPhoneが確かめられるものではありません。詳しくは">This goes through Karui’s server and Vercel’s AI Gateway to OpenAI under zero-data-retention terms, though OpenAI may still keep content its safety checks flag. Karui’s server never stores or logs notifications; it keeps a count of how many your copy of Karui had categorized today. Unlike Apple’s Private Cloud Compute, this is a promise, not something your iPhone can verify. The </span><a href="karui-privacy.html" data-label-en="Privacy Policy" data-label-ja="プライバシーポリシー">Privacy Policy</a><span data-label-en=" has the details." data-label-ja="をご覧ください。"> has the details.</span></p>
+      <p data-label-en="Never sent: notifications Karui decides by its own rules (from your VIPs, mentioning you, containing a one-time code, or reminding you of your own events), anything from senders you’ve silenced, VIP contact details, and calendar events." data-label-ja="送信されないもの：Karuiが独自のルールで判定する通知（VIPからのもの、あなたへのメンション、ワンタイムコードを含むもの、あなた自身の予定のリマインダー）、消音にした送信者からの通知、VIPの連絡先情報、カレンダーの予定。">Never sent: notifications Karui decides by its own rules (from your VIPs, mentioning you, containing a one-time code, or reminding you of your own events), anything from senders you’ve silenced, VIP contact details, and calendar events.</p>
+    </section>
+    <section class="karui-section">
+      <h2 data-label-en="Turning it on" data-label-ja="オンにするには">Turning it on</h2>
+      <p data-label-en="In Karui 1.3 or later, open Settings → Karui Cloud and turn on “Sort with Karui Cloud”. Karui shows what will be sent before anything is. You can turn it off there at any time." data-label-ja="Karui 1.3以降で、設定の「Karui Cloud」を開き、「Karui Cloudで分類」をオンにします。送信が始まる前に、何が送信されるかが表示されます。同じ画面でいつでもオフにできます。">In Karui 1.3 or later, open Settings → Karui Cloud and turn on “Sort with Karui Cloud”. Karui shows what will be sent before anything is. You can turn it off there at any time.</p>
+      <p><span data-label-en="With “Show History on your Mac” on, " data-label-ja="「Macに履歴を表示」がオンのときは、">With “Show History on your Mac” on, </span><a href="karui-mac.html" data-label-en="Karui for Mac" data-label-ja="Mac版Karui">Karui for Mac</a><span data-label-en=" categorizes with Karui Cloud too." data-label-ja="もKarui Cloudで分類します。"> categorizes with Karui Cloud too.</span></p>
+      <p><a href="karui.html" data-label-en="← Home" data-label-ja="← ホーム">← Home</a></p>
+    </section>
+    <footer class="karui-footer"><p class="footer-links"><a href="karui.html" data-label-en="Home" data-label-ja="ホーム">Home</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-changelog.html" data-label-en="Changelog" data-label-ja="変更履歴">Changelog</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-support.html" data-label-en="Support" data-label-ja="サポート">Support</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-known-issues.html" data-label-en="Known Issues" data-label-ja="既知の問題">Known Issues</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-guides.html" data-label-en="Guides" data-label-ja="ガイド">Guides</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-specs.html" data-label-en="Tech Specs" data-label-ja="技術仕様">Tech Specs</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-technotes.html" data-label-en="Tech Notes" data-label-ja="技術ノート">Tech Notes</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-acknowledgements.html" data-label-en="Acknowledgements" data-label-ja="謝辞">Acknowledgements</a></p><p class="karui-maker"><span class="karui-maker-marks"><a href="https://onemorething.tokyo" class="karui-maker-photo-link" aria-label="Justin Garcia’s website"><img class="karui-maker-photo" src="assets/karui-developer.jpg?v=3" alt="" width="40" height="51"></a><a href="karui-seal.html" class="karui-seal-trigger" aria-label="About the name seal"><img class="karui-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="karui-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作"> in Tokyo</span></span></p></footer>
+  </main>
+  <script>
+    const supportedLanguages = ['en', 'ja'];
+    const languageSwitch = document.querySelector('.language-switch');
+    let currentLanguage = 'en';
+
+    function preferredLanguage() {
+      const language = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
+      return language.startsWith('ja') ? 'ja' : 'en';
+    }
+
+    function setLanguage(language, persist = true) {
+      const selected = supportedLanguages.includes(language) ? language : 'en';
+      document.querySelectorAll('[data-label-en][data-label-ja]').forEach((element) => {
+        const label = selected === 'ja' ? element.dataset.labelJa : element.dataset.labelEn;
+        if (element instanceof HTMLMetaElement) element.content = label;
+        else element.textContent = label;
+      });
+      document.querySelectorAll('[data-alt-en][data-alt-ja]').forEach((element) => {
+        element.alt = selected === 'ja' ? element.dataset.altJa : element.dataset.altEn;
+      });
+      document.documentElement.lang = selected;
+      currentLanguage = selected;
+      languageSwitch.textContent = selected === 'ja' ? 'English' : '日本語';
+      languageSwitch.setAttribute('aria-label', selected === 'ja' ? 'Switch to English' : '日本語に切り替える');
+      if (persist) localStorage.setItem('karui-language', selected);
+    }
+
+    languageSwitch.addEventListener('click', () => setLanguage(currentLanguage === 'ja' ? 'en' : 'ja'));
+    setLanguage(localStorage.getItem('karui-language') || preferredLanguage(), false);
+  </script>
+  <script src="karui-animated-icon.js?v=1"></script>
+</body>
+</html>

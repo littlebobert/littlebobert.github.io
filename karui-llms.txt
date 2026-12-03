@@ -52,6 +52,7 @@ Classification runs on the iPhone with Apple's on-device model. Notifications, c
 ## Pages
 
 - [Karui](https://karui.jp/): Overview and screenshots.
+- [Karui Cloud](https://karui.jp/cloud): An optional way to categorize notifications with OpenAI's decision model in place of Apple Intelligence: about 30% fewer mistakes on the author's own notifications, no trouble when the iPhone is unplugged and Karui is in the background, free up to 300 notifications a day, and off by default. What is sent and where.
 - [Changelog](https://karui.jp/changelog): Release notes for each build.
 - [Support](https://karui.jp/support): Setup, troubleshooting, and known limitations.
 - [Known Issues](https://karui.jp/known-issues): Known problems and limitations, such as calls in LINE not ringing during a Focus and notification taps that open the app instead of the right place in it, and what to do about them.

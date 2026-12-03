@@ -7,7 +7,7 @@
   <title>Justin Garcia, product engineer in Tokyo</title>
   <link rel="icon" href="assets/karui-glass-favicon.png?v=1" type="image/png">
   <link rel="apple-touch-icon" href="assets/karui-glass-icon.png?v=1">
-  <link href='style.css?v=170' rel='stylesheet'>
+  <link href='style.css?v=172' rel='stylesheet'>
   <link href='halloween.css?v=12' rel='stylesheet'>
   <link href='christmas.css?v=11' rel='stylesheet'>
   <script>
@@ -306,6 +306,13 @@
               data-browser-title-en="Resume"
               data-browser-title-ja="履歴書"
             >Resume</a>
+            <button
+              type="button"
+              data-feature-window="wrapped-window"
+              aria-label="2026 Japan Wrapped"
+              data-label-en="2026"
+              data-label-ja="<span class='latin'>2026</span>"
+            >2026</button>
           </nav>
           <div class="stack-card-summary">
             <p data-label-en="Ask me about Kotoba’s <a href='https://kotoba.onelink.me/wkA2/28x5ctzi'>mobile app</a>!" data-label-ja="<span class='latin'>Kotoba</span><span class='ja-text'>の</span><a href='https://kotoba.onelink.me/wkA2/28x5ctzi'><span class='ja-text'>モバイルアプリ</span></a><span class='ja-text'>について聞いてください！</span>">Ask me about Kotoba’s <a href="https://kotoba.onelink.me/wkA2/28x5ctzi">mobile app</a>!</p>
@@ -795,6 +802,72 @@
                 data-label-ja="Yubiのページを見る"
               >Visit Yubi’s page</a>
             </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-window-slot is-closed" data-feature-window-slot="wrapped-window">
+      <div class="mac-dialog feature-window-dialog is-closed" id="wrapped-window" aria-label="2026 Japan Wrapped">
+        <div class="title-bar">
+          <button type="button" class="close-box close-box--close" data-feature-window-close aria-label="Close"></button>
+          <div class="title-bar-stripes-full"></div>
+          <span class="title-text" data-label-en="2026 Japan Wrapped" data-label-ja="2026 Japan Wrapped">2026 Japan Wrapped</span>
+        </div>
+        <div class="dialog-content feature-window-content">
+          <section class="stack-card wrapped-card">
+            <div class="stack-card-kicker" data-label-en="My Life" data-label-ja="私の生活">My Life</div>
+            <h2
+              data-label-en="My year in Japan, counted from where I took photos"
+              data-label-ja="<span class='ja-text'>写真の位置情報でふりかえる、日本の一年</span>"
+            >My year in Japan, counted from where I took photos</h2>
+            <div class="wrapped-stats">
+              <div class="wrapped-stat is-inverted"><strong>752</strong><span data-label-en="photos" data-label-ja="撮った写真">photos</span></div>
+              <button type="button" class="wrapped-stat" data-wrapped-list="prefectures" aria-expanded="false" aria-controls="wrapped-list"><strong>14</strong><span data-label-en="prefectures" data-label-ja="都道府県">prefectures</span></button>
+              <button type="button" class="wrapped-stat" data-wrapped-list="trips" aria-expanded="false" aria-controls="wrapped-list"><strong>24</strong><span data-label-en="trips" data-label-ja="おでかけ">trips</span></button>
+              <button type="button" class="wrapped-stat" data-wrapped-list="cities" aria-expanded="false" aria-controls="wrapped-list"><strong>45</strong><span data-label-en="cities &amp; towns" data-label-ja="市区町村">cities &amp; towns</span></button>
+              <div class="wrapped-stat"><strong>201</strong><span data-label-en="days with a photo" data-label-ja="写真を撮った日">days with a photo</span></div>
+              <div class="wrapped-stat"><strong>54%</strong><span data-label-en="shot on weekends" data-label-ja="週末に撮影">shot on weekends</span></div>
+            </div>
+            <div class="wrapped-list" id="wrapped-list" hidden></div>
+            <div class="wrapped-body">
+              <div class="wrapped-highlights" role="group" aria-label="Highlights">
+                <button type="button" class="wrapped-highlight" data-wrapped-group="trip" aria-pressed="false">
+                  <span class="wrapped-highlight-label" data-label-en="Top trip" data-label-ja="ベストトリップ">Top trip</span>
+                  <span class="wrapped-highlight-value" data-label-en="Sanriku coast, Golden Week" data-label-ja="<span class='latin'>GW</span>の三陸海岸">Sanriku coast, Golden Week</span>
+                </button>
+                <button type="button" class="wrapped-highlight" data-wrapped-group="weekend" aria-pressed="false">
+                  <span class="wrapped-highlight-label" data-label-en="Biggest weekend" data-label-ja="いちばん撮った週末">Biggest weekend</span>
+                  <span class="wrapped-highlight-value" data-label-en="Lake Haruna &amp; Ikaho" data-label-ja="榛名湖と伊香保">Lake Haruna &amp; Ikaho</span>
+                </button>
+                <button type="button" class="wrapped-highlight" data-wrapped-group="regulars" aria-pressed="false">
+                  <span class="wrapped-highlight-label" data-label-en="Regulars" data-label-ja="よく行った場所">Regulars</span>
+                  <span class="wrapped-highlight-value" data-label-en="Gunma ×7 · Kyoto ×5" data-label-ja="群馬 7回 · 京都 5回">Gunma ×7 · Kyoto ×5</span>
+                </button>
+                <button type="button" class="wrapped-highlight" data-wrapped-group="day" aria-pressed="false">
+                  <span class="wrapped-highlight-label" data-label-en="Busiest day" data-label-ja="いちばん撮った日">Busiest day</span>
+                  <span class="wrapped-highlight-value" data-label-en="Oct 18, Meiji Jingu Gaien" data-label-ja="10月18日、神宮外苑">Oct 18, Meiji Jingu Gaien</span>
+                </button>
+                <button type="button" class="wrapped-highlight" data-wrapped-group="edges" aria-pressed="false">
+                  <span class="wrapped-highlight-label" data-label-en="North to south" data-label-ja="北から南まで">North to south</span>
+                  <span class="wrapped-highlight-value" data-label-en="Hachinohe to Naha" data-label-ja="八戸から那覇まで">Hachinohe to Naha</span>
+                </button>
+              </div>
+              <div class="wrapped-map-column">
+                <div class="wrapped-segmented" role="group" aria-label="Map view">
+                  <button type="button" class="wrapped-segment" data-wrapped-view="japan" aria-pressed="true" data-label-en="Japan" data-label-ja="全国">Japan</button>
+                  <button type="button" class="wrapped-segment" data-wrapped-view="kanto" aria-pressed="false" data-label-en="Kantō" data-label-ja="関東">Kantō</button>
+                </div>
+                <svg class="wrapped-map" id="wrapped-map" viewBox="0 0 430 500" role="group" aria-label="Map of Japan with a dot on each place I took photos in 2026"></svg>
+              </div>
+            </div>
+            <p
+              class="wrapped-note"
+              id="wrapped-status"
+              aria-live="polite"
+              data-label-en="Where I took photos, Jan 1 – Dec 3, 2026. Pick a dot or a highlight."
+              data-label-ja="2026年1月1日〜12月3日に写真を撮った場所。点やハイライトを選んでみてください。"
+            >Where I took photos, Jan 1 – Dec 3, 2026. Pick a dot or a highlight.</p>
           </section>
         </div>
       </div>
@@ -1484,7 +1557,8 @@
   <script src="halloween.js?v=10"></script>
   <script src="christmas.js?v=13"></script>
   <script src="signature-ink.js?v=1"></script>
-  <script src="index.js?v=31"></script>
+  <script src="index.js?v=33"></script>
+<script src="wrapped.js?v=4"></script>
   <script src="seismograph.js?v=3"></script>
   <script src="speak.js?v=9"></script>
   <script src="tokyo-night.js?v=10"></script>

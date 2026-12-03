@@ -92,12 +92,12 @@ test('builds the changelog page and links to it from every page', async () => {
   // App Store won't install it on anything older. Under the top one, the price and privacy. The full list is in Tech Specs.
   assert.match(pages[0], /<div class="small-note karui-price-note"><span data-label-en="Free, with no subscriptions\. "[^>]*>Free, with no subscriptions\. <\/span><a href="\/privacy" data-label-en="Private"/);
   assert.strictEqual(pages[0].match(/height="40"><\/a><span class="karui-requirements" data-label-en="Spam filtering needs iPhone 15 Pro or later\."/g).length, 2);
-  // Download again at the end, after Privacy.
+  // Download again at the end, after Privacy, and before both on the first screen, under the seal.
   // As Apple's App Store badge, in the page's language.
-  assert.strictEqual(pages[0].match(/<a class="karui-app-store-badge" href="https:\/\/apps\.apple\.com\/app\/karui-notifications\/id6814134614"><img src="\/assets\/karui-app-store-badge-en\.svg\?v=\d+"[^>]*data-src-de="\/assets\/karui-app-store-badge-de\.svg\?v=\d+"[^>]*alt="Download on the App Store"/g).length, 2);
+  assert.strictEqual(pages[0].match(/<a class="karui-app-store-badge" href="https:\/\/apps\.apple\.com\/app\/karui-notifications\/id6814134614"><img src="\/assets\/karui-app-store-badge-en\.svg\?v=\d+"[^>]*data-src-de="\/assets\/karui-app-store-badge-de\.svg\?v=\d+"[^>]*alt="Download on the App Store"/g).length, 3);
   assert.doesNotMatch(pages[0], /<a class="download-link"/);
   for (const [file, language] of [['ja/index.html', 'ja'], ['ko/index.html', 'ko'], ['de/index.html', 'de']]) {
-    assert.strictEqual((await readOutputFile(file)).match(new RegExp(`<img src="/assets/karui-app-store-badge-${language}\\.svg\\?v=\\d+"`, 'g')).length, 2, file);
+    assert.strictEqual((await readOutputFile(file)).match(new RegExp(`<img src="/assets/karui-app-store-badge-${language}\\.svg\\?v=\\d+"`, 'g')).length, 3, file);
   }
   assert.match(pages[0], /<div class="karui-demo" role="group" aria-roledescription="carousel"/);
   assert.match(pages[0], /<img class="karui-demo-shot is-current" src="\/assets\/karui-demo-en-1\.jpg\?v=\d+" data-src-en="\/assets\/karui-demo-en-1\.jpg\?v=\d+" data-src-ja="\/assets\/karui-demo-ja-1\.jpg\?v=\d+"/);
@@ -136,10 +136,27 @@ test('builds the changelog page and links to it from every page', async () => {
   assert.match(sealPage, /src="\/assets\/karui-seal-large\.png/);
   assert.match(sealPage, /<a class="karui-hanko-close" href="\/"/);
   assert.doesNotMatch(pages[0], /karui-seal-view/);
-  // The 通知をかるく seal beside the hero inks in, and tapping it opens it large on its
-  // own page, /hanko, which inks in the same way.
-  assert.match(pages[0], /<a href="\/hanko" class="karui-hero-seal"[^>]*><img src="\/assets\/karui-seal-tagline\.png/);
-  assert.match(pages[0], /<script src="\/karui-seal-ink\.js\?v=1"><\/script>/);
+  // The home page opens on the 通知をかるく seal, large and inking in, over a short
+  // explanation, who carved it, the App Store badge, and More, which leads to the rest
+  // of the page, in each of the page's languages.
+  const intro = pages[0].slice(pages[0].indexOf('<section class="karui-intro">'), pages[0].indexOf('<section class="sasu-hero" id="app">'));
+  assert.match(intro, /<img class="karui-intro-seal" src="\/assets\/karui-seal-tagline-large\.png/);
+  assert.match(intro, /<script src="\/karui-seal-ink\.js\?v=1"><\/script>\s*<script>[^<]*karuiInkIn\(/);
+  assert.match(intro, /<select id="language-select"/);
+  assert.match(intro, /<div class="karui-intro-title"[^>]*>Karui: Lighten your notifications<\/div>/);
+  assert.match(intro, /<p class="karui-intro-credit"><span[^>]*>Hand-carved by <\/span><a href="https:\/\/www\.instagram\.com\/tae___art">@tae___art<\/a><\/p>\s*<a class="karui-app-store-badge"/);
+  assert.match(intro, /<a class="karui-intro-more" href="#app"><span[^>]*>More<\/span>/);
+  assert.doesNotMatch(intro, /karui-requirements/);
+  for (const [file, title, more] of [['ja/index.html', 'Karui：通知をかるく', 'もっと見る'], ['ko/index.html', 'Karui: 알림을 가볍게', '더 보기'], ['de/index.html', 'Karui: Mach deine Mitteilungen leichter', 'Mehr']]) {
+    const localized = await readOutputFile(file);
+    assert.match(localized, new RegExp(`<div class="karui-intro-title"[^>]*>${title}</div>`), file);
+    assert.match(localized, new RegExp(`<a class="karui-intro-more" href="#app"><span[^>]*>${more}</span>`), file);
+  }
+  // More goes away once the page has scrolled a little.
+  assert.match(pages[0], /classList\.toggle\('is-scrolled', window\.scrollY > 24\)/);
+  // The seal is on the first screen only: the hero below no longer has a small one.
+  // /hanko, with the longer explanation, is still there and inks in the same way.
+  assert.doesNotMatch(pages[0], /karui-hero-seal|karui-hero-stamped|karui-seal-tagline\.png/);
   const hankoPage = await readOutputFile('hanko/index.html');
   assert.match(hankoPage, /<link rel="canonical" href="https:\/\/karui\.jp\/hanko">/);
   assert.match(hankoPage, /src="\/assets\/karui-seal-tagline-large\.png/);

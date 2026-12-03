@@ -1,20 +1,48 @@
 {
-  "version": "1.2.2",
-  "date": "November 27, 2026",
+  "version": "1.3.0",
+  "date": "December 2, 2026",
   "notes": {
     "en": [
-      "Expecting: tap the hourglass at the top of History and tell Karui what you’re waiting for, like a delivery or a call. It alerts you when it arrives, even from an app you keep quiet.",
-      "Try it with something real, such as a delivery you’re waiting on. The alert’s subtitle should say it was expected.",
-      "From the hourglass menu, an expected item can also ring like an alarm.",
-      "Auto Reply: a new icon for the custom message.",
-      "Minor fix."
+      "Karui now opens on its icon and shows History once it has loaded, in place of a blank white screen and the list popping in.",
+      "Karui Cloud is now open to everyone as an optional setting. OpenAI’s decision model sorts your notifications instead of Apple Intelligence, free up to a daily limit. It’s off unless you turn it on in Settings → Karui Cloud.",
+      "What’s New introduces Karui Cloud the first time you open this version, and its settings link to the privacy policy.",
+      "Private Cloud Sorting now has the Apple Intelligence icon, and Karui Cloud has the cloud.",
+      "Bulk mail from a sender new to you is no longer sorted Important just because it reads like a personal note. With Karui for Mac 1.3.0 and Spark on your Mac, Karui recognises it and sorts it Neutral on both devices.",
+      "Apple limits how many Private Cloud answers a Shortcut gets each day. Karui now learns that limit on your iPhone and keeps those answers for what matters most: Wake Me, things you’re Expecting, and messages from people.",
+      "When the day’s answers run out, Karui waits for them to reset. Only Wake Me and things you’re Expecting still ask.",
+      "Notifications that couldn’t be sorted when they arrived now get a second chance from Private Cloud Compute later, not only from the on-device model.",
+      "Long group messages in Messages now match up with Karui for Mac too.",
+      "Replies in a Slack direct-message thread now match up with Karui for Mac, so they open the right thread and aren’t listed twice on the Mac.",
+      "Expecting matches the wrong notification far less often. With Private Cloud Sorting on, Private Cloud Compute now decides whether a notification is what you’re waiting for, whichever mode you use. Without it, the on-device model has to point to the words that show it.",
+      "The Neutral Summary has a little more room at the top of each card.",
+      "Statistics can now show how often you pick up your iPhone, compared with before Karui started filtering. It uses Screen Time, asks first, and keeps the numbers on your iPhone.",
+      "The first setup screen now shows Karui’s animated icon.",
+      "Deadline reminders now recognise more ways of naming a day: countdowns like “3 days left”, the end of a month, and German.",
+      "On-device sorting no longer spends time looking for deadlines; Private Cloud Compute still finds them.",
+      "Karui’s Expecting feature is more careful. If your custom expectation names an app, Karui only looks at notifications from that app.",
+      "If you asked Karui to ring like an alarm when a notification comes in that you were expecting, it now also rings during rechecks.",
+      "Tapping a Spark calendar reminder now opens Calendar."
     ],
     "ja": [
-      "待機中：履歴上部の砂時計をタップし、配達や電話など、待っているものをKaruiに伝えられます。通知を消音しているアプリでも、届いたらお知らせします。",
-      "待っている配達など、実際のものでお試しください。通知のサブタイトルに、待っていたものであることが表示されます。",
-      "待機中の項目は、砂時計メニューからアラームのように鳴らすこともできます。",
-      "自動返信：カスタムメッセージ用の新しいアイコン。",
-      "軽微な修正。"
+      "Karuiの起動時にアイコンが表示され、読み込みが完了すると履歴が表示されるようになりました。白い画面の後にリストが突然現れることはありません。",
+      "Karui Cloudを任意の設定として、すべての方にご利用いただけるようになりました。Apple Intelligenceの代わりにOpenAIの判断モデルが通知を整理します。1日の上限までは無料です。デフォルトではオフになっているため、「設定」→「Karui Cloud」でオンにしてください。",
+      "このバージョンを初めて開くと、「新機能」でKarui Cloudをご紹介します。また、設定画面からプライバシーポリシーを確認できるようになりました。",
+      "Private Cloud SortingにはApple Intelligenceのアイコン、Karui Cloudにはクラウドのアイコンが表示されるようになりました。",
+      "初めての送信者から届いた一斉メールが、個人的な文面というだけで「重要」に振り分けられることはなくなりました。Mac版Karui 1.3.0とMacのSparkを使うと、Karuiが一斉メールを認識し、両方のデバイスで「ニュートラル」に振り分けます。",
+      "Appleは、ショートカットがPrivate Cloudから1日に得られる回答数を制限しています。KaruiはiPhone上でその上限を把握し、回答枠を「Wake Me」、「Expecting」にしているもの、人からのメッセージなど、本当に重要な通知のために残すようになりました。",
+      "その日の回答枠を使い切ると、Karuiは枠がリセットされるまで待ちます。その間も問い合わせるのは「Wake Me」と「Expecting」にしているものだけです。",
+      "届いたときに仕分けできなかった通知は、あとで端末上のモデルだけでなく、Private Cloud Computeでも再確認されるようになりました。",
+      "「メッセージ」の長いグループメッセージも、Karui for Macと正しく照合されるようになりました。",
+      "Slackのダイレクトメッセージ内のスレッド返信がKarui for Macと正しく対応付けられるようになりました。正しいスレッドが開き、Mac上で重複表示されなくなります。",
+      "「Expecting」が誤った通知に一致することが大幅に減りました。Private Cloud Sortingがオンの場合は、どのモードでもPrivate Cloud Computeが待っている通知かどうかを判定します。オフの場合は、端末上のモデルが根拠となる語句を特定できた場合にのみ一致とみなします。",
+      "「Neutral Summary」の各カード上部に、少し余白を増やしました。",
+      "Karuiがフィルタリングを始める前と比べて、iPhoneを手に取る頻度を統計で確認できるようになりました。スクリーンタイムを使用しますが、事前に許可を求め、数値はiPhone内にのみ保存されます。",
+      "初期設定の最初の画面に、Karuiのアニメーションアイコンが表示されるようになりました。",
+      "締め切りリマインダーが、日付を表すより多くの表現に対応しました。「あと3日」のようなカウントダウン、月末、ドイツ語の日付表現を認識します。",
+      "端末上での分類は締め切りを探さなくなりましたが、Private Cloud Computeでは引き続き検出します。",
+      "Karuiの「Expecting」機能の判定がより厳密になりました。カスタム条件でアプリを指定すると、そのアプリの通知だけを確認します。",
+      "期待していた通知を受信したときにアラームのように鳴らす設定にしている場合、再チェック時にも鳴るようになりました。",
+      "Sparkのカレンダーリマインダーをタップすると、カレンダーが開くようになりました。"
     ]
   }
 }

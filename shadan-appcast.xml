@@ -4,6 +4,24 @@
         <title>Shadan</title>
         <link>https://shadan.jp/</link>
         <item>
+            <title>0.1.19</title>
+            <pubDate>Fri, 04 Dec 2026 14:32:47 +0900</pubDate>
+            <link>https://shadan.jp/</link>
+            <sparkle:version>20</sparkle:version>
+            <sparkle:shortVersionString>0.1.19</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Fewer lookalike images hidden by mistake: a looser match with a topic’s examples is now blurred unless Shadan is confident it’s the same thing.
+- About Shadan shows the app icon again.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/shadan-releases/releases/download/0.1.19/Shadan-0.1.19-mac.zip" length="214988871" type="application/octet-stream" sparkle:edSignature="8k3NPccHwkOqNv43rdBb4308YsZI8UvoYeJhEPZzjUFAg+q+Byg9glyiOEOTDTsR0OGcIrNC/a0TLkODA+toDQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/littlebobert/shadan-releases/releases/download/0.1.19/Shadan20-19.delta" sparkle:deltaFrom="19" length="56538" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="eOCoHUvZYfRyUox4Ixe030lAaFWiMedWFhZgLAdYG2Jiup1EtI2IQeKbsCIpbW9Wcz8YaBDnE5+KOkcjswGnDg=="/>
+                <enclosure url="https://github.com/littlebobert/shadan-releases/releases/download/0.1.19/Shadan20-18.delta" sparkle:deltaFrom="18" length="2288530" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="01FVfF8QDVU243Qsm4NqNZNtZT4iPKFPd97wWGs4cFyoCapr5eAzjzjB438s26h+sUKTYM07taqBr88x97+ABg=="/>
+                <enclosure url="https://github.com/littlebobert/shadan-releases/releases/download/0.1.19/Shadan20-17.delta" sparkle:deltaFrom="17" length="2285790" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977808" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="ZiDGz2j4HnrXTeRUWaR8YZP6YbFDyXOSdMis5FVjfC3ox4pO8TTNbmcrNakhBvyVjhr9NtKvw0GpgeIlYOxKCw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.1.18</title>
             <pubDate>Wed, 25 Nov 2026 12:32:36 +0900</pubDate>
             <link>https://shadan.jp/</link>

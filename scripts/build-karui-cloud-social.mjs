@@ -49,8 +49,8 @@ const background = Buffer.from(`
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${width}" height="${height}" fill="#ffffff"/>
   <text x="${80 + iconSize + 24}" y="${iconTop + 60}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Karui Cloud</text>
-  <text x="82" y="${iconTop + iconSize + 50}" font-family="Verdana" font-size="21" fill="${navy}">OpenAI’s decision model categorizes</text>
-  <text x="82" y="${iconTop + iconSize + 78}" font-family="Verdana" font-size="21" fill="${navy}">your notifications.</text>
+  <text x="82" y="${iconTop + iconSize + 50}" font-family="Verdana" font-size="21" fill="${navy}">An open model in a verified enclave</text>
+  <text x="82" y="${iconTop + iconSize + 78}" font-family="Verdana" font-size="21" fill="${navy}">categorizes your notifications.</text>
   <text x="80" y="${iconTop + iconSize + 150}" font-family="Verdana" font-weight="bold" font-size="40" fill="${navy}">30% fewer mistakes</text>
   <text x="82" y="${iconTop + iconSize + 212}" font-family="Verdana" font-size="20" fill="${muted}">Optional. Off by default.</text>
   <text x="82" y="${iconTop + iconSize + 240}" font-family="Verdana" font-size="20" fill="${muted}">Free for now, up to 300 a day.</text>

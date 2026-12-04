@@ -407,7 +407,17 @@ test('builds the Karui Cloud page in English and Japanese, linked from every pag
   await access(path.join(outputDirectory, 'assets', 'karui-cloud-social.png'));
   // The three things it's for, and where the first two are measured.
   assert.match(page, />About 30% fewer mistakes than Apple Intelligence</);
-  assert.match(page, /<a href="\/technotes\/kn006"[^>]*>KN006: /);
+  assert.match(page, /<a href="\/technotes\/kn010"[^>]*>KN010: /);
+  // An open model in an enclave the iPhone verifies; OpenAI's is named only for the
+  // versions that still ask it.
+  assert.match(page, /hardware enclave operated by <\/span><a href="https:\/\/tinfoil\.sh"[^>]*>Tinfoil<\/a>/);
+  assert.match(page, /Karui 1\.3\.1 and earlier, and Karui for Mac 1\.3\.0 and earlier, send the same data through Karui’s server to OpenAI’s decision model/);
+  // The privacy policy says the same, links the note that lists the limits, and
+  // still says what versions from before the change send.
+  const privacyPage = await readOutputFile('privacy/index.html');
+  assert.match(privacyPage, /hardware enclave operated by Tinfoil/);
+  assert.match(privacyPage, /<a href="\/technotes\/kn010"[^>]*>Technical Note KN010<\/a>/);
+  assert.match(privacyPage, />Karui 1\.3\.1 and earlier, and Karui for Mac 1\.3\.0 and earlier, send/);
   assert.match(page, />Keeps categorizing when your iPhone is unplugged and Karui is in the background</);
   assert.match(page, /<a href="\/technotes\/kn001"[^>]*>KN001: /);
   assert.match(page, />Free for now, up to 300 notifications a day</);

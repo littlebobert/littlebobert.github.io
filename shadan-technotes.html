@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shadan Technical Notes</title>
+  <link href="sasu-common.css?v=6" rel="stylesheet">
+  <link rel="icon" href="assets/shadan-favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="assets/shadan-icon.png?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body.sasu-site { background: #fff; }
+    .sasu-page { padding-top: 8pt; padding-bottom: 24pt; }
+    .shadan-breadcrumbs { color: #666; margin: 2pt 0 12pt; }
+    .shadan-breadcrumbs a { color: #666; }
+    .shadan-breadcrumb-separator { margin: 0 5pt; color: #999; }
+    .shadan-section { padding: 6pt 0 5pt; }
+    .shadan-section p { margin: 0; }
+    .shadan-section p + p, .shadan-section ul + p, .shadan-section table + p { margin-top: 7pt; }
+    .shadan-section h2 { margin: 6pt 0 4pt; }
+    .shadan-section ul { margin: 0; padding-left: 20pt; }
+    .shadan-section p + ul { margin-top: 6pt; }
+    .shadan-section li + li { margin-top: 4pt; }
+    .shadan-note-meta { color: #555; font-size: 0.9em; }
+    .shadan-table { border-collapse: collapse; width: 100%; margin: 6pt 0 4pt; }
+    .shadan-table th, .shadan-table td { border-bottom: 1px solid #e3e1da; padding: 5pt 6pt 5pt 0; text-align: left; vertical-align: top; }
+    .shadan-table th { color: #555; font-weight: 600; }
+    .shadan-table td:first-child, .shadan-table th:first-child { padding-right: 14pt; }
+    .shadan-table .number { text-align: right; white-space: nowrap; }
+    .shadan-table-note { color: #555; font-size: 0.85em; margin-top: 3pt !important; }
+    .shadan-footer { padding: 10pt 0 8pt; color: #555; text-align: center; }
+    .shadan-footer p { margin: 4pt 0; }
+    .footer-links .footer-separator { margin: 0 6pt; color: #777; }
+    .footer-links a { white-space: nowrap; }
+    @media (max-width: 560px) { .sasu-page { padding-top: 4pt; padding-bottom: 36pt; } }
+    .shadan-icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25)); }
+  </style>
+  <link rel="canonical" href="https://shadan.jp/technotes">
+  <meta name="description" content="Notes on how Shadan works and what I learned while working on it." data-label-en="Notes on how Shadan works and what I learned while working on it." data-label-ja="Shadanの仕組みと、開発中に学んだことをまとめたノートです。">
+  <meta property="og:title" content="Shadan Technical Notes" data-label-en="Shadan Technical Notes" data-label-ja="Shadan技術ノート">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shadan.jp/technotes">
+  <meta property="og:site_name" content="Shadan">
+  <meta property="og:description" content="Notes on how Shadan works and what I learned while working on it." data-label-en="Notes on how Shadan works and what I learned while working on it." data-label-ja="Shadanの仕組みと、開発中に学んだことをまとめたノートです。">
+  <meta property="og:image" content="https://shadan.jp/assets/shadan-social.png?v=2">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shadan Technical Notes" data-label-en="Shadan Technical Notes" data-label-ja="Shadan技術ノート">
+  <meta name="twitter:image" content="https://shadan.jp/assets/shadan-social.png?v=2">
+</head>
+<body class="sasu-site">
+  <main class="sasu-page">
+    <div class="language-switcher"><button class="language-switch" type="button" aria-label="日本語に切り替える">日本語</button></div>
+    <nav class="shadan-breadcrumbs" aria-label="Breadcrumb"><a href="shadan.html">Shadan</a><span class="shadan-breadcrumb-separator" aria-hidden="true">›</span><span aria-current="page" data-label-en="Technical Notes" data-label-ja="技術ノート">Technical Notes</span></nav>
+    <section class="sasu-hero">
+      <div class="sasu-hero-header">
+        <a href="shadan.html"><img class="sasu-icon shadan-icon" src="assets/shadan-icon-header.png?v=1" alt="Shadan app icon, a picture in frosted glass crossed out with a red glass line" data-alt-en="Shadan app icon, a picture in frosted glass crossed out with a red glass line" data-alt-ja="すりガラスの画像に赤いガラスの斜線を引いたShadanのアプリアイコン" width="56" height="56"></a>
+        <div><h1 data-label-en="Technical Notes" data-label-ja="技術ノート">Technical Notes</h1><div class="sasu-subtitle">Shadan</div></div>
+      </div>
+    </section>
+    <section class="shadan-section">
+      <p data-label-en="Notes on how Shadan works and what I learned while working on it. The notes are in English and Japanese." data-label-ja="Shadanの仕組みと、開発中に学んだことをまとめたノートです。英語と日本語で書いています。">Notes on how Shadan works and what I learned while working on it. The notes are in English and Japanese.</p>
+    </section>
+    <section class="shadan-section">
+      <ul class="shadan-note-list">
+        <li><a href="shadan-technote-sn001.html" data-label-en="SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots" data-label-ja="SN001：Shadanに残る誤りは、ほとんどが似たマスコット">SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots</a><br><span class="shadan-note-meta" data-label-en="December 4, 2026" data-label-ja="2026年12月4日">December 4, 2026</span></li>
+      </ul>
+    </section>
+    <footer class="shadan-footer"><p class="footer-links"><a href="shadan.html" data-label-en="Home" data-label-ja="ホーム">Home</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-changelog.html" data-label-en="Changelog" data-label-ja="変更履歴">Changelog</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-support.html" data-label-en="Support" data-label-ja="サポート">Support</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-technotes.html" data-label-en="Tech Notes" data-label-ja="技術ノート">Tech Notes</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-acknowledgements.html" data-label-en="Acknowledgements" data-label-ja="謝辞">Acknowledgements</a></p><p class="sasu-maker"><span class="sasu-maker-marks"><a href="https://onemorething.tokyo" class="sasu-maker-link" aria-label="Justin Garcia’s website"><img class="sasu-maker-photo" src="assets/karui-developer.jpg?v=3" alt="" width="40" height="51"></a><a href="https://karui.jp/seal" class="sasu-maker-link" aria-label="About the name seal"><img class="sasu-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="sasu-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作"> in Tokyo</span></span></p></footer>
+  </main>
+  <script>
+    const supportedLanguages = ['en', 'ja'];
+    const languageSwitch = document.querySelector('.language-switch');
+    let currentLanguage = 'en';
+
+    function preferredLanguage() {
+      const language = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
+      return language.startsWith('ja') ? 'ja' : 'en';
+    }
+
+    function setLanguage(language, persist = true) {
+      const selected = supportedLanguages.includes(language) ? language : 'en';
+      document.querySelectorAll('[data-label-en][data-label-ja]').forEach((element) => {
+        const label = selected === 'ja' ? element.dataset.labelJa : element.dataset.labelEn;
+        if (element instanceof HTMLMetaElement) element.content = label;
+        else element.textContent = label;
+      });
+      document.querySelectorAll('[data-alt-en][data-alt-ja]').forEach((element) => {
+        element.alt = selected === 'ja' ? element.dataset.altJa : element.dataset.altEn;
+      });
+      document.documentElement.lang = selected;
+      currentLanguage = selected;
+      languageSwitch.textContent = selected === 'ja' ? 'English' : '日本語';
+      languageSwitch.setAttribute('aria-label', selected === 'ja' ? 'Switch to English' : '日本語に切り替える');
+      if (persist) localStorage.setItem('shadan-language', selected);
+    }
+
+    languageSwitch.addEventListener('click', () => setLanguage(currentLanguage === 'ja' ? 'en' : 'ja'));
+    setLanguage(localStorage.getItem('shadan-language') || preferredLanguage(), false);
+  </script>
+</body>
+</html>

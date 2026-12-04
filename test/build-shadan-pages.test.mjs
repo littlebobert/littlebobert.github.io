@@ -41,15 +41,14 @@ test('builds every Shadan clean route', async () => {
 
   assert.match(acknowledgementsPage, /href="\/sasu-common\.css\?v=\d+"/);
   assert.match(acknowledgementsPage, /href="\/assets\/shadan-favicon\.png\?v=2"/);
-  assert.match(acknowledgementsPage, /src="\/assets\/shadan-icon-sketch\.jpg\?v=\d+"/);
-  assert.match(acknowledgementsPage, /src="\/assets\/shadan-icon-sketch\.mp4\?v=\d+"/);
-  assert.match(acknowledgementsPage, /href="\/shadan-animated-icon\.css\?v=\d+"/);
-  assert.match(acknowledgementsPage, /src="\/shadan-animated-icon\.js\?v=\d+"/);
+  // The header shows the app icon itself, not the animation.
+  assert.match(acknowledgementsPage, /<img class="sasu-icon shadan-icon" src="\/assets\/shadan-icon-header\.png\?v=\d+"/);
+  assert.doesNotMatch(acknowledgementsPage, /shadan-animated-icon|shadan-icon-sketch/);
   assert.match(acknowledgementsPage, /href="\/"/);
   assert.match(acknowledgementsPage, /href="\/privacy"/);
   assert.match(acknowledgementsPage, /href="\/support"/);
 
-  for (const asset of ['shadan-favicon.png', 'shadan-icon.png', 'shadan-social.png', 'shadan-icon-sketch.jpg', 'shadan-icon-sketch.mp4']) {
+  for (const asset of ['shadan-favicon.png', 'shadan-icon.png', 'shadan-icon-header.png', 'shadan-social.png']) {
     await readFile(path.join(outputDirectory, 'assets', asset));
   }
 });
@@ -114,7 +113,7 @@ test('publishes llms.txt with links to pages that exist', async () => {
   const llms = await readOutputFile('llms.txt');
   assert.match(llms, /^# Shadan\n\n> /);
   const routes = [...llms.matchAll(/\]\(https:\/\/shadan\.jp\/([a-z]*)\)/g)].map((match) => match[1]);
-  assert.deepEqual(routes, ['', 'specs', 'changelog', 'support', 'privacy', 'acknowledgements']);
+  assert.deepEqual(routes, ['', 'specs', 'changelog', 'technotes', 'support', 'privacy', 'acknowledgements']);
   for (const route of routes) {
     await readOutputFile(route ? `${route}/index.html` : 'index.html');
   }
@@ -130,5 +129,24 @@ test('builds the tech specs page at /specs, linked from every page', async () =>
     const page = await readOutputFile(file);
     assert.match(page, /href="\/specs"/, file);
     assert.doesNotMatch(page, /href="shadan-specs\.html"/, file);
+  }
+});
+
+test('builds the technical notes at /technotes, linked from every page', async () => {
+  const index = await readOutputFile('technotes/index.html');
+  const note = await readOutputFile('technotes/sn001/index.html');
+  assert.equal(await readOutputFile('technotes.html'), index);
+  assert.equal(await readOutputFile('technotes/sn001.html'), note);
+  assert.match(index, /<h1[^>]*>Technical Notes<\/h1>/);
+  assert.match(index, /<link rel="canonical" href="https:\/\/shadan\.jp\/technotes">/);
+  assert.match(index, /href="\/technotes\/sn001"/);
+  assert.match(note, /<h1[^>]*>SN001: /);
+  assert.match(note, /<link rel="canonical" href="https:\/\/shadan\.jp\/technotes\/sn001">/);
+  assert.match(note, /href="\/technotes"/);
+  for (const file of ['index.html', 'specs/index.html', 'privacy/index.html', 'support/index.html', 'changelog/index.html', 'acknowledgements/index.html', 'technotes/sn001/index.html']) {
+    const page = await readOutputFile(file);
+    assert.match(page, /href="\/technotes"/, file);
+    assert.doesNotMatch(page, /href="shadan-technote/, file);
+    assert.doesNotMatch(page, /shadan-animated-icon/, file);
   }
 });

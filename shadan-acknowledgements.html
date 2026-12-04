@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <title>Shadan Acknowledgements</title>
   <link href="sasu-common.css?v=6" rel="stylesheet">
-  <link href="shadan-animated-icon.css?v=1" rel="stylesheet">
   <link rel="icon" href="assets/shadan-favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="assets/shadan-icon.png?v=2">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,6 +21,7 @@
     .shadan-footer p { margin: 4pt 0; }
     .footer-links .footer-separator { margin: 0 6pt; color: #777; }
     @media (max-width: 560px) { .sasu-page { padding-top: 4pt; padding-bottom: 36pt; } }
+    .shadan-icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25)); }
   </style>
   <link rel="canonical" href="https://shadan.jp/acknowledgements">
   <meta name="description" content="Acknowledgements for Shadan, the Mac app and Safari extension." data-label-en="Acknowledgements for Shadan, the Mac app and Safari extension." data-label-ja="MacアプリとSafari機能拡張Shadanの謝辞。">
@@ -47,7 +47,7 @@
     <div class="language-switcher"><button class="language-switch" type="button" aria-label="日本語に切り替える">日本語</button></div>
     <section class="sasu-hero">
       <div class="sasu-hero-header">
-        <a href="shadan.html"><span class="shadan-sketch-icon"><span class="shadan-sketch-icon-shape"><img src="assets/shadan-icon-sketch.jpg?v=3" alt="Shadan app icon, a picture in frosted glass crossed out with a red glass line" data-alt-en="Shadan app icon, a picture in frosted glass crossed out with a red glass line" data-alt-ja="すりガラスの画像に赤いガラスの斜線を引いたShadanのアプリアイコン" width="56" height="56"><video src="assets/shadan-icon-sketch.mp4?v=3" muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video></span></span></a>
+        <a href="shadan.html"><img class="sasu-icon shadan-icon" src="assets/shadan-icon-header.png?v=1" alt="Shadan app icon, a picture in frosted glass crossed out with a red glass line" data-alt-en="Shadan app icon, a picture in frosted glass crossed out with a red glass line" data-alt-ja="すりガラスの画像に赤いガラスの斜線を引いたShadanのアプリアイコン" width="56" height="56"></a>
         <div><h1 data-label-en="Acknowledgements" data-label-ja="謝辞">Acknowledgements</h1><div class="sasu-subtitle">Shadan</div></div>
       </div>
     </section>
@@ -59,7 +59,7 @@
         <li><strong>Sparkle</strong><span data-label-en=", the software update framework for macOS, licensed under the MIT License. " data-label-ja="（macOS向けソフトウェア・アップデート・フレームワーク、MITライセンス）。">, the software update framework for macOS, licensed under the MIT License. </span><a href="https://sparkle-project.org" data-label-en="Website" data-label-ja="Webサイト">Website</a><span data-label-en=" · " data-label-ja=" · "> · </span><a href="https://github.com/sparkle-project/Sparkle/blob/2.x/LICENSE" data-label-en="License" data-label-ja="ライセンス">License</a></li>
       </ul>
     </section>
-    <footer class="shadan-footer"><p class="footer-links"><a href="shadan.html" data-label-en="Home" data-label-ja="ホーム">Home</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-specs.html" data-label-en="Tech Specs" data-label-ja="技術仕様">Tech Specs</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-changelog.html" data-label-en="Changelog" data-label-ja="変更履歴">Changelog</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-support.html" data-label-en="Support" data-label-ja="サポート">Support</a></p><p class="sasu-maker"><span class="sasu-maker-marks"><a href="https://onemorething.tokyo" class="sasu-maker-link" aria-label="Justin Garcia’s website"><img class="sasu-maker-photo" src="assets/karui-developer.jpg?v=3" alt="" width="40" height="51"></a><a href="https://karui.jp/seal" class="sasu-maker-link" aria-label="About the name seal"><img class="sasu-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="sasu-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作"> in Tokyo</span></span></p></footer>
+    <footer class="shadan-footer"><p class="footer-links"><a href="shadan.html" data-label-en="Home" data-label-ja="ホーム">Home</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-specs.html" data-label-en="Tech Specs" data-label-ja="技術仕様">Tech Specs</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-changelog.html" data-label-en="Changelog" data-label-ja="変更履歴">Changelog</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-support.html" data-label-en="Support" data-label-ja="サポート">Support</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-technotes.html" data-label-en="Tech Notes" data-label-ja="技術ノート">Tech Notes</a></p><p class="sasu-maker"><span class="sasu-maker-marks"><a href="https://onemorething.tokyo" class="sasu-maker-link" aria-label="Justin Garcia’s website"><img class="sasu-maker-photo" src="assets/karui-developer.jpg?v=3" alt="" width="40" height="51"></a><a href="https://karui.jp/seal" class="sasu-maker-link" aria-label="About the name seal"><img class="sasu-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="sasu-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作"> in Tokyo</span></span></p></footer>
   </main>
   <script>
     const supportedLanguages = ['en', 'ja'];
@@ -91,6 +91,5 @@
     languageSwitch.addEventListener('click', () => setLanguage(currentLanguage === 'ja' ? 'en' : 'ja'));
     setLanguage(localStorage.getItem('shadan-language') || preferredLanguage(), false);
   </script>
-  <script src="shadan-animated-icon.js?v=1"></script>
 </body>
 </html>

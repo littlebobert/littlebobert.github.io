@@ -15,8 +15,6 @@ const siteFiles = [
   '_headers',
   'product-click-tracking.js',
   'sasu-common.css',
-  'shadan-animated-icon.css',
-  'shadan-animated-icon.js',
   // Sparkle feed the app checks at https://shadan.jp/shadan-appcast.xml.
   'shadan-appcast.xml',
 ];
@@ -27,8 +25,8 @@ const assetFiles = [
   'shadan-social.png',
   'shadan-demo.mp4',
   'shadan-demo-poster.jpg',
-  'shadan-icon-sketch.jpg',
-  'shadan-icon-sketch.mp4',
+  // The header icon: the app icon's body at 3x of 56 points.
+  'shadan-icon-header.png',
   // The maker's photo and name seal in the footer, as on Karui's pages.
   'karui-developer.jpg',
   'karui-seal.png',
@@ -62,8 +60,6 @@ await Promise.all(
 function createDeployedPage(source) {
   return source
     .replaceAll('href="sasu-common.css', 'href="/sasu-common.css')
-    .replaceAll('href="shadan-animated-icon.css', 'href="/shadan-animated-icon.css')
-    .replaceAll('src="shadan-animated-icon.js', 'src="/shadan-animated-icon.js')
     .replaceAll('href="assets/', 'href="/assets/')
     .replaceAll('src="assets/', 'src="/assets/')
     .replaceAll('poster="assets/', 'poster="/assets/')
@@ -77,7 +73,9 @@ function createDeployedPage(source) {
       'href="shadan-acknowledgements.html"',
       'href="/acknowledgements"',
     )
-    .replaceAll('href="shadan-changelog.html"', 'href="/changelog"');
+    .replaceAll('href="shadan-changelog.html"', 'href="/changelog"')
+    .replaceAll('href="shadan-technotes.html"', 'href="/technotes"')
+    .replaceAll('href="shadan-technote-sn001.html"', 'href="/technotes/sn001"');
 }
 
 const [homeSource, privacySource, supportSource, acknowledgementsSource, changelogSource, specsSource] =
@@ -116,5 +114,23 @@ await Promise.all([
   writeFile(path.join(outputDirectory, 'changelog.html'), changelogPage),
   writeFile(path.join(changelogDirectory, 'index.html'), changelogPage),
 ]);
+
+// Technical notes, at /technotes and /technotes/<id>.
+const technotePages = [
+  ['shadan-technotes.html', ['technotes.html', 'technotes/index.html']],
+  ['shadan-technote-sn001.html', ['technotes/sn001.html', 'technotes/sn001/index.html']],
+];
+await Promise.all(
+  technotePages.map(async ([source, outputs]) => {
+    const page = createDeployedPage(await readFile(path.join(rootDirectory, source), 'utf8'));
+    await Promise.all(
+      outputs.map(async (output) => {
+        const target = path.join(outputDirectory, output);
+        await mkdir(path.dirname(target), { recursive: true });
+        await writeFile(target, page);
+      }),
+    );
+  }),
+);
 
 console.log(`Built Shadan Pages site in ${outputDirectory}`);

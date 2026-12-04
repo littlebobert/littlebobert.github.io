@@ -32,6 +32,7 @@ Images are recognized on the Mac. To check an image, the app downloads it direct
 - [Shadan](https://shadan.jp/): Overview.
 - [Tech Specs](https://shadan.jp/specs): How it works, accuracy, speed and requirements.
 - [Changelog](https://shadan.jp/changelog): Release notes for each build.
+- [Technical Notes](https://shadan.jp/technotes): Notes on how Shadan works and how it was tested.
 - [Support](https://shadan.jp/support): Setup, troubleshooting, and known limitations.
 - [Privacy](https://shadan.jp/privacy): Privacy policy.
 - [Acknowledgements](https://shadan.jp/acknowledgements): Third-party credits.

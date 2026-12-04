@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots</title>
+  <link href="sasu-common.css?v=6" rel="stylesheet">
+  <link rel="icon" href="assets/shadan-favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="assets/shadan-icon.png?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body.sasu-site { background: #fff; }
+    .sasu-page { padding-top: 8pt; padding-bottom: 24pt; }
+    .shadan-breadcrumbs { color: #666; margin: 2pt 0 12pt; }
+    .shadan-breadcrumbs a { color: #666; }
+    .shadan-breadcrumb-separator { margin: 0 5pt; color: #999; }
+    .shadan-section { padding: 6pt 0 5pt; }
+    .shadan-section p { margin: 0; }
+    .shadan-section p + p, .shadan-section ul + p, .shadan-section table + p { margin-top: 7pt; }
+    .shadan-section h2 { margin: 6pt 0 4pt; }
+    .shadan-section ul { margin: 0; padding-left: 20pt; }
+    .shadan-section p + ul { margin-top: 6pt; }
+    .shadan-section li + li { margin-top: 4pt; }
+    .shadan-note-meta { color: #555; font-size: 0.9em; }
+    .shadan-table { border-collapse: collapse; width: 100%; margin: 6pt 0 4pt; }
+    .shadan-table th, .shadan-table td { border-bottom: 1px solid #e3e1da; padding: 5pt 6pt 5pt 0; text-align: left; vertical-align: top; }
+    .shadan-table th { color: #555; font-weight: 600; }
+    .shadan-table td:first-child, .shadan-table th:first-child { padding-right: 14pt; }
+    .shadan-table .number { text-align: right; white-space: nowrap; }
+    .shadan-table-note { color: #555; font-size: 0.85em; margin-top: 3pt !important; }
+    .shadan-footer { padding: 10pt 0 8pt; color: #555; text-align: center; }
+    .shadan-footer p { margin: 4pt 0; }
+    .footer-links .footer-separator { margin: 0 6pt; color: #777; }
+    .footer-links a { white-space: nowrap; }
+    @media (max-width: 560px) { .sasu-page { padding-top: 4pt; padding-bottom: 36pt; } }
+    .shadan-icon { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25)); }
+  </style>
+  <link rel="canonical" href="https://shadan.jp/technotes/sn001">
+  <meta name="description" content="On one real feed, a screenshot among a topic’s examples made Shadan cover chat and app screenshots too. Since the fix in 0.1.14, everything it still covers by mistake there is another cute character, and none of the images the fix stopped covering was the mascot." data-label-en="On one real feed, a screenshot among a topic’s examples made Shadan cover chat and app screenshots too. Since the fix in 0.1.14, everything it still covers by mistake there is another cute character, and none of the images the fix stopped covering was the mascot." data-label-ja="ある実際のフィードでは、トピックの例にスクリーンショットが含まれていたため、Shadanがチャットやアプリの画面まで隠していました。0.1.14の修正後、そこで誤って隠しているのはすべてほかのかわいいキャラクターで、修正で隠さなくなった画像にマスコットはありませんでした。">
+  <meta property="og:title" content="SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots" data-label-en="SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots" data-label-ja="SN001：Shadanに残る誤りは、ほとんどが似たマスコット">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="og:url" content="https://shadan.jp/technotes/sn001">
+  <meta property="og:site_name" content="Shadan">
+  <meta property="og:description" content="On one real feed, a screenshot among a topic’s examples made Shadan cover chat and app screenshots too. Since the fix in 0.1.14, everything it still covers by mistake there is another cute character, and none of the images the fix stopped covering was the mascot." data-label-en="On one real feed, a screenshot among a topic’s examples made Shadan cover chat and app screenshots too. Since the fix in 0.1.14, everything it still covers by mistake there is another cute character, and none of the images the fix stopped covering was the mascot." data-label-ja="ある実際のフィードでは、トピックの例にスクリーンショットが含まれていたため、Shadanがチャットやアプリの画面まで隠していました。0.1.14の修正後、そこで誤って隠しているのはすべてほかのかわいいキャラクターで、修正で隠さなくなった画像にマスコットはありませんでした。">
+  <meta property="og:image" content="https://shadan.jp/assets/shadan-social.png?v=2">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots" data-label-en="SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots" data-label-ja="SN001：Shadanに残る誤りは、ほとんどが似たマスコット">
+  <meta name="twitter:image" content="https://shadan.jp/assets/shadan-social.png?v=2">
+</head>
+<body class="sasu-site">
+  <main class="sasu-page">
+    <div class="language-switcher"><button class="language-switch" type="button" aria-label="日本語に切り替える">日本語</button></div>
+    <nav class="shadan-breadcrumbs" aria-label="Breadcrumb"><a href="shadan.html">Shadan</a><span class="shadan-breadcrumb-separator" aria-hidden="true">›</span><a href="shadan-technotes.html" data-label-en="Technical Notes" data-label-ja="技術ノート">Technical Notes</a><span class="shadan-breadcrumb-separator" aria-hidden="true">›</span><span aria-current="page">SN001</span></nav>
+    <section class="sasu-hero">
+      <div class="sasu-hero-header">
+        <a href="shadan.html"><img class="sasu-icon shadan-icon" src="assets/shadan-icon-header.png?v=1" alt="Shadan app icon, a picture in frosted glass crossed out with a red glass line" data-alt-en="Shadan app icon, a picture in frosted glass crossed out with a red glass line" data-alt-ja="すりガラスの画像に赤いガラスの斜線を引いたShadanのアプリアイコン" width="56" height="56"></a>
+        <div><h1 data-label-en="SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots" data-label-ja="SN001：Shadanに残る誤りは、ほとんどが似たマスコット">SN001: Shadan’s Remaining Mistakes Are Mostly Just Lookalike Mascots</h1><div class="sasu-subtitle">Shadan</div></div>
+      </div>
+    </section>
+    <section class="shadan-section">
+      <p data-label-en="Shadan’s test set says it catches about 97% of a meme’s reposts and matches about 1 other image in 900, but none of its examples is a screenshot. On one real feed, a screenshot among a topic’s examples made Shadan cover chat and app screenshots too. Since the fix in 0.1.14, the images it still covers by mistake on that feed are lookalikes: other plush toys, 3D characters and AI companies’ mascots. None of the images the fix stopped covering was the mascot." data-label-ja="Shadanのテストセットでは、ミームの転載の約97%を検出し、無関係な画像に一致するのは約900枚に1枚です。ただし、その例にスクリーンショットは一枚もありません。ある実際のフィードでは、トピックの例に含まれていたスクリーンショットのせいで、Shadanがチャットやアプリの画面まで隠していました。0.1.14の修正後、そのフィードで誤って隠している画像は、ほかのぬいぐるみや3Dキャラクター、AI企業のマスコットといった似たものだけです。修正で隠さなくなった画像の中に、マスコットは一枚もありませんでした。">Shadan’s test set says it catches about 97% of a meme’s reposts and matches about 1 other image in 900, but none of its examples is a screenshot. On one real feed, a screenshot among a topic’s examples made Shadan cover chat and app screenshots too. Since the fix in 0.1.14, the images it still covers by mistake on that feed are lookalikes: other plush toys, 3D characters and AI companies’ mascots. None of the images the fix stopped covering was the mascot.</p>
+      <p class="shadan-note-meta" data-label-en="December 4, 2026 · Shadan 0.1.18 · Apple M5, macOS 27.3" data-label-ja="2026年12月4日 · Shadan 0.1.18 · Apple M5、macOS 27.3">December 4, 2026 · Shadan 0.1.18 · Apple M5, macOS 27.3</p>
+    </section>
+    <section class="shadan-section">
+      <h2 data-label-en="The test set" data-label-ja="テストセット">The test set</h2>
+      <p data-label-en="The test set has 421 images: 8 meme templates from imgflip with 13 or 14 copies each, 24 pictures of one AI mascot in different poses and scenes, and 288 images that must never be hidden (160 other memes, 80 photos and 48 images from X)." data-label-ja="テストセットは421枚です。imgflipのミームテンプレート8種類（各13〜14枚）、1体のAIマスコットをさまざまなポーズや場面で描いた24枚、そして決して非表示にしてはいけない288枚（ほかのミーム160枚、写真80枚、Xの画像48枚）。">The test set has 421 images: 8 meme templates from imgflip with 13 or 14 copies each, 24 pictures of one AI mascot in different poses and scenes, and 288 images that must never be hidden (160 other memes, 80 photos and 48 images from X).</p>
+      <p data-label-en="In September it picked the models. Each copy of a meme took a turn as the one image right-clicked, and every other image was scored by its similarity to it. Recall is the share of the meme’s other copies caught at the threshold where 1% of the other images would be hidden by mistake:" data-label-ja="9月にはこのセットでモデルを選びました。ミームの各コピーを順に「右クリックした一枚」とし、ほかのすべての画像をそれとの類似度で採点します。再現率は、無関係な画像の1%を誤って非表示にするしきい値で、そのミームのほかのコピーを何割検出できたかです。">In September it picked the models. Each copy of a meme took a turn as the one image right-clicked, and every other image was scored by its similarity to it. Recall is the share of the meme’s other copies caught at the threshold where 1% of the other images would be hidden by mistake:</p>
+      <table class="shadan-table"><thead><tr><th data-label-en="Model" data-label-ja="モデル">Model</th><th class="number" data-label-en="Recall" data-label-ja="再現率">Recall</th></tr></thead><tbody>
+        <tr><td>SSCD</td><td class="number">99%</td></tr>
+        <tr><td>DINOv2-small</td><td class="number">98%</td></tr>
+        <tr><td>MobileCLIP2-S2</td><td class="number">85%</td></tr>
+        <tr><td>MobileCLIP2-S0</td><td class="number">85%</td></tr>
+        <tr><td data-label-en="Apple Vision feature print" data-label-ja="Apple Visionの特徴量">Apple Vision feature print</td><td class="number">58%</td></tr>
+        <tr><td>SigLIP 2 ViT-B/16</td><td class="number">51%</td></tr>
+        <tr><td data-label-en="Perceptual hash" data-label-ja="知覚ハッシュ">Perceptual hash</td><td class="number">46%</td></tr>
+      </tbody></table>
+      <p data-label-en="SSCD, a model made for copy detection, did best, but its weights are for non-commercial use only. DINOv2-small, under Apache 2.0, was a point behind, so it decides whether two images are the same picture. SigLIP 2 is poor at copies but good at what a picture shows; it feeds each topic’s small classifier." data-label-ja="コピー検出用に作られたSSCDが最も良い結果でしたが、重みは非商用利用に限られます。Apache 2.0のDINOv2-smallは1ポイント差だったので、二枚が同じ画像かどうかの判断はDINOv2が担っています。SigLIP 2はコピーには弱いものの、何が写っているかには強く、トピックごとの小さな分類器に使っています。">SSCD, a model made for copy detection, did best, but its weights are for non-commercial use only. DINOv2-small, under Apache 2.0, was a point behind, so it decides whether two images are the same picture. SigLIP 2 is poor at copies but good at what a picture shows; it feeds each topic’s small classifier.</p>
+      <p data-label-en="Today the same images went through the app’s own Swift code and Core ML models:" data-label-ja="今日、同じ画像をアプリ自身のSwiftコードとCore MLモデルで処理しました。">Today the same images went through the app’s own Swift code and Core ML models:</p>
+      <ul>
+        <li data-label-en="Copies, at the app’s DINOv2 threshold of 0.50: 96.7% caught, 0.11% of other images matched." data-label-ja="コピー（アプリのDINOv2しきい値0.50）：96.7%を検出、無関係な画像の一致は0.11%。">Copies, at the app’s DINOv2 threshold of 0.50: 96.7% caught, 0.11% of other images matched.</li>
+        <li data-label-en="The mascot, with a classifier trained on 5 examples: 90% caught with 1% of other images blurred." data-label-ja="マスコット（例5枚で学習した分類器）：無関係な画像の1%をぼかす設定で90%を検出。">The mascot, with a classifier trained on 5 examples: 90% caught with 1% of other images blurred.</li>
+      </ul>
+      <p data-label-en="Those agree with September’s Python numbers, so the converted models behave like the originals." data-label-ja="9月のPythonでの数値と一致しており、変換したモデルは元のモデルと同じように動いています。">Those agree with September’s Python numbers, so the converted models behave like the originals.</p>
+    </section>
+    <section class="shadan-section">
+      <h2 data-label-en="What a real topic showed" data-label-ja="実際のトピックで起きたこと">What a real topic showed</h2>
+      <p data-label-en="Shadan 0.1.13 can export a topic: its examples, its “not this” images, and everything it currently hides or blurs, with scores. One user’s export, from October 16, had 69 examples, 68 “not this” images and 16,724 images in its 30-day history. 169 were flagged:" data-label-ja="Shadan 0.1.13からトピックを書き出せます。例、「これではない」とした画像、そしていま非表示やぼかしにしているすべての画像を、スコア付きで保存します。10月16日のあるユーザーの書き出しには、例69枚、「これではない」68枚、30日分の履歴16,724枚があり、169枚が判定されていました。">Shadan 0.1.13 can export a topic: its examples, its “not this” images, and everything it currently hides or blurs, with scores. One user’s export, from October 16, had 69 examples, 68 “not this” images and 16,724 images in its 30-day history. 169 were flagged:</p>
+      <table class="shadan-table"><thead><tr><th data-label-en="Reason" data-label-ja="理由">Reason</th><th class="number" data-label-en="Hidden" data-label-ja="非表示">Hidden</th><th class="number" data-label-en="Blurred" data-label-ja="ぼかし">Blurred</th></tr></thead><tbody>
+        <tr><td data-label-en="Near-copy of an example (DINOv2 ≥ 0.85)" data-label-ja="例とほぼ同じ画像（DINOv2 ≥ 0.85）">Near-copy of an example (DINOv2 ≥ 0.85)</td><td class="number">20</td><td class="number">19</td></tr>
+        <tr><td data-label-en="Same template as an example (DINOv2 ≥ 0.50)" data-label-ja="例と同じテンプレート（DINOv2 ≥ 0.50）">Same template as an example (DINOv2 ≥ 0.50)</td><td class="number">45</td><td class="number">43</td></tr>
+        <tr><td data-label-en="The topic’s classifier" data-label-ja="トピックの分類器">The topic’s classifier</td><td class="number">3</td><td class="number">39</td></tr>
+      </tbody></table>
+      <p data-label-en="In 0.1.13, a DINOv2 match counted even when the topic’s classifier scored the image up to one point below its blur cut-off. 67 flagged images were in that gap: 24 near-copies and 43 template matches. In October, 60 of them still loaded, and all 60 were judged mistakes." data-label-ja="0.1.13では、トピックの分類器のスコアがぼかしの基準より最大1ポイント低くても、DINOv2の一致があれば判定されていました。判定された画像のうち67枚がこの範囲にあり、ほぼ同じ画像が24枚、テンプレート一致が43枚でした。10月の時点で読み込めた60枚は、すべて誤りと判断されました。">In 0.1.13, a DINOv2 match counted even when the topic’s classifier scored the image up to one point below its blur cut-off. 67 flagged images were in that gap: 24 near-copies and 43 template matches. In October, 60 of them still loaded, and all 60 were judged mistakes.</p>
+      <p data-label-en="One of the examples was a screenshot. DINOv2 judges a picture largely by its layout, and to it any two screenshots of a chat or an app look like the same picture: the 24 wrong near-copies scored between 0.85 and 0.95. On the test set, the only images that shouldn’t match and still reached 0.85 were three copies of the Bernie meme, filed among the images not to hide." data-label-ja="例の一枚がスクリーンショットでした。DINOv2は画像をおもにレイアウトで判断するため、チャットやアプリのスクリーンショットは、どれも同じ画像に見えてしまいます。誤った24枚の「ほぼ同じ画像」のスコアは0.85〜0.95でした。テストセットで、一致すべきでないのに0.85に届いたのは、非表示にしない画像の中に入っていたバーニーのミームのコピー3枚だけでした。">One of the examples was a screenshot. DINOv2 judges a picture largely by its layout, and to it any two screenshots of a chat or an app look like the same picture: the 24 wrong near-copies scored between 0.85 and 0.95. On the test set, the only images that shouldn’t match and still reached 0.85 were three copies of the Bernie meme, filed among the images not to hide.</p>
+      <p data-label-en="Since 0.1.14, once a topic has a classifier, a DINOv2 match counts only if the classifier scores the image at or above the blur cut-off. On this export that removes those 67 and keeps the other 102. An earlier change, in 0.1.10, did the same for AI art in a similar style: replaying another user’s 62 examples and 52 “not this” images, “not this” images flagged fell from 17 to 6, with every example still caught." data-label-ja="0.1.14からは、トピックに分類器がある場合、DINOv2の一致は分類器のスコアがぼかしの基準以上のときだけ判定に使います。この書き出しでは、その67枚が外れ、残りの102枚はそのままです。0.1.10でも、似た画風のAIイラストについて同様の変更をしています。別のユーザーの例62枚と「これではない」52枚で再現すると、判定される「これではない」画像は17枚から6枚に減り、例はすべて検出されたままでした。">Since 0.1.14, once a topic has a classifier, a DINOv2 match counts only if the classifier scores the image at or above the blur cut-off. On this export that removes those 67 and keeps the other 102. An earlier change, in 0.1.10, did the same for AI art in a similar style: replaying another user’s 62 examples and 52 “not this” images, “not this” images flagged fell from 17 to 6, with every example still caught.</p>
+    </section>
+    <section class="shadan-section">
+      <h2 data-label-en="What it still gets wrong" data-label-ja="いまも残る誤り">What it still gets wrong</h2>
+      <p data-label-en="On December 4, the 102 flags the current rule keeps were graded by hand: is it the topic’s mascot or not? 22 images no longer load; of the 80 that do, 63 got a grade. Claude then sorted the ones that aren’t the mascot into lookalikes and other images, and looked at the 67 images 0.1.14 stopped covering the same way." data-label-ja="12月4日、現在のルールで残る102枚を、トピックのマスコットかどうかで手作業で評価しました。22枚はもう読み込めず、読み込めた80枚のうち63枚を評価しました。その後、マスコットではなかった画像をClaudeが似たものとそれ以外に分け、0.1.14で隠さなくなった67枚も同じように確認しました。">On December 4, the 102 flags the current rule keeps were graded by hand: is it the topic’s mascot or not? 22 images no longer load; of the 80 that do, 63 got a grade. Claude then sorted the ones that aren’t the mascot into lookalikes and other images, and looked at the 67 images 0.1.14 stopped covering the same way.</p>
+      <table class="shadan-table"><thead><tr><th data-label-en="Under the current rule" data-label-ja="現在のルールでの扱い">Under the current rule</th><th class="number" data-label-en="Mascot" data-label-ja="マスコット">Mascot</th><th class="number" data-label-en="Lookalike" data-label-ja="似たもの">Lookalike</th><th class="number" data-label-en="Screenshot with a mascot" data-label-ja="マスコット入りの画面">Screenshot with a mascot</th></tr></thead><tbody>
+        <tr><td data-label-en="Hidden: near-copy" data-label-ja="非表示：ほぼ同じ画像">Hidden: near-copy</td><td class="number">8</td><td class="number">0</td><td class="number">0</td></tr>
+        <tr><td data-label-en="Hidden: same template" data-label-ja="非表示：同じテンプレート">Hidden: same template</td><td class="number">20</td><td class="number">13</td><td class="number">0</td></tr>
+        <tr><td data-label-en="Hidden: topic classifier" data-label-ja="非表示：トピックの分類器">Hidden: topic classifier</td><td class="number">2</td><td class="number">0</td><td class="number">0</td></tr>
+        <tr><td data-label-en="Blurred: topic classifier" data-label-ja="ぼかし：トピックの分類器">Blurred: topic classifier</td><td class="number">5</td><td class="number">9</td><td class="number">4</td></tr>
+      </tbody></table>
+      <p class="shadan-table-note" data-label-en="Not in the table: 2 blurred images couldn’t be told either way, and 17 weren’t graded (2 template matches, 15 blurred)." data-label-ja="表にないもの：ぼかした2枚はどちらとも判断できず、17枚（テンプレート一致2枚、ぼかし15枚）は未評価です。">Not in the table: 2 blurred images couldn’t be told either way, and 17 weren’t graded (2 template matches, 15 blurred).</p>
+      <p data-label-en="Nothing unrelated is covered. Every mistake is another cute character: plush toys, 3D-rendered animals in clothes, and AI mascots such as OpenAI’s dots, the Grok bot and Cue’s blobs. Four are app screenshots with a small mascot in them. Of the 67 images 0.1.14 stopped covering, 43 still load: none is the mascot, 5 are lookalikes, and 38 are screenshots and other images." data-label-ja="無関係な画像は一枚も隠されていません。誤りはすべてほかのかわいいキャラクターで、ぬいぐるみ、服を着た3Dの動物、そしてOpenAIのdots、Grokのボット、CueのキャラクターといったAIのマスコットです。4枚は小さなマスコットが写ったアプリの画面でした。0.1.14で隠さなくなった67枚のうち43枚はまだ読み込め、マスコットは0枚、似たものが5枚、残りの38枚はスクリーンショットなどでした。">Nothing unrelated is covered. Every mistake is another cute character: plush toys, 3D-rendered animals in clothes, and AI mascots such as OpenAI’s dots, the Grok bot and Cue’s blobs. Four are app screenshots with a small mascot in them. Of the 67 images 0.1.14 stopped covering, 43 still load: none is the mascot, 5 are lookalikes, and 38 are screenshots and other images.</p>
+      <p data-label-en="Near-copies were all right. The 13 hidden lookalikes were all template matches, and 11 of them had topic scores below the topic’s hide cut-off: DINOv2 found a similar figure, and the classifier only just agreed." data-label-ja="ほぼ同じ画像の判定はすべて正しいものでした。非表示になった似たもの13枚はすべてテンプレート一致で、そのうち11枚はトピックのスコアが非表示の基準を下回っていました。DINOv2が似た姿を見つけ、分類器はかろうじて同意しただけです。">Near-copies were all right. The 13 hidden lookalikes were all template matches, and 11 of them had topic scores below the topic’s hide cut-off: DINOv2 found a similar figure, and the classifier only just agreed.</p>
+    </section>
+    <section class="shadan-section">
+      <h2 data-label-en="Limits" data-label-ja="限界">Limits</h2>
+      <ul>
+        <li data-label-en="Every example in the test set is a meme or the mascot, so it never tests a topic with a screenshot among its examples." data-label-ja="テストセットの例はすべてミームかマスコットなので、例にスクリーンショットを含むトピックは一度も試されていません。">Every example in the test set is a meme or the mascot, so it never tests a topic with a screenshot among its examples.</li>
+        <li data-label-en="The test scores the two models and a classifier, not the rules that choose between hiding, blurring and leaving an image alone. Neither fix changed its numbers." data-label-ja="テストが採点するのは二つのモデルと分類器で、非表示・ぼかし・そのままのどれにするかを決めるルールではありません。どちらの修正もテストの数値は変えていません。">The test scores the two models and a classifier, not the rules that choose between hiding, blurring and leaving an image alone. Neither fix changed its numbers.</li>
+        <li data-label-en="The export is one topic from one person. That person graded whether each image is the mascot; the split into lookalikes and other images is Claude’s. 46 of the 169 flagged images no longer load." data-label-ja="書き出しは一人の一つのトピックです。マスコットかどうかはその本人が評価し、似たものとそれ以外の分類はClaudeが行いました。判定された169枚のうち46枚はもう読み込めません。">The export is one topic from one person. That person graded whether each image is the mascot; the split into lookalikes and other images is Claude’s. 46 of the 169 flagged images no longer load.</li>
+        <li data-label-en="imgflip copies are clean reuses of a template with a watermark, easier than the crops and screenshots of a real feed." data-label-ja="imgflipのコピーは透かし入りのテンプレートをそのまま使ったもので、実際のフィードのトリミングやスクリーンショットより簡単です。">imgflip copies are clean reuses of a template with a watermark, easier than the crops and screenshots of a real feed.</li>
+      </ul>
+    </section>
+    <section class="shadan-section">
+      <p><a href="shadan-technotes.html" data-label-en="← All Technical Notes" data-label-ja="← 技術ノート一覧">← All Technical Notes</a></p>
+    </section>
+    <footer class="shadan-footer"><p class="footer-links"><a href="shadan.html" data-label-en="Home" data-label-ja="ホーム">Home</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-changelog.html" data-label-en="Changelog" data-label-ja="変更履歴">Changelog</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-support.html" data-label-en="Support" data-label-ja="サポート">Support</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-technotes.html" data-label-en="Tech Notes" data-label-ja="技術ノート">Tech Notes</a><span class="footer-separator" aria-hidden="true">|</span><a href="shadan-acknowledgements.html" data-label-en="Acknowledgements" data-label-ja="謝辞">Acknowledgements</a></p><p class="sasu-maker"><span class="sasu-maker-marks"><a href="https://onemorething.tokyo" class="sasu-maker-link" aria-label="Justin Garcia’s website"><img class="sasu-maker-photo" src="assets/karui-developer.jpg?v=3" alt="" width="40" height="51"></a><a href="https://karui.jp/seal" class="sasu-maker-link" aria-label="About the name seal"><img class="sasu-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="sasu-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作"> in Tokyo</span></span></p></footer>
+  </main>
+  <script>
+    const supportedLanguages = ['en', 'ja'];
+    const languageSwitch = document.querySelector('.language-switch');
+    let currentLanguage = 'en';
+
+    function preferredLanguage() {
+      const language = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
+      return language.startsWith('ja') ? 'ja' : 'en';
+    }
+
+    function setLanguage(language, persist = true) {
+      const selected = supportedLanguages.includes(language) ? language : 'en';
+      document.querySelectorAll('[data-label-en][data-label-ja]').forEach((element) => {
+        const label = selected === 'ja' ? element.dataset.labelJa : element.dataset.labelEn;
+        if (element instanceof HTMLMetaElement) element.content = label;
+        else element.textContent = label;
+      });
+      document.querySelectorAll('[data-alt-en][data-alt-ja]').forEach((element) => {
+        element.alt = selected === 'ja' ? element.dataset.altJa : element.dataset.altEn;
+      });
+      document.documentElement.lang = selected;
+      currentLanguage = selected;
+      languageSwitch.textContent = selected === 'ja' ? 'English' : '日本語';
+      languageSwitch.setAttribute('aria-label', selected === 'ja' ? 'Switch to English' : '日本語に切り替える');
+      if (persist) localStorage.setItem('shadan-language', selected);
+    }
+
+    languageSwitch.addEventListener('click', () => setLanguage(currentLanguage === 'ja' ? 'en' : 'ja'));
+    setLanguage(localStorage.getItem('shadan-language') || preferredLanguage(), false);
+  </script>
+</body>
+</html>

@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.3.2</title>
+            <pubDate>Fri, 04 Dec 2026 13:27:30 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>116</sparkle:version>
+            <sparkle:shortVersionString>1.3.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Karui Cloud’s description in Settings now says an open model in a hardware enclave, run by Tinfoil, categorizes your notifications, once Karui on your iPhone is 1.3.2 or later. Notifications are encrypted on this Mac so only the enclave can read them.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.3.2/Karui-1.3.2-mac.zip" length="16133881" type="application/octet-stream" sparkle:edSignature="X42VRW0+HRAwmQ997NxDrN+P8vEQU28LeZvdnjp6h0AIHoY3dPQSyQuuUHJlze+d3tttv9pvUfwmoUiVDWnWBQ=="/>
+        </item>
+        <item>
             <title>1.3.1</title>
             <pubDate>Fri, 04 Dec 2026 10:52:10 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -26,18 +38,6 @@
 - When your iPhone called such an email Important, the Mac now tells it, and the iPhone lowers it to Neutral and withdraws its alert. This part needs the next Karui for iPhone update.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.3.0/Karui-1.3.0-mac.zip" length="4278885" type="application/octet-stream" sparkle:edSignature="NVZzNG9ig0ulVNe5u9/Gcy4zvViu15ZJ1tNJOlVhjUTmZBnPAdi0kXQxG3r0PFwspgA+jCeUJHGR97nfozzMBw=="/>
-        </item>
-        <item>
-            <title>1.2.20</title>
-            <pubDate>Tue, 01 Dec 2026 15:29:38 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>113</sparkle:version>
-            <sparkle:shortVersionString>1.2.20</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Reading a reply in a Slack thread on your Mac now counts as read, so Karui doesn't alert you about it again.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.20/Karui-1.2.20-mac.zip" length="4266770" type="application/octet-stream" sparkle:edSignature="573EUSinM1nTVdB+RbC1NrHUNZAybJyCEd32yTXOJE0YGEgRfICZwZMnXefbYKklPJuuUbkzinGNWl6vHoowCA=="/>
         </item>
     </channel>
 </rss>

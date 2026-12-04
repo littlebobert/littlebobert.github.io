@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.3.1</title>
+            <pubDate>Fri, 04 Dec 2026 10:52:10 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>115</sparkle:version>
+            <sparkle:shortVersionString>1.3.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Groundwork for a private route to Karui Cloud: the text is sealed on your Mac for a server that Karui verifies first, and nothing in between can read it. It is off for now and will be turned on from Karui for iPhone in a later update.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.3.1/Karui-1.3.1-mac.zip" length="16134261" type="application/octet-stream" sparkle:edSignature="ZwBH02qvQWc6ExQKfCCZXOqWvLGm1BAIKdjjnEvOhZUHumEnFdwfIEjRyV4VMg1fbPFtq7gY16+KlnJ4m1oOAw=="/>
+        </item>
+        <item>
             <title>1.3.0</title>
             <pubDate>Wed, 02 Dec 2026 11:40:47 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -26,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[- Reading a reply in a Slack thread on your Mac now counts as read, so Karui doesn't alert you about it again.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.20/Karui-1.2.20-mac.zip" length="4266770" type="application/octet-stream" sparkle:edSignature="573EUSinM1nTVdB+RbC1NrHUNZAybJyCEd32yTXOJE0YGEgRfICZwZMnXefbYKklPJuuUbkzinGNWl6vHoowCA=="/>
-        </item>
-        <item>
-            <title>1.2.19</title>
-            <pubDate>Tue, 01 Dec 2026 12:53:10 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>112</sparkle:version>
-            <sparkle:shortVersionString>1.2.19</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- A long group message in Messages no longer appears twice in the inbox.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.2.19/Karui-1.2.19-mac.zip" length="4264400" type="application/octet-stream" sparkle:edSignature="c4OPGkP/P+tDAitlKy+OUKi92pdiXsLQ13Ku7B4HxYk1YYI3yd4K29HN6rZCKxXwbaBuem/zCjPzxEtN8C5oDw=="/>
         </item>
     </channel>
 </rss>

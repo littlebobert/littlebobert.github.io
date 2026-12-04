@@ -20,6 +20,7 @@ const kn006Directory = path.join(technotesDirectory, 'kn006');
 const kn007Directory = path.join(technotesDirectory, 'kn007');
 const kn008Directory = path.join(technotesDirectory, 'kn008');
 const kn009Directory = path.join(technotesDirectory, 'kn009');
+const kn010Directory = path.join(technotesDirectory, 'kn010');
 const lightningTalkDirectory = path.join(technotesDirectory, 'lightning-talk');
 
 const siteFiles = [
@@ -54,6 +55,9 @@ const assetFiles = [
   'karui-social.png',
   // The card for sharing the Karui Cloud page.
   'karui-cloud-social.png',
+  // The cards for sharing KN010, English and Japanese.
+  'karui-kn010-social.png',
+  'karui-kn010-social-ja.png',
   // Apple's Download on the App Store badge, black, in each language the home page has.
   ...['en', 'ja', 'ko', 'de'].map((language) => `karui-app-store-badge-${language}.svg`),
   // KN004's App Privacy Report screenshot.
@@ -92,6 +96,7 @@ await Promise.all([
   mkdir(kn007Directory, { recursive: true }),
   mkdir(kn008Directory, { recursive: true }),
   mkdir(kn009Directory, { recursive: true }),
+  mkdir(kn010Directory, { recursive: true }),
   mkdir(lightningTalkDirectory, { recursive: true }),
   mkdir(path.join(outputDirectory, 'guides', 'unwanted-notifications'), { recursive: true }),
   mkdir(path.join(outputDirectory, 'guides', 'unsent-messages'), { recursive: true }),
@@ -153,6 +158,7 @@ function createDeployedPage(source) {
     .replaceAll('href="karui-technote-kn007.html"', 'href="/technotes/kn007"')
     .replaceAll('href="karui-technote-kn008.html"', 'href="/technotes/kn008"')
     .replaceAll('href="karui-technote-kn009.html"', 'href="/technotes/kn009"')
+    .replaceAll('href="karui-technote-kn010.html"', 'href="/technotes/kn010"')
     .replaceAll('href="karui-lightning-talk.html"', 'href="/technotes/lightning-talk"')
     .replaceAll('href="karui-guides.html"', 'href="/guides"')
     .replaceAll('href="karui-guide-unwanted-notifications.html"', 'href="/guides/unwanted-notifications"')
@@ -211,6 +217,7 @@ const technicalPages = [
   ['karui-technote-kn007.html', ['technotes/kn007.html', 'technotes/kn007/index.html']],
   ['karui-technote-kn008.html', ['technotes/kn008.html', 'technotes/kn008/index.html']],
   ['karui-technote-kn009.html', ['technotes/kn009.html', 'technotes/kn009/index.html']],
+  ['karui-technote-kn010.html', ['technotes/kn010.html', 'technotes/kn010/index.html']],
   ['karui-lightning-talk.html', ['technotes/lightning-talk.html', 'technotes/lightning-talk/index.html']],
   // Guides: answers to questions people ask about iPhone notifications.
   ['karui-guides.html', ['guides.html', 'guides/index.html']],
@@ -380,6 +387,7 @@ const sitemapRoutes = [
   'technotes/kn007',
   'technotes/kn008',
   'technotes/kn009',
+  'technotes/kn010',
   'technotes/lightning-talk',
   'guides',
   'guides/unwanted-notifications',

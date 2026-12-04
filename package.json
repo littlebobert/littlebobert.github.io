@@ -8,6 +8,7 @@
     "build:karui-pages": "node scripts/build-karui-pages.mjs",
     "test:karui-pages": "node --test test/build-karui-pages.test.mjs",
     "build:karui-social": "node scripts/build-karui-social.mjs",
+    "build:karui-kn010-social": "node scripts/build-karui-kn010-social.mjs",
     "build:kaketa-pages": "node scripts/build-kaketa-pages.mjs",
     "test:kaketa-pages": "node --test test/build-kaketa-pages.test.mjs",
     "build:shadan-pages": "node scripts/build-shadan-pages.mjs",

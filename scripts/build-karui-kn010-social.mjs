@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 // Cards for sharing KN010, one for the English page and one for the Japanese: Karui's
-// icon, the note's title read down the card (Karui Cloud / is switching to / the name), the 通知をかるく seal, and the History screen in that
+// icon beside the name Karui, "Powered by:" and Tinfoil Private Intelligence, a sentence on why, the 通知をかるく seal, and the History screen in that
 // language. In the family of karui-social.png (build-karui-social.mjs). Tinfoil is named
 // in words only; the cards carry none of its marks.
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,7 +14,7 @@ const width = 1200;
 const height = 630;
 const iconSize = 88;
 const iconCornerRadius = 20;
-const iconTop = 104;
+const iconTop = 92;
 const screenWidth = 440;
 const screenTop = 70;
 const sealHeight = 300;
@@ -39,25 +39,30 @@ const seal = await sharp(await readFile(sealPath)).resize({ height: sealHeight }
 
 const japaneseFont = 'Hiragino Sans, Hiragino Kaku Gothic ProN';
 const textTop = iconTop + iconSize;
+// English reads Karui, "Powered by:", the name; Japanese puts the verb last, so the small
+// line follows the name. Under both, one sentence on why: as accurate as OpenAI's model
+// (KN006's 830 notifications), and Tinfoil's own phrase, verifiably private.
+const name = (top) => `
+  <text x="80" y="${textTop + top}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Tinfoil Private</text>
+  <text x="80" y="${textTop + top + 60}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Intelligence</text>`;
 const cards = [
   {
     screen: 'karui-demo-en-1.jpg',
     output: 'karui-kn010-social.png',
     text: `
-  <text x="82" y="${textTop + 76}" font-family="Verdana" font-size="34" fill="${navy}">is switching to</text>
-  <text x="80" y="${textTop + 144}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Tinfoil Private</text>
-  <text x="80" y="${textTop + 204}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Intelligence</text>
-  <text x="82" y="${textTop + 286}" font-family="Verdana" font-size="20" fill="${muted}">Technical Note KN010</text>`,
+  <text x="82" y="${textTop + 76}" font-family="Verdana" font-size="34" fill="${navy}">Powered by:</text>${name(144)}
+  <text x="82" y="${textTop + 256}" font-family="Verdana" font-size="22" fill="${navy}">On par with OpenAI’s decision model,</text>
+  <text x="82" y="${textTop + 288}" font-family="Verdana" font-size="22" fill="${navy}">and verifiably private.</text>
+  <text x="82" y="${textTop + 340}" font-family="Verdana" font-size="18" fill="${muted}">Technical Note KN010</text>`,
   },
   {
-    // Japanese puts the verb last, so the small line follows the name.
     screen: 'karui-demo-ja-1.jpg',
     output: 'karui-kn010-social-ja.png',
-    text: `
-  <text x="80" y="${textTop + 90}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Tinfoil Private</text>
-  <text x="80" y="${textTop + 150}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Intelligence</text>
-  <text x="82" y="${textTop + 212}" font-family="${japaneseFont}" font-size="34" fill="${navy}">に切り替えます</text>
-  <text x="82" y="${textTop + 286}" font-family="${japaneseFont}" font-size="20" fill="${muted}">技術ノート KN010</text>`,
+    text: `${name(90)}
+  <text x="82" y="${textTop + 208}" font-family="${japaneseFont}" font-size="34" fill="${navy}">を採用</text>
+  <text x="82" y="${textTop + 258}" font-family="${japaneseFont}" font-size="22" fill="${navy}">OpenAIの判定用モデルと同じくらい正確で、</text>
+  <text x="82" y="${textTop + 290}" font-family="${japaneseFont}" font-size="22" fill="${navy}">プライバシーは検証可能です。</text>
+  <text x="82" y="${textTop + 340}" font-family="${japaneseFont}" font-size="18" fill="${muted}">技術ノート KN010</text>`,
   },
 ];
 
@@ -72,7 +77,7 @@ for (const card of cards) {
   const background = Buffer.from(`
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${width}" height="${height}" fill="#ffffff"/>
-  <text x="${80 + iconSize + 24}" y="${iconTop + 60}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Karui Cloud</text>${card.text}
+  <text x="${80 + iconSize + 24}" y="${iconTop + 60}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Karui</text>${card.text}
 </svg>
 `);
 

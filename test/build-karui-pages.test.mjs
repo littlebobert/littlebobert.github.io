@@ -231,7 +231,7 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
   assert.match(kn009Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn009">/);
   assert.match(kn009Page, /href="\/technotes\/kn008"/);
   assert.match(technotesPage, /href="\/technotes\/kn010"/);
-  assert.match(kn010Page, /<h1[^>]*>KN010: Karui Cloud Is Switching to Tinfoil Private Intelligence<\/h1>/);
+  assert.match(kn010Page, /<h1[^>]*>KN010: Karui Cloud Has Switched to Tinfoil Private Intelligence<\/h1>/);
   assert.match(kn010Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn010">/);
   assert.match(kn010Page, /href="\/technotes\/kn006"/);
   assert.match(kn010Page, /href="\/cloud"/);

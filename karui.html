@@ -136,6 +136,43 @@
     /* More brings the rest of the page to the top of the window with the body's 12pt above it. */
     #app { scroll-margin-top: 12pt; }
     .karui-detail { padding: 6pt 0 5pt; }
+    /* Karui Wrapped: one person's numbers as a card, the seal down its top right corner on
+       white paper, as the ink-in needs. Digits all one width, so climbing numbers hold still. */
+    .karui-wrapped { position: relative; margin: 4pt 0 6pt; padding: 16pt 16pt 14pt; border: 1px solid var(--karui-line); border-radius: 10px; background: #fff; color: var(--karui-ink); font-variant-numeric: tabular-nums; }
+    .karui-wrapped p { margin: 0; }
+    .karui-wrapped-seal { position: absolute; top: 18pt; right: 18pt; width: auto; height: 190px; background: #fff; box-shadow: 0 0 0 6px #fff; }
+    .karui-wrapped-lead { min-height: 190px; padding-right: 100px; }
+    .karui-wrapped-title { font-size: 17pt; font-weight: bold; line-height: 1.2; }
+    .karui-wrapped-dates { color: var(--karui-muted); line-height: 1.4; }
+    .karui-wrapped .karui-wrapped-total { margin-top: 10pt; line-height: 1.4; }
+    .karui-wrapped-big { display: block; color: var(--karui-accent); font-size: 50pt; font-weight: bold; line-height: 1.05; letter-spacing: -0.02em; }
+    .karui-wrapped-unit { margin-left: 2pt; font-size: 24pt; letter-spacing: 0; }
+    .karui-wrapped .karui-wrapped-daily { margin-top: 8pt; color: var(--karui-accent); font-size: 13pt; font-weight: bold; line-height: 1.35; text-wrap: balance; word-break: keep-all; }
+    .karui-wrapped-split, .karui-wrapped-split-labels { display: grid; grid-template-columns: 4778fr 6784fr 1501fr; gap: 3px; }
+    .karui-wrapped-split { height: 14px; margin-top: 12pt; }
+    .karui-wrapped-split span { border-radius: 4px; background: var(--karui-accent); }
+    .karui-wrapped-split span + span { background: #8C9AC4; }
+    .karui-wrapped-split span + span + span { background: #C9D0E4; }
+    .karui-wrapped .karui-wrapped-split-labels { margin-top: 2pt; color: var(--karui-muted); white-space: nowrap; }
+    .karui-wrapped-split-labels > span:last-child { justify-self: end; }
+    .karui-wrapped .karui-wrapped-heading { margin-top: 16pt; color: var(--karui-accent); font-size: 11pt; font-weight: bold; }
+    .karui-wrapped-kinds { display: grid; grid-template-columns: max-content 1fr 3.2em; align-items: center; gap: 5pt 12px; margin-top: 6pt; font-size: 10.5pt; }
+    .karui-wrapped-track { height: 12px; border-radius: 6px; background: #E4E8F3; }
+    .karui-wrapped-fill { display: block; min-width: 8px; height: 100%; border-radius: 6px; background: var(--karui-accent); }
+    .karui-wrapped-kinds [data-count] { color: var(--karui-muted); text-align: right; }
+    .karui-wrapped .karui-wrapped-note { margin-top: 6pt; color: var(--karui-muted); font-size: 9pt; }
+    .karui-wrapped-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10pt 12px; margin-top: 12pt; padding-top: 10pt; border-top: 1px solid var(--karui-line); }
+    .karui-wrapped-stats p { color: var(--karui-muted); font-size: 9pt; line-height: 1.35; }
+    .karui-wrapped-stat { display: block; margin-bottom: 2pt; color: var(--karui-accent); font-size: 16pt; font-weight: bold; line-height: 1.2; }
+    @media (max-width: 480px) {
+      .karui-wrapped { padding: 14pt 12pt 12pt; }
+      .karui-wrapped-seal { top: 14pt; right: 12pt; height: 140px; }
+      .karui-wrapped-lead { min-height: 140px; padding-right: 72px; }
+      .karui-wrapped-big { font-size: 36pt; }
+      .karui-wrapped-unit { font-size: 18pt; }
+      .karui-wrapped-daily { font-size: 12pt; }
+      .karui-wrapped-stats { grid-template-columns: repeat(2, 1fr); }
+    }
     .karui-detail p { margin: 0; }
     .karui-group .karui-group-label { padding: 14pt 0 2pt; font-size: 13pt; }
     .karui-detail h3 { padding: 0 0 5pt; }
@@ -209,7 +246,7 @@
     /* Korean wraps between words, not mid-word. */
     html[lang="ko"] body { word-break: keep-all; }
     /* Japanese wraps between phrases where the browser can, not mid-word. */
-    .karui-compare-partial { display: block; color: var(--karui-muted); font-size: 9pt; line-height: 1.3; text-wrap: balance; word-break: auto-phrase; }
+    .karui-compare-partial { display: block; color: var(--karui-muted); font-size: 9pt; line-height: 1.3; text-wrap: balance; word-break: keep-all; }
 
     @media (max-width: 560px) {
       .sasu-page { padding-top: 4pt; padding-bottom: 36pt; }
@@ -293,6 +330,99 @@
 
     <div class="karui-group">
       <h2 class="karui-group-label" data-label-en="Notification Filtering" data-label-ja="通知のフィルタリング" data-label-ko="알림 필터링" data-label-de="Mitteilungen filtern">Notification Filtering</h2>
+      <!-- Karui Wrapped: one person's numbers, drawn live in the page's language. When it
+           scrolls into view the counts climb from 0, the share of each kind that gets through
+           falls from 100%, and the seal inks in. The page holds the final numbers, which is
+           what Reduce Motion shows. -->
+      <figure class="karui-wrapped" role="img" aria-label="Karui Wrapped, my notifications from September 21 to December 3, 2026: 8,285 notifications that never interrupted me. 177 arrive a day, but only 65 interrupt me: 37% Important, 52% Neutral, 11% Spam. Texts and calls are marked Important 87% of the time, Slack 31%, email 28%, social apps 12%, promotions 2%. 1,950 kept quiet overnight, 1,501 marked Spam, 1,439 translated, and 87% of likes and reactions kept quiet." data-aria-label-en="Karui Wrapped, my notifications from September 21 to December 3, 2026: 8,285 notifications that never interrupted me. 177 arrive a day, but only 65 interrupt me: 37% Important, 52% Neutral, 11% Spam. Texts and calls are marked Important 87% of the time, Slack 31%, email 28%, social apps 12%, promotions 2%. 1,950 kept quiet overnight, 1,501 marked Spam, 1,439 translated, and 87% of likes and reactions kept quiet." data-aria-label-ja="Karui Wrapped、2026年9月21日〜12月3日の私の通知：手を止めなかった通知8,285件。1日に177件届いて、手を止めるのは65件だけ。重要37%、通常52%、スパム11%。重要になる割合はメッセージと電話87%、Slack 31%、メール28%、SNS 12%、宣伝2%。夜間に静かにした通知1,950件、スパムと判定1,501件、翻訳した通知1,439件、いいねとリアクションの87%を静かに。" data-aria-label-ko="Karui Wrapped, 2026년 9월 21일~12월 3일 내 알림: 나를 방해하지 않은 알림 8,285개. 하루 177개가 오지만 방해하는 건 65개뿐: 중요 37%, 보통 52%, 스팸 11%. 중요로 분류되는 비율은 메시지와 전화 87%, Slack 31%, 이메일 28%, SNS 12%, 광고 2%. 밤사이 조용히 한 알림 1,950개, 스팸으로 판정 1,501개, 번역한 알림 1,439개, 좋아요와 반응의 87%를 조용히." data-aria-label-de="Karui Wrapped, meine Mitteilungen vom 21. September bis 3. Dezember 2026: 8.285 Mitteilungen, die mich nie unterbrochen haben. 177 kommen täglich, aber nur 65 unterbrechen mich: 37 % wichtig, 52 % neutral, 11 % Spam. Als wichtig eingestuft werden Nachrichten und Anrufe zu 87 %, Slack zu 31 %, E-Mails zu 28 %, soziale Apps zu 12 %, Werbung zu 2 %. 1.950 nachts stumm geschaltet, 1.501 als Spam eingestuft, 1.439 für mich übersetzt und 87 % der Likes und Reaktionen stumm geschaltet.">
+        <img class="karui-wrapped-seal" src="assets/karui-seal-tagline-large.png?v=5" alt="" width="118" height="283">
+        <div class="karui-wrapped-lead">
+          <p class="karui-wrapped-title">Karui Wrapped</p>
+          <p class="karui-wrapped-dates" data-label-en="My notifications, Sep 21 to Dec 3, 2026" data-label-ja="私の通知　2026年9月21日〜12月3日" data-label-ko="내 알림, 2026년 9월 21일~12월 3일" data-label-de="Meine Mitteilungen, 21. Sep. bis 3. Dez. 2026">My notifications, Sep 21 to Dec 3, 2026</p>
+          <p class="karui-wrapped-total"><span class="karui-wrapped-big"><span data-count="8285">8,285</span><span class="karui-wrapped-unit" data-label-en="" data-label-ja="件" data-label-ko="개" data-label-de=""></span></span><span data-label-en="notifications that never interrupted me" data-label-ja="手を止めなかった通知" data-label-ko="나를 방해하지 않은 알림" data-label-de="Mitteilungen, die mich nie unterbrochen haben">notifications that never interrupted me</span></p>
+          <p class="karui-wrapped-daily"><span data-label-en="" data-label-ja="1日に" data-label-ko="하루 " data-label-de=""></span><span data-count="177">177</span><span data-label-en=" arrive a day, but only " data-label-ja="件届いて、手を止めるのは" data-label-ko="개가 오지만, 방해하는 건 " data-label-de=" kommen täglich, aber nur "> arrive a day, but only </span><span data-count="65">65</span><span data-label-en=" interrupt me" data-label-ja="件だけ" data-label-ko="개뿐" data-label-de=" unterbrechen mich"> interrupt me</span></p>
+        </div>
+        <div class="karui-wrapped-split"><span></span><span></span><span></span></div>
+        <p class="karui-wrapped-split-labels"><span><span data-label-en="Important" data-label-ja="重要" data-label-ko="중요" data-label-de="Wichtig">Important</span> <span data-count="37" data-percent data-from="100">37%</span></span><span><span data-label-en="Neutral" data-label-ja="通常" data-label-ko="보통" data-label-de="Neutral">Neutral</span> <span data-count="52" data-percent>52%</span></span><span><span data-label-en="Spam" data-label-ja="スパム" data-label-ko="스팸" data-label-de="Spam">Spam</span> <span data-count="11" data-percent>11%</span></span></p>
+        <p class="karui-wrapped-heading" data-label-en="What gets through" data-label-ja="「重要」になる割合" data-label-ko="‘중요’가 되는 비율" data-label-de="Was durchkommt">What gets through</p>
+        <div class="karui-wrapped-kinds">
+          <span data-label-en="Texts and calls" data-label-ja="メッセージと電話" data-label-ko="메시지와 전화" data-label-de="Nachrichten und Anrufe">Texts and calls</span><span class="karui-wrapped-track"><span class="karui-wrapped-fill" data-value="87" style="width: 87%"></span></span><span data-count="87" data-percent data-from="100">87%</span>
+          <span data-label-en="Slack" data-label-ja="Slack" data-label-ko="Slack" data-label-de="Slack">Slack</span><span class="karui-wrapped-track"><span class="karui-wrapped-fill" data-value="31" style="width: 31%"></span></span><span data-count="31" data-percent data-from="100">31%</span>
+          <span data-label-en="Email" data-label-ja="メール" data-label-ko="이메일" data-label-de="E-Mail">Email</span><span class="karui-wrapped-track"><span class="karui-wrapped-fill" data-value="28" style="width: 28%"></span></span><span data-count="28" data-percent data-from="100">28%</span>
+          <span data-label-en="Social apps" data-label-ja="SNS" data-label-ko="SNS" data-label-de="Soziale Apps">Social apps</span><span class="karui-wrapped-track"><span class="karui-wrapped-fill" data-value="12" style="width: 12%"></span></span><span data-count="12" data-percent data-from="100">12%</span>
+          <span data-label-en="Promotions" data-label-ja="宣伝" data-label-ko="광고" data-label-de="Werbung">Promotions</span><span class="karui-wrapped-track"><span class="karui-wrapped-fill" data-value="2" style="width: 2%"></span></span><span data-count="2" data-percent data-from="100">2%</span>
+        </div>
+        <p class="karui-wrapped-note" data-label-en="Share of each kind marked Important." data-label-ja="通知の種類ごとに、重要とされた割合。" data-label-ko="알림 종류별로 중요로 분류된 비율." data-label-de="Anteil jeder Art, der als wichtig eingestuft wurde.">Share of each kind marked Important.</p>
+        <div class="karui-wrapped-stats">
+          <p><span class="karui-wrapped-stat" data-count="1950">1,950</span><span data-label-en="kept quiet overnight" data-label-ja="夜間に静かにした通知" data-label-ko="밤사이 조용히 한 알림" data-label-de="nachts stumm geschaltet">kept quiet overnight</span></p>
+          <p><span class="karui-wrapped-stat" data-count="1501">1,501</span><span data-label-en="marked Spam" data-label-ja="スパムと判定" data-label-ko="스팸으로 판정" data-label-de="als Spam eingestuft">marked Spam</span></p>
+          <p><span class="karui-wrapped-stat" data-count="1439">1,439</span><span data-label-en="translated for me" data-label-ja="翻訳した通知" data-label-ko="번역한 알림" data-label-de="für mich übersetzt">translated for me</span></p>
+          <p><span class="karui-wrapped-stat" data-count="87" data-percent>87%</span><span data-label-en="likes and reactions kept quiet" data-label-ja="いいねとリアクションを静かに" data-label-ko="조용히 한 좋아요와 반응" data-label-de="Likes und Reaktionen stumm geschaltet">likes and reactions kept quiet</span></p>
+        </div>
+      </figure>
+      <script>
+        (() => {
+          const figure = document.currentScript.previousElementSibling;
+          const counts = [...figure.querySelectorAll('[data-count]')];
+          const shown = new Map(counts.map((element) => [element, Number(element.dataset.count)]));
+          // Numbers as the page's language writes them: 8,285 or 8.285, 87% or 87 %.
+          const write = (element) => {
+            const language = document.documentElement.lang || 'en', value = shown.get(element);
+            element.textContent = 'percent' in element.dataset
+              ? new Intl.NumberFormat(language, { style: 'percent' }).format(value / 100)
+              : new Intl.NumberFormat(language).format(value);
+          };
+          const writeAll = () => counts.forEach(write);
+          new MutationObserver(writeAll).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+          writeAll();
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+          // Each moving part: when it starts after the figure comes into view, how long it
+          // takes, and what it draws on the way from 0 to 1.
+          const parts = [];
+          const climb = (element, delay, duration = 1400) => {
+            const from = Number(element.dataset.from ?? 0), to = Number(element.dataset.count);
+            parts.push({ delay, duration, draw: (progress) => { shown.set(element, Math.round(from + (to - from) * progress)); write(element); } });
+          };
+          const [total, ...daily] = figure.querySelectorAll('.karui-wrapped-lead [data-count]');
+          climb(total, 0, 1700);
+          daily.forEach((element) => climb(element, 250, 1300));
+          // The split starts as one bar, all Important, then Neutral and Spam take their
+          // shares from it as the three numbers move.
+          const split = figure.querySelector('.karui-wrapped-split');
+          parts.push({ delay: 400, duration: 1300, draw: (progress) => {
+            split.style.gridTemplateColumns = `${100 + (4778 / 130.63 - 100) * progress}fr ${6784 / 130.63 * progress}fr ${1501 / 130.63 * progress}fr`;
+            split.style.columnGap = `${3 * progress}px`;
+          } });
+          figure.querySelectorAll('.karui-wrapped-split-labels [data-count]').forEach((element) => climb(element, 400, 1300));
+          // Every kind starts all the way through, then falls to the share that gets through.
+          figure.querySelectorAll('.karui-wrapped-fill').forEach((fill, index) => {
+            const to = Number(fill.dataset.value), delay = 650 + index * 90;
+            parts.push({ delay, duration: 1300, draw: (progress) => { fill.style.width = `${100 + (to - 100) * progress}%`; } });
+            climb(fill.parentElement.nextElementSibling, delay, 1300);
+          });
+          figure.querySelectorAll('.karui-wrapped-stat').forEach((element, index) => climb(element, 1000 + index * 90, 1300));
+
+          // Ease out, as the seal does: quick from the start, settling into the number.
+          const drawAll = (elapsed) => parts.reduce((running, part) => {
+            const progress = Math.min(Math.max((elapsed - part.delay) / part.duration, 0), 1);
+            part.draw(1 - (1 - progress) ** 3);
+            return running || progress < 1;
+          }, false);
+          drawAll(0);
+          const seal = figure.querySelector('.karui-wrapped-seal');
+          seal.style.opacity = 0;
+          const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            karuiInkIn(seal, 150);
+            const start = performance.now();
+            const frame = (now) => { if (drawAll(now - start)) requestAnimationFrame(frame); };
+            requestAnimationFrame(frame);
+          }, { threshold: 0.3 });
+          observer.observe(figure);
+        })();
+      </script>
       <section class="karui-detail">
         <h3 data-label-en="Already keep notifications off?" data-label-ja="通知をオフにしていませんか？" data-label-ko="알림을 꺼 두셨나요?" data-label-de="Hast du Mitteilungen schon ausgeschaltet?">Already keep notifications off?</h3>
         <p data-label-en="You might miss an important delivery notification or a message from a friend changing their plans at the last minute. Turn notifications back on and Karui will only let important ones through and keep the rest silent." data-label-ja="大切な配達のお知らせや、直前に予定を変えた友だちからのメッセージを見逃しているかもしれません。通知をオンに戻せば、Karuiは大切な通知だけを通し、それ以外は鳴らしません。" data-label-ko="중요한 배송 알림이나 직전에 약속을 바꾼 친구의 메시지를 놓칠 수도 있습니다. 알림을 다시 켜면 Karui가 중요한 알림만 전달하고 나머지는 조용히 처리합니다." data-label-de="Dann verpasst du vielleicht ein wichtiges Paket oder die Nachricht von Freunden, die ihre Pläne in letzter Minute ändern. Schalte Mitteilungen wieder ein: Karui lässt nur die wichtigen durch und hält den Rest still.">You might miss an important delivery notification or a message from a friend changing their plans at the last minute. Turn notifications back on and Karui will only let important ones through and keep the rest silent.</p>

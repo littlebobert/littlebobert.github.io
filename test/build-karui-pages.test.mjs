@@ -143,7 +143,7 @@ test('builds the changelog page and links to it from every page', async () => {
   assert.match(intro, /<script src="\/karui-seal-ink\.js\?v=1"><\/script>\s*<script>[^<]*karuiInkIn\(/);
   assert.match(intro, /<select id="language-select"/);
   assert.match(intro, /<div class="karui-intro-title"[^>]*>Unsent messages, still readable\. Unimportant notifications silenced\.<\/div>/);
-  assert.match(intro, /<p class="karui-intro-credit"><span[^>]*>This stamp was hand-carved by <\/span><a href="https:\/\/www\.instagram\.com\/tae___art">@tae___art<\/a><span[^>]*><\/span><\/p>\s*<a class="karui-app-store-badge"/);
+  assert.match(intro, /<p class="karui-intro-credit"><span[^>]*>This stamp was hand-carved by <\/span><a href="https:\/\/www\.instagram\.com\/tae___art">@tae___art<\/a><span[^>]*>\.<\/span><\/p>\s*<a class="karui-app-store-badge"/);
   assert.match(intro, /<a class="karui-intro-more" href="#app"><span[^>]*>More<\/span>/);
   assert.doesNotMatch(intro, /karui-requirements/);
   for (const [file, title, more] of [['ja/index.html', '送信取り消しされても、読める。大事でない通知は、鳴らない。', 'もっと見る'], ['ko/index.html', '전송 취소된 메시지도 그대로\\. 중요하지 않은 알림은 조용히\\.', '더 보기'], ['de/index.html', 'Widerrufene Nachrichten bleiben lesbar\\. Unwichtige Mitteilungen bleiben still\\.', 'Mehr']]) {

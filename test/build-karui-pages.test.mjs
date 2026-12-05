@@ -174,7 +174,7 @@ test('publishes llms.txt with links to pages that exist', async () => {
   const llms = await readOutputFile('llms.txt');
   assert.match(llms, /^# Karui\n\n> /);
   const routes = [...llms.matchAll(/\]\(https:\/\/karui\.jp\/([a-z0-9/-]*)\)/g)].map((match) => match[1]);
-  assert.deepEqual(routes, ['guides/unwanted-notifications', 'guides/unsent-messages', 'specs', 'technotes/kn001', 'technotes/kn002', 'technotes/kn004', 'technotes/kn005', 'technotes/kn006', 'technotes/kn007', 'technotes/kn008', 'technotes/kn009', 'technotes/kn010', '', 'cloud', 'changelog', 'support', 'known-issues', 'privacy', 'technotes', 'guides', 'acknowledgements']);
+  assert.deepEqual(routes, ['guides/unwanted-notifications', 'guides/unsent-messages', 'specs', 'technotes/kn001', 'technotes/kn002', 'technotes/kn004', 'technotes/kn005', 'technotes/kn006', 'technotes/kn007', 'technotes/kn008', 'technotes/kn009', 'technotes/kn010', 'technotes/kn011', '', 'cloud', 'changelog', 'support', 'known-issues', 'privacy', 'technotes', 'guides', 'acknowledgements']);
   for (const route of routes) {
     await readOutputFile(route ? `${route}/index.html` : 'index.html');
   }
@@ -193,6 +193,7 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
   const kn008Page = await readOutputFile('technotes/kn008/index.html');
   const kn009Page = await readOutputFile('technotes/kn009/index.html');
   const kn010Page = await readOutputFile('technotes/kn010/index.html');
+  const kn011Page = await readOutputFile('technotes/kn011/index.html');
 
   assert.match(specsPage, /<h1[^>]*>Tech Specs<\/h1>/);
   assert.match(technotesPage, /<h1[^>]*>Technical Notes<\/h1>/);
@@ -231,6 +232,11 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
   assert.match(kn009Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn009">/);
   assert.match(kn009Page, /href="\/technotes\/kn008"/);
   assert.match(technotesPage, /href="\/technotes\/kn010"/);
+  assert.match(technotesPage, /href="\/technotes\/kn011"/);
+  assert.match(kn011Page, /<h1[^>]*>KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features<\/h1>/);
+  assert.match(kn011Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn011">/);
+  assert.match(kn011Page, /href="\/technotes\/kn010"/);
+  assert.match(await readOutputFile('ja/technotes/kn011/index.html'), /<h1[^>]*>KN011：/);
   assert.match(kn010Page, /<h1[^>]*>KN010: Karui Cloud Has Switched to Tinfoil Private Intelligence<\/h1>/);
   assert.match(kn010Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn010">/);
   assert.match(kn010Page, /href="\/technotes\/kn006"/);
@@ -265,7 +271,7 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
     assert.doesNotMatch(page, /href="\/technotes\/lightning-talk"/);
     assert.doesNotMatch(page, /href="karui-(specs|technotes|technote-kn001)\.html"/);
   }
-  for (const page of [specsPage, technotesPage, kn001Page, kn002Page, kn004Page, kn005Page, kn006Page, kn007Page, kn008Page, kn009Page, kn010Page, talkPage]) {
+  for (const page of [specsPage, technotesPage, kn001Page, kn002Page, kn004Page, kn005Page, kn006Page, kn007Page, kn008Page, kn009Page, kn010Page, kn011Page, talkPage]) {
     assert.doesNotMatch(page, /href="karui-[a-z0-9-]+\.html"/);
   }
 });

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features</title>
+  <link href="sasu-common.css?v=5" rel="stylesheet">
+  <link href="karui-animated-icon.css?v=2" rel="stylesheet">
+  <link rel="icon" href="assets/karui-glass-favicon.png?v=1" type="image/png">
+  <link rel="apple-touch-icon" href="assets/karui-glass-icon.png?v=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body.sasu-site { background: #fff; }
+    .sasu-page { padding-top: 8pt; padding-bottom: 24pt; }
+    .karui-section { padding: 6pt 0 5pt; }
+    .karui-section p { margin: 0; }
+    .karui-section p + p, .karui-section ul + p, .karui-section ol + p { margin-top: 7pt; }
+    .karui-section ul, .karui-section ol { padding-left: 20pt; }
+    .karui-footer { padding: 10pt 0 8pt; color: #555; text-align: center; }
+    .karui-footer p { margin: 4pt 0; }
+    .footer-links .footer-separator { margin: 0 6pt; color: #777; }
+    /* Keep two-word links like Tech Specs whole; the row wraps at the <wbr> after each separator. */
+    .footer-links a { white-space: nowrap; }
+    @media (max-width: 560px) { .sasu-page { padding-top: 4pt; padding-bottom: 36pt; } }
+    .karui-section h2 { margin: 6pt 0 4pt; }
+    .karui-section h3 { margin: 8pt 0 3pt; }
+    .karui-section h2 + h3 { margin-top: 0; }
+    .karui-section li + li { margin-top: 3pt; }
+    .karui-section p + ul, .karui-section p + ol { margin-top: 6pt; }
+    .karui-section h2 + ul, .karui-section h2 + ol { margin-top: 0; }
+    .karui-section > ul:last-child, .karui-section > ol:last-child { margin-bottom: 0; }
+    .karui-code { background: #f4f3ee; border-radius: 8px; padding: 8pt 10pt; overflow-x: auto; font-size: calc(0.85em + 1pt); line-height: 1.4; }
+    .karui-table { border-collapse: collapse; width: 100%; margin: 4pt 0; }
+    .karui-table th, .karui-table td { border-bottom: 1px solid #e3e1da; padding: 5pt 6pt 5pt 0; text-align: left; vertical-align: top; }
+    .karui-table th { color: #555; font-weight: 600; }
+    .karui-table td:first-child, .karui-table th:first-child { white-space: nowrap; padding-right: 14pt; }
+    .karui-table-note { color: #555; font-size: 0.85em; margin-top: 3pt !important; }
+    /* A table too wide for a narrow screen scrolls sideways instead of being cut off. */
+    .karui-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 4pt 0; }
+    .karui-table-scroll > .karui-table { margin: 0; }
+    .karui-quote { margin: 6pt 0 6pt 0; padding: 2pt 0 2pt 10pt; border-left: 3px solid #d8d6ce; color: #333; }
+    .karui-revision-date { font-weight: 600; }
+    .swift-string { color: #c41a16; }
+    .swift-keyword { color: #9b2393; font-weight: 600; }
+    .swift-type { color: #3900a0; }
+    .swift-function { color: #326d74; }
+    .karui-note-list li + li { margin-top: 8pt; }
+    .karui-note-meta { color: #555; font-size: 0.9em; }
+    .karui-breadcrumbs { color: #666; margin: 2pt 0 12pt; }
+    .karui-breadcrumbs a { color: #666; }
+    .karui-breadcrumb-separator { margin: 0 5pt; color: #999; }
+    /* The maker line, as the home page has it: photo, name seal, and who made Karui. */
+    .karui-maker { display: flex; flex-direction: column-reverse; align-items: center; gap: 6pt; margin-top: 10pt !important; }
+    .karui-maker-marks { display: flex; align-items: center; justify-content: center; gap: 6pt; }
+    .karui-maker-photo { width: 40px; height: 51px; border-radius: 5px; object-fit: cover; flex: none; }
+    .karui-maker-text { text-align: center; line-height: 1.65em; color: black; }
+    /* A surname seal beside the photo, as tall and with the same corners. */
+    .karui-maker-seal { width: 24px; height: 51px; flex: none; }
+    /* The photo and seal are links; the pointer covers all of each, not just the drawn lines. */
+    .karui-seal-trigger, .karui-maker-photo-link { display: flex; flex: none; cursor: pointer; }
+    .karui-seal-trigger { margin-left: -2pt; }
+    .karui-seal-trigger img, .karui-maker-photo-link img { cursor: pointer; }
+    /* Charts: thin bars from one baseline, values at the tips, a legend for the two series. */
+    .karui-chart { margin: 6pt 0 10pt; }
+    .karui-chart-title { font-weight: 600; margin: 0 0 4pt !important; }
+    .karui-legend { display: flex; flex-wrap: wrap; gap: 2pt 12pt; color: #555; font-size: 0.85em; margin: 7pt 0 8pt !important; }
+    .karui-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+    .karui-winner { background: #2f8f5b; }
+    .karui-other { background: #c4c2bb; }
+    .karui-bars-pair { --karui-value-room: 9em; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 6px; }
+    .karui-bar-row { display: flex; align-items: center; gap: 6px; border-left: 1px solid #c9c7c0; padding: 2px 0; }
+    .karui-bar { height: 12px; border-radius: 0 4px 4px 0; flex: none; }
+    .karui-bar-value { color: #555; font-size: 0.8em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .karui-bar-label { color: #555; font-size: 0.8em; line-height: 1.25; text-align: right; align-self: center; }
+    .karui-bar-label-short { display: none; }
+    @media (max-width: 560px) { .karui-bar-label-full, .karui-bar-count { display: none; } .karui-bar-label-short { display: inline; } .karui-bars-pair { --karui-value-room: 3.5em; } }
+    .karui-bar-row:has(.karui-winner) .karui-bar-value { color: #000; font-weight: 600; }
+    .karui-prompt { margin-top: 8pt; }
+    .karui-prompt summary { cursor: pointer; }
+    .karui-prompt p { margin-top: 6pt; }
+    /* As the other notes' code blocks, wrapped: these are long lines of prose. */
+    .karui-code { background: #f4f3ee; border-radius: 8px; padding: 8pt 10pt; margin-top: 6pt; font-size: calc(0.85em + 1pt); line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+    /* The prompt switch above the charts, as the changelog's view switch. */
+    .karui-prompt-switch { margin: 8pt 0 2pt !important; color: #555; }
+    .karui-prompt-switch button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+    .karui-prompt-switch button[aria-pressed="true"] { color: #1a211e; font-weight: 600; text-decoration: none; cursor: default; }
+    .karui-prompt-switch .footer-separator { margin: 0 6pt; color: #777; }
+    .karui-bar { transition: width 0.35s ease, background-color 0.35s ease; }
+    @media (prefers-reduced-motion: reduce) { .karui-bar { transition: none; } }
+    /* The table's first column is long: on a narrow screen it wraps, so the table fits without scrolling. */
+    @media (max-width: 560px) { .karui-table td:first-child, .karui-table th:first-child { white-space: normal; padding-right: 8pt; } }
+  </style>
+  <link rel="canonical" href="https://karui.jp/technotes/kn011">
+  <meta name="description" content="On the same 91 cases, Apple’s on-device model caught 7 of 20 notifications I was expecting and set wrong deadline reminders for 8 of 15 notifications that had no deadline. DeepSeek V4.1 Flash on Tinfoil caught 19 and set 2, in under a second; Claude Opus 5.5 caught all 20. On Wake Me, all three were level." data-label-en="On the same 91 cases, Apple’s on-device model caught 7 of 20 notifications I was expecting and set wrong deadline reminders for 8 of 15 notifications that had no deadline. DeepSeek V4.1 Flash on Tinfoil caught 19 and set 2, in under a second; Claude Opus 5.5 caught all 20. On Wake Me, all three were level." data-label-ja="同じ91件で、Appleのオンデバイスモデルは、待っていた通知20件のうち7件しか拾えず、締め切りのない通知15件のうち8件に誤ったリマインダーを作りました。Tinfoil上のDeepSeek V4.1 Flashは19件を拾い、誤ったリマインダーは2件で、回答は1秒未満でした。Claude Opus 5.5は20件すべてを拾いました。「起こして」では、3つとも互角でした。">
+  <meta property="og:title" content="KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features" data-label-en="KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features" data-label-ja="KN011：Appleのオンデバイスモデルは、Karuiの一部の機能には力不足">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-05">
+  <meta property="og:url" content="https://karui.jp/technotes/kn011">
+  <meta property="og:site_name" content="Karui">
+  <meta property="og:description" content="On the same 91 cases, Apple’s on-device model caught 7 of 20 notifications I was expecting and set wrong deadline reminders for 8 of 15 notifications that had no deadline. DeepSeek V4.1 Flash on Tinfoil caught 19 and set 2, in under a second; Claude Opus 5.5 caught all 20. On Wake Me, all three were level." data-label-en="On the same 91 cases, Apple’s on-device model caught 7 of 20 notifications I was expecting and set wrong deadline reminders for 8 of 15 notifications that had no deadline. DeepSeek V4.1 Flash on Tinfoil caught 19 and set 2, in under a second; Claude Opus 5.5 caught all 20. On Wake Me, all three were level." data-label-ja="同じ91件で、Appleのオンデバイスモデルは、待っていた通知20件のうち7件しか拾えず、締め切りのない通知15件のうち8件に誤ったリマインダーを作りました。Tinfoil上のDeepSeek V4.1 Flashは19件を拾い、誤ったリマインダーは2件で、回答は1秒未満でした。Claude Opus 5.5は20件すべてを拾いました。「起こして」では、3つとも互角でした。">
+  <meta property="og:image" content="https://karui.jp/assets/karui-social.png?v=10">
+  <meta property="og:image:secure_url" content="https://karui.jp/assets/karui-social.png?v=10">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Karui: Spam filter for iPhone notifications. Privately with Apple Intelligence. With a 通知をかるく (lighten your notifications) seal." data-label-en="Karui: Spam filter for iPhone notifications. Privately with Apple Intelligence. With a 通知をかるく (lighten your notifications) seal." data-label-ja="Karui：iPhoneの迷惑通知フィルター。Apple Intelligenceでプライベートに。「通知をかるく」の印。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features" data-label-en="KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features" data-label-ja="KN011：Appleのオンデバイスモデルは、Karuiの一部の機能には力不足">
+  <meta name="twitter:description" content="On the same 91 cases, Apple’s on-device model caught 7 of 20 notifications I was expecting and set wrong deadline reminders for 8 of 15 notifications that had no deadline. DeepSeek V4.1 Flash on Tinfoil caught 19 and set 2, in under a second; Claude Opus 5.5 caught all 20. On Wake Me, all three were level." data-label-en="On the same 91 cases, Apple’s on-device model caught 7 of 20 notifications I was expecting and set wrong deadline reminders for 8 of 15 notifications that had no deadline. DeepSeek V4.1 Flash on Tinfoil caught 19 and set 2, in under a second; Claude Opus 5.5 caught all 20. On Wake Me, all three were level." data-label-ja="同じ91件で、Appleのオンデバイスモデルは、待っていた通知20件のうち7件しか拾えず、締め切りのない通知15件のうち8件に誤ったリマインダーを作りました。Tinfoil上のDeepSeek V4.1 Flashは19件を拾い、誤ったリマインダーは2件で、回答は1秒未満でした。Claude Opus 5.5は20件すべてを拾いました。「起こして」では、3つとも互角でした。">
+  <meta name="twitter:image" content="https://karui.jp/assets/karui-social.png?v=10">
+  <meta name="twitter:image:alt" content="Karui: Spam filter for iPhone notifications. Privately with Apple Intelligence. With a 通知をかるく (lighten your notifications) seal." data-label-en="Karui: Spam filter for iPhone notifications. Privately with Apple Intelligence. With a 通知をかるく (lighten your notifications) seal." data-label-ja="Karui：iPhoneの迷惑通知フィルター。Apple Intelligenceでプライベートに。「通知をかるく」の印。">
+</head>
+<body class="sasu-site">
+  <main class="sasu-page">
+    <div class="language-switcher"><button class="language-switch" type="button" aria-label="日本語に切り替える">日本語</button></div>
+    <nav class="karui-breadcrumbs" aria-label="Breadcrumb"><a href="karui.html" data-label-en="Karui" data-label-ja="Karui">Karui</a><span class="karui-breadcrumb-separator" aria-hidden="true">›</span><a href="karui-technotes.html" data-label-en="Technical Notes" data-label-ja="技術ノート">Technical Notes</a><span class="karui-breadcrumb-separator" aria-hidden="true">›</span><span aria-current="page" data-label-en="KN011" data-label-ja="KN011">KN011</span></nav>
+    <section class="sasu-hero">
+      <div class="sasu-hero-header">
+        <a href="karui.html"><span class="karui-icon"><span class="karui-icon-shape"><img src="assets/karui-icon-sketch.jpg?v=16" alt="Karui app icon" data-alt-en="Karui app icon" data-alt-ja="Karuiアプリアイコン" width="64" height="64"><video src="assets/karui-icon-sketch.mp4?v=16" muted loop playsinline preload="auto" aria-hidden="true"></video></span></span></a>
+        <div><h1 data-label-en="KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features" data-label-ja="KN011：Appleのオンデバイスモデルは、Karuiの一部の機能には力不足">KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features</h1><div class="sasu-subtitle">Karui</div></div>
+      </div>
+    </section>
+    <section class="karui-section">
+      <p><a href="karui.html" data-label-en="Karui" data-label-ja="Karui">Karui</a><span data-label-en=" is a private iPhone notification filter built for iOS." data-label-ja="は、iOS向けに作られた、プライベートなiPhone用の通知フィルターです。"> is a private iPhone notification filter built for iOS.</span></p>
+      <p><span data-label-en="Three of Karui’s features can make additional interruptions. The Expecting feature alerts me when something I’m waiting for arrives, like a package delivery notification, even from an app I keep quiet. Wake Me rings an alarm while I’m sleeping if a message from a chosen person can’t wait. Deadline reminders remind me of something a notification asks me to do by a certain day. For these features, an incorrect labeling will either interrupt me for nothing or stay silent when something matters. In early versions of Karui, when no cloud model was available, Apple’s on-device model stood in. I compared Apple’s on-device to two cloud models: DeepSeek V4.1 Flash with no reasoning, which runs in " data-label-ja="Karuiの機能のうち3つは、さらに手を止めることがあります。「待機中」は、荷物の配達通知のように、待っているものが届いたら、通知を消音しているアプリからでも知らせます。「起こして」は、選んだ人からのメッセージが朝まで待てないとき、寝ている間にアラームを鳴らします。締め切りリマインダーは、通知が特定の日までに求めていることを思い出させます。これらの機能では、判定を誤ると、意味もなく手を止めるか、大事なときに黙っているかのどちらかになります。以前のバージョンのKaruiでは、クラウドのモデルが使えないとき、Appleのオンデバイスモデルが代わりに判断していました。Appleのオンデバイスモデルを、2つのクラウドのモデルと比べました。1つは推論なしのDeepSeek V4.1 Flashで、">Three of Karui’s features can make additional interruptions. The Expecting feature alerts me when something I’m waiting for arrives, like a package delivery notification, even from an app I keep quiet. Wake Me rings an alarm while I’m sleeping if a message from a chosen person can’t wait. Deadline reminders remind me of something a notification asks me to do by a certain day. For these features, an incorrect labeling will either interrupt me for nothing or stay silent when something matters. In early versions of Karui, when no cloud model was available, Apple’s on-device model stood in. I compared Apple’s on-device to two cloud models: DeepSeek V4.1 Flash with no reasoning, which runs in </span><a href="karui-technote-kn010.html" data-label-en="Tinfoil’s secure enclaves" data-label-ja="Tinfoilのセキュアエンクレーブ">Tinfoil’s secure enclaves</a><span data-label-en=", and Claude Opus 5.5 as a yardstick." data-label-ja="の中で動きます。もう1つは比較の基準としてのClaude Opus 5.5です。">, and Claude Opus 5.5 as a yardstick.</span></p>
+      <p data-label-en="As of Karui 1.3.3, the three above Karui features will only use a cloud model: Karui Private Cloud’s Tinfoil route or Apple’s Private Cloud Compute, and never the on-device model." data-label-ja="Karui 1.3.3から、上の3つの機能はクラウドのモデル（Karui Private CloudのTinfoil経由の経路か、AppleのPrivate Cloud Compute）だけを使い、オンデバイスモデルは使いません。">As of Karui 1.3.3, the three above Karui features will only use a cloud model: Karui Private Cloud’s Tinfoil route or Apple’s Private Cloud Compute, and never the on-device model.</p>
+      <p class="karui-note-meta" data-label-en="91 cases · Run on macOS 27.3 · December 5, 2026" data-label-ja="91件 · macOS 27.3で実行 · 2026年12月5日">91 cases · Run on macOS 27.3 · December 5, 2026</p>
+    </section>
+    <section class="karui-section">
+      <h2 data-label-en="Results" data-label-ja="結果">Results</h2>
+      <p class="karui-prompt-switch" role="group" aria-label="Chart"><button type="button" data-view="all" aria-pressed="true" data-label-en="Right decisions" data-label-ja="正しい判断">Right decisions</button><span class="footer-separator" aria-hidden="true">|</span><button type="button" data-view="correct" aria-pressed="false" data-label-en="Caught" data-label-ja="拾えた">Caught</button><span class="footer-separator" aria-hidden="true">|</span><button type="button" data-view="false" aria-pressed="false" data-label-en="False alarms" data-label-ja="誤報">False alarms</button><span class="footer-separator" aria-hidden="true">|</span><button type="button" data-view="latency" aria-pressed="false" data-label-en="Latency" data-label-ja="所要時間">Latency</button></p>
+      <figure class="karui-chart"><p class="karui-chart-title" data-label-en="Expecting: right answers" data-label-ja="待機中：正解" data-en-all="Expecting: right answers" data-ja-all="待機中：正解" data-en-correct="Expecting: arrivals caught" data-ja-correct="待機中：届いたものを拾えた" data-en-false="Expecting: false matches" data-ja-false="待機中：誤った一致" data-en-latency="Expecting: median seconds" data-ja-latency="待機中：中央値（秒）">Expecting: right answers</p><div class="karui-bars-pair"><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="Apple on-device" data-label-ja="Appleオンデバイス">Apple on-device</span><span class="karui-bar-label-short" data-label-en="Apple" data-label-ja="Apple">Apple</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="0.649" data-w-correct="0.350" data-w-false="0.000" data-w-latency="0.249" style="width: calc((100% - var(--karui-value-room)) * 0.649)"></span><span class="karui-bar-value"><span data-label-en="24 of 37" data-label-ja="37件中24件" data-en-all="24 of 37" data-ja-all="37件中24件" data-en-correct="7 of 20" data-ja-correct="20件中7件" data-en-false="0 of 17" data-ja-false="17件中0件" data-en-latency="1.0 s (max 3.6 s)" data-ja-latency="1.0秒（最大3.6秒）">24 of 37</span></span></div><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="DeepSeek V4.1 Flash on Tinfoil" data-label-ja="Tinfoil上のDeepSeek V4.1 Flash">DeepSeek V4.1 Flash on Tinfoil</span><span class="karui-bar-label-short" data-label-en="DeepSeek" data-label-ja="DeepSeek">DeepSeek</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="0.838" data-w-correct="0.950" data-w-false="0.294" data-w-latency="0.239" style="width: calc((100% - var(--karui-value-room)) * 0.838)"></span><span class="karui-bar-value"><span data-label-en="31 of 37" data-label-ja="37件中31件" data-en-all="31 of 37" data-ja-all="37件中31件" data-en-correct="19 of 20" data-ja-correct="20件中19件" data-en-false="5 of 17" data-ja-false="17件中5件" data-en-latency="0.9 s (max 1.1 s)" data-ja-latency="0.9秒（最大1.1秒）">31 of 37</span></span></div><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="Claude Opus 5.5" data-label-ja="Claude Opus 5.5">Claude Opus 5.5</span><span class="karui-bar-label-short" data-label-en="Opus" data-label-ja="Opus">Opus</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="1.000" data-w-correct="1.000" data-w-false="0.000" data-w-latency="0.553" style="width: calc((100% - var(--karui-value-room)) * 1.000)"></span><span class="karui-bar-value"><span data-label-en="37 of 37" data-label-ja="37件中37件" data-en-all="37 of 37" data-ja-all="37件中37件" data-en-correct="20 of 20" data-ja-correct="20件中20件" data-en-false="0 of 17" data-ja-false="17件中0件" data-en-latency="2.1 s (max 5.2 s)" data-ja-latency="2.1秒（最大5.2秒）">37 of 37</span></span></div></div></figure>
+      <figure class="karui-chart"><p class="karui-chart-title" data-label-en="Wake Me: right answers" data-label-ja="起こして：正解" data-en-all="Wake Me: right answers" data-ja-all="起こして：正解" data-en-correct="Wake Me: woke me when it should" data-ja-correct="起こして：起こすべきときに起こした" data-en-false="Wake Me: false alarms" data-ja-false="起こして：誤ったアラーム" data-en-latency="Wake Me: median seconds" data-ja-latency="起こして：中央値（秒）">Wake Me: right answers</p><div class="karui-bars-pair"><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="Apple on-device" data-label-ja="Appleオンデバイス">Apple on-device</span><span class="karui-bar-label-short" data-label-en="Apple" data-label-ja="Apple">Apple</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="0.829" data-w-correct="0.846" data-w-false="0.182" data-w-latency="0.197" style="width: calc((100% - var(--karui-value-room)) * 0.829)"></span><span class="karui-bar-value"><span data-label-en="29 of 35" data-label-ja="35件中29件" data-en-all="29 of 35" data-ja-all="35件中29件" data-en-correct="11 of 13" data-ja-correct="13件中11件" data-en-false="4 of 22" data-ja-false="22件中4件" data-en-latency="0.8 s (max 1.3 s)" data-ja-latency="0.8秒（最大1.3秒）">29 of 35</span></span></div><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="DeepSeek V4.1 Flash on Tinfoil" data-label-ja="Tinfoil上のDeepSeek V4.1 Flash">DeepSeek V4.1 Flash on Tinfoil</span><span class="karui-bar-label-short" data-label-en="DeepSeek" data-label-ja="DeepSeek">DeepSeek</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="0.886" data-w-correct="0.769" data-w-false="0.045" data-w-latency="0.200" style="width: calc((100% - var(--karui-value-room)) * 0.886)"></span><span class="karui-bar-value"><span data-label-en="31 of 35" data-label-ja="35件中31件" data-en-all="31 of 35" data-ja-all="35件中31件" data-en-correct="10 of 13" data-ja-correct="13件中10件" data-en-false="1 of 22" data-ja-false="22件中1件" data-en-latency="0.8 s (max 0.9 s)" data-ja-latency="0.8秒（最大0.9秒）">31 of 35</span></span></div><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="Claude Opus 5.5" data-label-ja="Claude Opus 5.5">Claude Opus 5.5</span><span class="karui-bar-label-short" data-label-en="Opus" data-label-ja="Opus">Opus</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="0.886" data-w-correct="0.923" data-w-false="0.136" data-w-latency="0.374" style="width: calc((100% - var(--karui-value-room)) * 0.886)"></span><span class="karui-bar-value"><span data-label-en="31 of 35" data-label-ja="35件中31件" data-en-all="31 of 35" data-ja-all="35件中31件" data-en-correct="12 of 13" data-ja-correct="13件中12件" data-en-false="3 of 22" data-ja-false="22件中3件" data-en-latency="1.4 s (max 2.8 s)" data-ja-latency="1.4秒（最大2.8秒）">31 of 35</span></span></div></div></figure>
+      <figure class="karui-chart"><p class="karui-chart-title" data-label-en="Deadline reminders: right answers" data-label-ja="締め切りリマインダー：正解" data-en-all="Deadline reminders: right answers" data-ja-all="締め切りリマインダー：正解" data-en-correct="Deadline reminders: real deadlines found" data-ja-correct="締め切りリマインダー：本当の締め切りを見つけた" data-en-false="Deadline reminders: wrong reminders" data-ja-false="締め切りリマインダー：誤ったリマインダー" data-en-latency="Deadline reminders: median seconds" data-ja-latency="締め切りリマインダー：中央値（秒）">Deadline reminders: right answers</p><div class="karui-bars-pair"><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="Apple on-device" data-label-ja="Appleオンデバイス">Apple on-device</span><span class="karui-bar-label-short" data-label-en="Apple" data-label-ja="Apple">Apple</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="0.526" data-w-correct="0.750" data-w-false="0.533" data-w-latency="1.000" style="width: calc((100% - var(--karui-value-room)) * 0.526)"></span><span class="karui-bar-value"><span data-label-en="10 of 19" data-label-ja="19件中10件" data-en-all="10 of 19" data-ja-all="19件中10件" data-en-correct="3 of 4" data-ja-correct="4件中3件" data-en-false="8 of 15" data-ja-false="15件中8件" data-en-latency="3.9 s (max 4.9 s)" data-ja-latency="3.9秒（最大4.9秒）">10 of 19</span></span></div><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="DeepSeek V4.1 Flash on Tinfoil" data-label-ja="Tinfoil上のDeepSeek V4.1 Flash">DeepSeek V4.1 Flash on Tinfoil</span><span class="karui-bar-label-short" data-label-en="DeepSeek" data-label-ja="DeepSeek">DeepSeek</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="0.895" data-w-correct="1.000" data-w-false="0.133" data-w-latency="0.195" style="width: calc((100% - var(--karui-value-room)) * 0.895)"></span><span class="karui-bar-value"><span data-label-en="17 of 19" data-label-ja="19件中17件" data-en-all="17 of 19" data-ja-all="19件中17件" data-en-correct="4 of 4" data-ja-correct="4件中4件" data-en-false="2 of 15" data-ja-false="15件中2件" data-en-latency="0.8 s (max 4.2 s)" data-ja-latency="0.8秒（最大4.2秒）">17 of 19</span></span></div><span class="karui-bar-label"><span class="karui-bar-label-full" data-label-en="Claude Opus 5.5" data-label-ja="Claude Opus 5.5">Claude Opus 5.5</span><span class="karui-bar-label-short" data-label-en="Opus" data-label-ja="Opus">Opus</span></span><div class="karui-bar-row"><span class="karui-bar karui-other" data-w-all="0.789" data-w-correct="0.250" data-w-false="0.067" data-w-latency="0.371" style="width: calc((100% - var(--karui-value-room)) * 0.789)"></span><span class="karui-bar-value"><span data-label-en="15 of 19" data-label-ja="19件中15件" data-en-all="15 of 19" data-ja-all="19件中15件" data-en-correct="1 of 4" data-ja-correct="4件中1件" data-en-false="1 of 15" data-ja-false="15件中1件" data-en-latency="1.4 s (max 2.6 s)" data-ja-latency="1.4秒（最大2.6秒）">15 of 19</span></span></div></div></figure>
+      <p class="karui-table-note" data-label-en="Latency is from my Mac: cloud requests four at a time, on-device requests one at a time." data-label-ja="所要時間は私のMacから測ったもので、クラウドへのリクエストは4件ずつ同時に、オンデバイスは1件ずつ送りました。">Latency is from my Mac: cloud requests four at a time, on-device requests one at a time.</p>
+      <h3 data-label-en="Expecting" data-label-ja="待機中">Expecting</h3>
+      <p data-label-en="Apple’s on-device model never matched the wrong notification, but it caught only 7 of the 20 I was waiting for. The cause is a safeguard: Karui makes it quote the words that show the match. Without that step it caught 14, but matched one wrong one. DeepSeek caught 19 but matched 5 wrongly, such as a Google Cloud receipt for “the Google Play payout”. Opus got all 37 right." data-label-ja="Appleのオンデバイスモデルは、誤った通知に一致させることは一度もありませんでしたが、待っていた20件のうち7件しか拾えませんでした。原因は安全策です。Karuiは、一致を示す言葉を引用させています。この手順がなければ14件を拾いましたが、誤った一致も1件ありました。DeepSeekは19件を拾いましたが、Google Cloudの領収書を「Google Playの入金」とするなど、5件を誤って一致させました。Opusは37件すべて正解でした。">Apple’s on-device model never matched the wrong notification, but it caught only 7 of the 20 I was waiting for. The cause is a safeguard: Karui makes it quote the words that show the match. Without that step it caught 14, but matched one wrong one. DeepSeek caught 19 but matched 5 wrongly, such as a Google Cloud receipt for “the Google Play payout”. Opus got all 37 right.</p>
+      <h3 data-label-en="Wake Me" data-label-ja="起こして">Wake Me</h3>
+      <p data-label-en="All three were level. None would wake me for “Grandma passed away this morning… Call me when you can”, and Apple’s on-device model wouldn’t answer it at all: in four tries, its guardrail refused it as “may contain sensitive content”." data-label-ja="3つとも互角でした。「今朝おばあちゃんが亡くなりました……手が空いたら電話して」で私を起こすモデルはなく、Appleのオンデバイスモデルは答えすらしませんでした。4回試して4回とも、ガードレールが「センシティブな内容を含む可能性がある」として拒否しました。">All three were level. None would wake me for “Grandma passed away this morning… Call me when you can”, and Apple’s on-device model wouldn’t answer it at all: in four tries, its guardrail refused it as “may contain sensitive content”.</p>
+      <h3 data-label-en="Deadline reminders" data-label-ja="締め切りリマインダー">Deadline reminders</h3>
+      <p data-label-en="Apple’s on-device model set reminders for 8 of the 15 notifications that had no deadline, such as replies nobody asked for. Opus found only 1 of the 4 real deadlines: the other three, like keeping my Replit projects, aren’t among the tasks Karui’s prompt says count, and Opus followed the prompt more strictly than I did." data-label-ja="Appleのオンデバイスモデルは、締め切りのない通知15件のうち8件に、誰も求めていない返信などのリマインダーを作りました。Opusは本当の締め切り4件のうち1件しか見つけませんでした。残りの3件（Replitのプロジェクトを残す、など）は、Karuiのプロンプトが数えるとしている種類のタスクに含まれておらず、Opusは私よりもプロンプトに忠実でした。">Apple’s on-device model set reminders for 8 of the 15 notifications that had no deadline, such as replies nobody asked for. Opus found only 1 of the 4 real deadlines: the other three, like keeping my Replit projects, aren’t among the tasks Karui’s prompt says count, and Opus followed the prompt more strictly than I did.</p>
+      <h3 data-label-en="DeepSeek against a frontier model" data-label-ja="DeepSeekと最先端モデル">DeepSeek against a frontier model</h3>
+      <p data-label-en="DeepSeek’s weak spot is Expecting’s false matches. Otherwise it kept up with Opus, and answered in under a second. Opus is only a yardstick: Karui doesn’t send notifications to Anthropic." data-label-ja="DeepSeekの弱点は「待機中」の誤った一致です。それ以外ではOpusに引けを取らず、回答は1秒未満でした。Opusはあくまで比較の基準で、KaruiがAnthropicに通知を送ることはありません。">DeepSeek’s weak spot is Expecting’s false matches. Otherwise it kept up with Opus, and answered in under a second. Opus is only a yardstick: Karui doesn’t send notifications to Anthropic.</p>
+    </section>
+    <section class="karui-section">
+      <h2 data-label-en="How it works" data-label-ja="測定方法">How it works</h2>
+      <ul><li data-label-en="The cases: Expecting 37 (20 real arrivals) and deadlines 19 (4 real deadlines), all notifications from my own History; Wake Me 35 (13 that should wake me), 10 real messages from my History and 25 written for the test, in English, Japanese, German and Korean. I checked 46 of the expected answers myself; the other 45 were labeled with Claude’s help and I haven’t gone through them one by one. On just my 46, the three scored 35, 43 and 41." data-label-ja="ケースは、「待機中」が37件（実際に届いたものが20件）、締め切りが19件（本当の締め切りが4件）で、どれも自分の履歴の通知です。「起こして」は35件（起こすべきものが13件）で、10件は自分の履歴にある本物のメッセージ、25件はテスト用に英語、日本語、ドイツ語、韓国語で書いたものです。正解は46件を自分で確かめ、残りの45件はClaudeの助けを借りて付けたもので、1件ずつは見直していません。自分で確かめた46件だけでは、3つの点数は35件、43件、41件でした。">The cases: Expecting 37 (20 real arrivals) and deadlines 19 (4 real deadlines), all notifications from my own History; Wake Me 35 (13 that should wake me), 10 real messages from my History and 25 written for the test, in English, Japanese, German and Korean. I checked 46 of the expected answers myself; the other 45 were labeled with Claude’s help and I haven’t gone through them one by one. On just my 46, the three scored 35, 43 and 41.</li><li><span data-label-en="The cloud models got the prompts Karui 1.3.1 sends to a cloud model, the same for both, and each answered every case once. DeepSeek ran with reasoning_effort set to none and temperature 0, sent straight to Tinfoil’s API over HTTPS, which skips the enclave check Karui does (" data-label-ja="クラウドのモデルには、Karui 1.3.1がクラウドのモデルに送るプロンプトを、両方に同じものを渡し、各ケースに1回ずつ答えさせました。DeepSeekはreasoning_effortをnone、temperatureを0にして、通常のHTTPSでTinfoilのAPIに直接送りました。この方法では、Karuiが行うエンクレーブの確認（">The cloud models got the prompts Karui 1.3.1 sends to a cloud model, the same for both, and each answered every case once. DeepSeek ran with reasoning_effort set to none and temperature 0, sent straight to Tinfoil’s API over HTTPS, which skips the enclave check Karui does (</span><a href="karui-technote-kn010.html" data-label-en="KN010" data-label-ja="KN010">KN010</a><span data-label-en="). Opus 5.5 can’t turn its thinking off or take a temperature, so it ran at the lowest effort, low." data-label-ja="）は行われません。Opus 5.5は思考をオフにできず、temperatureも指定できないため、最も低いeffortのlowで動かしました。">). Opus 5.5 can’t turn its thinking off or take a temperature, so it ran at the lowest effort, low.</span></li><li><span data-label-en="Apple’s on-device model ran Karui’s own on-device code on my Mac, one request at a time in the foreground, so iOS’s background limits (" data-label-ja="Appleのオンデバイスモデルは、Karui自身のオンデバイス用のコードを私のMacで動かしました。1件ずつ、フォアグラウンドで動かしたので、iOSのバックグラウンドでの制限（">Apple’s on-device model ran Karui’s own on-device code on my Mac, one request at a time in the foreground, so iOS’s background limits (</span><a href="karui-technote-kn001.html" data-label-en="KN001" data-label-ja="KN001">KN001</a><span data-label-en=") didn’t apply. Expecting: Karui 1.3.1’s two questions with the quote check. Wake Me: the iPhone’s own Wake Me question with its structured answer. Deadlines: Karui for Mac 1.2.13, where the deadline is two more fields in the categorization answer, so its time includes categorizing." data-label-ja="）はかかっていません。「待機中」は、Karui 1.3.1の2つの質問と引用の確認です。「起こして」は、iPhone版の「起こして」の質問と、その構造化された答えです。締め切りは、Karui for Mac 1.2.13のコードで、分類の答えに2つの項目として加わるため、その所要時間には分類も含まれます。">) didn’t apply. Expecting: Karui 1.3.1’s two questions with the quote check. Wake Me: the iPhone’s own Wake Me question with its structured answer. Deadlines: Karui for Mac 1.2.13, where the deadline is two more fields in the categorization answer, so its time includes categorizing.</span></li></ul>
+    </section>
+    <section class="karui-section">
+      <h2 data-label-en="Caveats and next" data-label-ja="注意点と今後">Caveats and next</h2>
+      <ul><li data-label-en="These are small sets, one run each, and one grader, me. A gap of two or three cases is noise; only Expecting’s gaps to Opus and the deadline gap between DeepSeek and the on-device model are clear (p &lt; 0.05)." data-label-ja="どれも小さなセットで、実行は各1回、採点者は私1人です。2、3件の差は誤差です。はっきりしているのは、「待機中」でのOpusとの差と、締め切りでのDeepSeekとオンデバイスモデルの差だけです（p &lt; 0.05）。">These are small sets, one run each, and one grader, me. A gap of two or three cases is noise; only Expecting’s gaps to Opus and the deadline gap between DeepSeek and the on-device model are clear (p &lt; 0.05).</li><li data-label-en="The deadline set has only 4 real deadlines, and every model so far has missed the Grandma message that should wake me." data-label-ja="締め切りのセットには本当の締め切りが4件しかありません。また、私を起こすべきおばあちゃんのメッセージは、これまでどのモデルも見逃しています。">The deadline set has only 4 real deadlines, and every model so far has missed the Grandma message that should wake me.</li><li data-label-en="The on-device model ran on my Mac, not an iPhone." data-label-ja="オンデバイスモデルは、iPhoneではなく私のMacで動かしました。">The on-device model ran on my Mac, not an iPhone.</li><li data-label-en="Next: more real cases, especially deadlines and Wake Me messages." data-label-ja="今後は、本物のケース、特に締め切りと「起こして」のメッセージを増やします。">Next: more real cases, especially deadlines and Wake Me messages.</li></ul>
+    </section>
+    <section class="karui-section">
+      <p><a href="karui-technotes.html" data-label-en="← All Technical Notes" data-label-ja="← 技術ノート一覧">← All Technical Notes</a></p>
+    </section>
+    <footer class="karui-footer"><p class="footer-links"><a href="karui.html" data-label-en="Home" data-label-ja="ホーム">Home</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-cloud.html" data-label-en="Karui Cloud" data-label-ja="Karui Cloud">Karui Cloud</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-changelog.html" data-label-en="Changelog" data-label-ja="変更履歴">Changelog</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-support.html" data-label-en="Support" data-label-ja="サポート">Support</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-known-issues.html" data-label-en="Known Issues" data-label-ja="既知の問題">Known Issues</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-guides.html" data-label-en="Guides" data-label-ja="ガイド">Guides</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-specs.html" data-label-en="Tech Specs" data-label-ja="技術仕様">Tech Specs</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-technotes.html" data-label-en="Tech Notes" data-label-ja="技術ノート">Tech Notes</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-acknowledgements.html" data-label-en="Acknowledgements" data-label-ja="謝辞">Acknowledgements</a></p><p class="karui-maker"><span class="karui-maker-marks"><a href="https://onemorething.tokyo" class="karui-maker-photo-link" aria-label="Justin Garcia’s website"><img class="karui-maker-photo" src="assets/karui-developer.jpg?v=3" alt="" width="40" height="51"></a><a href="karui-seal.html" class="karui-seal-trigger" aria-label="About the name seal"><img class="karui-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="karui-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作"> in Tokyo</span></span></p></footer>
+  </main>
+  <script>
+    const supportedLanguages = ['en', 'ja'];
+    const languageSwitch = document.querySelector('.language-switch');
+    let currentLanguage = 'en';
+
+    function preferredLanguage() {
+      const language = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
+      return language.startsWith('ja') ? 'ja' : 'en';
+    }
+
+    function setLanguage(language, persist = true) {
+      const selected = supportedLanguages.includes(language) ? language : 'en';
+      document.querySelectorAll('[data-label-en][data-label-ja]').forEach((element) => {
+        const label = selected === 'ja' ? element.dataset.labelJa : element.dataset.labelEn;
+        if (element instanceof HTMLMetaElement) element.content = label;
+        else element.textContent = label;
+      });
+      document.querySelectorAll('[data-alt-en][data-alt-ja]').forEach((element) => {
+        element.alt = selected === 'ja' ? element.dataset.altJa : element.dataset.altEn;
+      });
+      document.documentElement.lang = selected;
+      currentLanguage = selected;
+      languageSwitch.textContent = selected === 'ja' ? 'English' : '日本語';
+      languageSwitch.setAttribute('aria-label', selected === 'ja' ? 'Switch to English' : '日本語に切り替える');
+      if (persist) localStorage.setItem('karui-language', selected);
+    }
+
+    languageSwitch.addEventListener('click', () => setLanguage(currentLanguage === 'ja' ? 'en' : 'ja'));
+    setLanguage(localStorage.getItem('karui-language') || preferredLanguage(), false);
+  </script>
+  <script src="karui-animated-icon.js?v=1"></script>
+  <script>
+    // Each bar and label carries every view's figures; the switch swaps them in place, and
+    // rewrites the labels too, so switching language afterwards keeps the view.
+    document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      const key = view.charAt(0).toUpperCase() + view.slice(1);
+      const japanese = document.documentElement.lang === 'ja';
+      document.querySelectorAll('[data-view]').forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      document.querySelectorAll('.karui-bar[data-w-all]').forEach((bar) => {
+        bar.style.width = `calc((100% - var(--karui-value-room)) * ${bar.dataset['w' + key]})`;
+      });
+      document.querySelectorAll('[data-en-all]').forEach((element) => {
+        element.dataset.labelEn = element.dataset['en' + key];
+        element.dataset.labelJa = element.dataset['ja' + key];
+        element.textContent = japanese ? element.dataset.labelJa : element.dataset.labelEn;
+      });
+    }));
+  </script>
+</body>
+</html>

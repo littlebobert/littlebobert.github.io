@@ -136,19 +136,20 @@ test('builds the changelog page and links to it from every page', async () => {
   assert.match(sealPage, /<a class="karui-hanko-close" href="\/"/);
   assert.doesNotMatch(pages[0], /karui-seal-view/);
   // The home page opens on the 通知をかるく seal, large and inking in, over a short
-  // pitch and what the name means, who carved it, the App Store badge, and More, which leads to the rest
+  // pitch, the price and privacy, who carved it, the App Store badge, and More, which leads to the rest
   // of the page, in each of the page's languages.
   const intro = pages[0].slice(pages[0].indexOf('<section class="karui-intro">'), pages[0].indexOf('<section class="sasu-hero" id="app">'));
   assert.match(intro, /<img class="karui-intro-seal" src="\/assets\/karui-seal-tagline-large\.png/);
   assert.match(intro, /<script src="\/karui-seal-ink\.js\?v=1"><\/script>\s*<script>[^<]*karuiInkIn\(/);
   assert.match(intro, /<select id="language-select"/);
-  assert.match(intro, /<div class="karui-intro-title"[^>]*>Unsent messages, still readable\. Spam, silenced\.<\/div>/);
-  assert.match(intro, /<p class="karui-intro-credit"><span[^>]*>Hand-carved by <\/span><a href="https:\/\/www\.instagram\.com\/tae___art">@tae___art<\/a><\/p>\s*<a class="karui-app-store-badge"/);
+  assert.match(intro, /<div class="karui-intro-title"[^>]*>Unsent messages, still readable\. Unimportant notifications silenced\.<\/div>/);
+  assert.match(intro, /<p class="karui-intro-credit"><span[^>]*>This stamp was hand-carved by <\/span><a href="https:\/\/www\.instagram\.com\/tae___art">@tae___art<\/a><span[^>]*><\/span><\/p>\s*<a class="karui-app-store-badge"/);
   assert.match(intro, /<a class="karui-intro-more" href="#app"><span[^>]*>More<\/span>/);
   assert.doesNotMatch(intro, /karui-requirements/);
-  for (const [file, title, more] of [['ja/index.html', '送信取り消しされても、読める。迷惑通知は、鳴らない。', 'もっと見る'], ['ko/index.html', '전송 취소된 메시지도 그대로\\. 스팸은 조용히\\.', '더 보기'], ['de/index.html', 'Widerrufene Nachrichten bleiben lesbar\\. Spam bleibt still\\.', 'Mehr']]) {
+  for (const [file, title, more] of [['ja/index.html', '送信取り消しされても、読める。大事でない通知は、鳴らない。', 'もっと見る'], ['ko/index.html', '전송 취소된 메시지도 그대로\\. 중요하지 않은 알림은 조용히\\.', '더 보기'], ['de/index.html', 'Widerrufene Nachrichten bleiben lesbar\\. Unwichtige Mitteilungen bleiben still\\.', 'Mehr']]) {
     const localized = await readOutputFile(file);
-    assert.match(localized, new RegExp(`<div class="karui-intro-title"[^>]*>${title}</div>`), file);
+    // Japanese keeps each phrase whole with word joiners, so a narrow screen breaks only at 、 and 。.
+    assert.match(localized.replaceAll('\u2060', ''), new RegExp(`<div class="karui-intro-title"[^>]*>${title}</div>`), file);
     assert.match(localized, new RegExp(`<a class="karui-intro-more" href="#app"><span[^>]*>${more}</span>`), file);
   }
   // More goes away once the page has scrolled a little.

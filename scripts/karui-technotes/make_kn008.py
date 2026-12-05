@@ -323,8 +323,8 @@ how = [
         *([li(f"{' and '.join(extra['name'] for extra in EXTRAS)} ran on the same Mac through Ollama, in 4-bit builds, with the same two prompts as Apple’s model, once each. Apple’s model has about 3 billion parameters; Qwen 3.5 4B has 4.2 billion and Gemma 4 E2B 4.6 billion.",
               f"{'と'.join(extra['name'] for extra in EXTRAS)}は、同じMacでOllama経由の4ビット版を動かし、Appleのモデルと同じ2つのプロンプトを1回ずつ実行しました。Appleのモデルのパラメータ数は約30億、Qwen 3.5 4Bは42億、Gemma 4 E2Bは46億です。")] if EXTRAS else []),
     ),
-    "      <p>" + span("Nothing in this test left my Mac. Karui itself uses only Apple’s on-device model and, with Private Cloud Sorting on, Private Cloud Compute (",
-                        "このテストでは、何もMacの外に送っていません。Karui自体が使うのは、Appleのオンデバイスモデルと、Private Cloud分類がオンのときのPrivate Cloud Computeだけです（")
+    "      <p>" + span("Nothing in this test left my Mac. Karui itself uses only Apple’s on-device model and, with Apple Private Cloud on, Private Cloud Compute (",
+                        "このテストでは、何もMacの外に送っていません。Karui自体が使うのは、Appleのオンデバイスモデルと、Apple Private CloudがオンのときのPrivate Cloud Computeだけです（")
     + link("karui-technote-kn004.html", "KN004", "KN004") + span(").", "）。") + "</p>",
     '      <details class="karui-prompt">',
     "        " + el("summary", "Show the question", "質問を表示"),
@@ -346,8 +346,8 @@ caveats = [
            "）。私のiPhoneでは、充電していないとき、短いリクエストはある晩89%が拒否され、その前の週の長いリクエストは88%でした。充電中はどちらも拒否されませんでした。") + "</li>"
     + li("The times are from a Mac with the app in front. An iPhone 17 Pro is slower, by about the same ratio: in ten days of real use the long prompt took a median of 5.2 seconds with Karui in front and 12.3 in the background, and a short prompt, the two-question one, 1.1 and 2.5. The yes/no question has only been on my iPhone for a day.",
          "時間は、アプリを前面に出したMacでのものです。iPhone 17 Proではもっと遅くなりますが、比率はほぼ同じです。10日間の実際の利用で、長いプロンプトはKaruiを前面に出した状態で中央値5.2秒、バックグラウンドで12.3秒、短いプロンプト（質問2つの版）は1.1秒と2.5秒でした。はい／いいえの質問は、iPhoneではまだ1日しか使っていません。")
-    + li("Next: Karui’s TestFlight build can sort with the yes/no question from Developer Tools, and I’m running it on my own iPhone. Private Cloud Sorting keeps the long prompt, since that’s where a reason, tags, and deadlines still come from.",
-         "今後：KaruiのTestFlightビルドでは、開発者ツールからはい／いいえの質問で仕分けられます。いま自分のiPhoneで試しています。Private Cloud分類は長いプロンプトのままです。理由、タグ、期限は今もそこから得ているためです。")
+    + li("Next: Karui’s TestFlight build can sort with the yes/no question from Developer Tools, and I’m running it on my own iPhone. Apple Private Cloud keeps the long prompt, since that’s where a reason, tags, and deadlines still come from.",
+         "今後：KaruiのTestFlightビルドでは、開発者ツールからはい／いいえの質問で仕分けられます。いま自分のiPhoneで試しています。Apple Private Cloudは長いプロンプトのままです。理由、タグ、期限は今もそこから得ているためです。")
     + "</ul>",
 ]
 

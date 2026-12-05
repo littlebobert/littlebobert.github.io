@@ -87,7 +87,7 @@ test('builds the changelog page and links to it from every page', async () => {
   // The demo: four screens from the iPhone Duo recording, each with its caption below, the
   // first with a clip over its still; no label above it and no App Store screenshots.
   assert.doesNotMatch(pages[0], /karui-demo-label/);
-  // Nothing beside the Download buttons: with Karui Cloud, any iPhone that runs Karui can filter
+  // Nothing beside the Download buttons: with Karui Private Cloud, any iPhone that runs Karui can filter
   // spam, and the full requirements are in Tech Specs. Under the top one, the price and privacy.
   assert.match(pages[0], /<div class="small-note karui-price-note"><span data-label-en="Free, with no subscriptions\. "[^>]*>Free, with no subscriptions\. <\/span><a href="\/privacy" data-label-en="Private"/);
   assert.doesNotMatch(pages[0], /karui-requirements/);
@@ -237,7 +237,7 @@ test('builds Tech Specs and the Technical Notes, linked from every page', async 
   assert.match(kn011Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn011">/);
   assert.match(kn011Page, /href="\/technotes\/kn010"/);
   assert.match(await readOutputFile('ja/technotes/kn011/index.html'), /<h1[^>]*>KN011：/);
-  assert.match(kn010Page, /<h1[^>]*>KN010: Karui Cloud Has Switched to Tinfoil Private Intelligence<\/h1>/);
+  assert.match(kn010Page, /<h1[^>]*>KN010: Karui Private Cloud Has Switched to Tinfoil Private Intelligence<\/h1>/);
   assert.match(kn010Page, /<link rel="canonical" href="https:\/\/karui\.jp\/technotes\/kn010">/);
   assert.match(kn010Page, /href="\/technotes\/kn006"/);
   assert.match(kn010Page, /href="\/cloud"/);
@@ -404,9 +404,9 @@ test('builds the guides in English and Japanese, linked from every page footer',
   assert.match(await readOutputFile('ko/index.html'), />가이드</);
 });
 
-test('builds the Karui Cloud page in English and Japanese, linked from every page footer', async () => {
+test('builds the Karui Private Cloud page in English and Japanese, linked from every page footer', async () => {
   const page = await readOutputFile('cloud/index.html');
-  assert.match(page, /<h1[^>]*>Karui Cloud<\/h1>/);
+  assert.match(page, /<h1[^>]*>Karui Private Cloud<\/h1>/);
   assert.match(page, /<link rel="canonical" href="https:\/\/karui\.jp\/cloud">/);
   // Its own card when shared, not the site's.
   assert.match(page, /<meta property="og:image" content="https:\/\/karui\.jp\/assets\/karui-cloud-social\.png\?v=\d+">/);
@@ -424,7 +424,7 @@ test('builds the Karui Cloud page in English and Japanese, linked from every pag
   assert.match(privacyPage, /hardware enclave operated by Tinfoil/);
   // The opening names the enclave; OpenAI comes up only for earlier versions.
   assert.doesNotMatch(privacyPage, /sends limited data through a server of ours to OpenAI, as described below/);
-  assert.match(privacyPage, /Karui Cloud Sorting encrypts your notifications on your iPhone to be categorized in a hardware enclave operated by Tinfoil, as described below/);
+  assert.match(privacyPage, /Karui Private Cloud encrypts your notifications on your iPhone to be categorized in a hardware enclave operated by Tinfoil, as described below/);
   assert.match(privacyPage, /<a href="\/technotes\/kn010"[^>]*>Technical Note KN010<\/a>/);
   assert.match(privacyPage, />Karui 1\.3\.1 and earlier, and Karui for Mac 1\.3\.0 and earlier, send/);
   assert.match(page, />Keeps categorizing when your iPhone is unplugged and Karui is in the background</);
@@ -437,7 +437,7 @@ test('builds the Karui Cloud page in English and Japanese, linked from every pag
   assert.doesNotMatch(japanesePage, />Free for now, up to 300 notifications a day</);
 
   for (const route of ['index.html', 'mac/index.html', 'privacy/index.html', 'changelog/index.html', 'support/index.html', 'specs/index.html', 'technotes/index.html', 'technotes/kn009/index.html', 'guides/index.html', 'acknowledgements/index.html']) {
-    assert.match(await readOutputFile(route), /<p class="footer-links">.*<a href="\/cloud"[^>]*>Karui Cloud<\/a>/, route);
+    assert.match(await readOutputFile(route), /<p class="footer-links">.*<a href="\/cloud"[^>]*>Karui Private Cloud<\/a>/, route);
   }
   // Not a link to itself.
   assert.doesNotMatch(page, /<p class="footer-links">.*<a href="\/cloud"/);
@@ -467,8 +467,8 @@ test('lists Apple Intelligence’s tight quotas on Known Issues, with what to do
   // First on the page, since it affects every notification a model would have categorized.
   assert.match(english, /Karui 1\.3\.1<\/p>\s*<\/section>\s*<section class="karui-section">\s*<h2[^>]*>Apple Intelligence’s quotas are tight, so some notifications may be categorized by simple rules<\/h2>/);
   assert.match(english, /<a href="\/technotes\/kn001"[^>]*>KN001: [^<]*<\/a>/);
-  assert.match(english, /<li><span[^>]*>Turn on <\/span><a href="\/cloud"[^>]*>Karui Cloud<\/a>/);
+  assert.match(english, /<li><span[^>]*>Turn on <\/span><a href="\/cloud"[^>]*>Karui Private Cloud<\/a>/);
   assert.match(japanese, /<h2[^>]*>Apple Intelligenceの利用上限が厳しく、一部の通知は簡単なルールで分類されることがある<\/h2>/);
   assert.match(japanese, /<a href="\/ja\/technotes\/kn001"[^>]*>KN001：[^<]*<\/a><span[^>]*>にあります。<\/span>/);
-  assert.match(japanese, /<li><span[^>]*><\/span><a href="\/ja\/cloud"[^>]*>Karui Cloud<\/a><span[^>]*>をKaruiの設定でオンにする。/);
+  assert.match(japanese, /<li><span[^>]*><\/span><a href="\/ja\/cloud"[^>]*>Karui Private Cloud<\/a><span[^>]*>をKaruiの設定でオンにする。/);
 });

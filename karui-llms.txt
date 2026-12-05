@@ -20,7 +20,7 @@ Karui works alongside Apple's Focus modes. A Shortcuts automation passes each no
 
 ## Privacy
 
-Classification runs on the iPhone with Apple's on-device model. Notifications, contacts, and calendar events never leave the device, unless you turn on the optional Private Cloud Sorting feature, which has your Shortcut ask Apple's Private Cloud Compute about notifications. Contact details and calendar events are never sent. Karui has no server, requires no account, and sends no analytics.
+Classification runs on the iPhone with Apple's on-device model. Notifications, contacts, and calendar events never leave the device, unless you turn on the optional Apple Private Cloud feature, which has your Shortcut ask Apple's Private Cloud Compute about notifications. Contact details and calendar events are never sent. Karui has no server, requires no account, and sends no analytics.
 
 ## Guides
 
@@ -31,14 +31,14 @@ Classification runs on the iPhone with Apple's on-device model. Notifications, c
 
 - [Tech Specs](https://karui.jp/specs): how Karui works, classification, speed, privacy, and requirements.
 - [Technical Note KN001: Apple’s On-Device Model Refuses Most of Karui’s Background Requests Unless the iPhone Is Plugged In](https://karui.jp/technotes/kn001): the rate limiting Karui hits when it runs Apple Intelligence in the background, and how it copes.
-- [Technical Note KN002: Get a Second Private Cloud Compute Budget With a Shortcut](https://karui.jp/technotes/kn002): how Karui's Private Cloud Sorting asks Private Cloud Compute through the user's shortcut.
-- [Technical Note KN004: Karui Connects Only to Apple by Default, and You Can Check It Yourself](https://karui.jp/technotes/kn004): how to check for yourself that, by default, Karui only connects to Apple domains, and what changes when you turn on Private Cloud Sorting.
+- [Technical Note KN002: Get a Second Private Cloud Compute Budget With a Shortcut](https://karui.jp/technotes/kn002): how Karui's Apple Private Cloud asks Private Cloud Compute through the user's shortcut.
+- [Technical Note KN004: Karui Connects Only to Apple by Default, and You Can Check It Yourself](https://karui.jp/technotes/kn004): how to check for yourself that, by default, Karui only connects to Apple domains, and what changes when you turn on Apple Private Cloud.
 - [Technical Note KN005: Only Apple’s Fast Translation Model Is Quick Enough for Notifications](https://karui.jp/technotes/kn005): how Karui translates notifications without delaying them for too long.
 - [Technical Note KN006: Frontier Models Beat Private Cloud Compute at Categorizing Notifications](https://karui.jp/technotes/kn006): how well Apple's Private Cloud Compute categorizes notifications for Karui compared with Claude Opus 5.5 and other models.
 - [Technical Note KN007: While Using Karui, I Picked Up My iPhone to Glance a Third Less Often](https://karui.jp/technotes/kn007): whether fewer interruptions from Karui meant picking up an iPhone less, from a month of the developer's own Screen Time data, and what the Screen Time API gives an app.
 - [Technical Note KN008: Six Times Faster On-Device Categorization With a Yes/No Question](https://karui.jp/technotes/kn008): one yes/no question, "Should this notification interrupt the user right now?", matched Karui's long on-device prompt on what's Important in a sixth of the time, on 830 hand-graded notifications.
 - [Technical Note KN009: Apple’s On-Device Model Matches Larger Open Models at Categorizing Notifications](https://karui.jp/technotes/kn009): Qwen 3.5 4B and Gemma 4 E2B, run on the same 830 hand-graded notifications with Karui's own prompt, were no more accurate than Apple's on-device model, which caught the most Important notifications; and a prompt written for one model doesn't carry over to another.
-- [Technical Note KN010: Karui Cloud Has Switched to Tinfoil Private Intelligence](https://karui.jp/technotes/kn010): Tinfoil's decision-large, an open model in a hardware enclave the app verifies before sending anything, was as accurate as OpenAI's decision model on 830 hand-graded notifications and clearly more accurate than Apple's on-device model and Private Cloud Compute; what the verification proves and what it doesn't.
+- [Technical Note KN010: Karui Private Cloud Has Switched to Tinfoil Private Intelligence](https://karui.jp/technotes/kn010): Tinfoil's decision-large, an open model in a hardware enclave the app verifies before sending anything, was as accurate as OpenAI's decision model on 830 hand-graded notifications and clearly more accurate than Apple's on-device model and Private Cloud Compute; what the verification proves and what it doesn't.
 - [Technical Note KN011: Apple’s On-Device Model isn’t Strong Enough for Some Karui Features](https://karui.jp/technotes/kn011): Apple's on-device model, DeepSeek V4.1 Flash on Tinfoil and Claude Opus 5.5 on the same 91 cases for Expecting, Wake Me and deadline reminders; the on-device model caught 7 of 20 expected notifications and set 8 wrong deadline reminders of 15, DeepSeek caught 19 with 5 false matches, Opus all 20; Wake Me was level.
 
 ## Requirements and limitations
@@ -54,7 +54,7 @@ Classification runs on the iPhone with Apple's on-device model. Notifications, c
 ## Pages
 
 - [Karui](https://karui.jp/): Overview and screenshots.
-- [Karui Cloud](https://karui.jp/cloud): An optional way to categorize notifications in place of Apple Intelligence, with an open model in a hardware enclave that the iPhone verifies before encrypting anything for it (Tinfoil): about 30% fewer mistakes on the author's own notifications, no trouble when the iPhone is unplugged and Karui is in the background, free for now, up to 300 notifications a day, and off by default. What is sent and where.
+- [Karui Private Cloud](https://karui.jp/cloud): An optional way to categorize notifications in place of Apple Intelligence, with an open model in a hardware enclave that the iPhone verifies before encrypting anything for it (Tinfoil): about 30% fewer mistakes on the author's own notifications, no trouble when the iPhone is unplugged and Karui is in the background, free for now, up to 300 notifications a day, and off by default. What is sent and where.
 - [Changelog](https://karui.jp/changelog): Release notes for each build.
 - [Support](https://karui.jp/support): Setup, troubleshooting, and known limitations.
 - [Known Issues](https://karui.jp/known-issues): Known problems and limitations, such as Apple Intelligence's tight quotas (some notifications may be categorized by simple rules), calls in LINE not ringing during a Focus, and notification taps that open the app instead of the right place in it, and what to do about them.

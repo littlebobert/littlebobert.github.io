@@ -54,7 +54,7 @@ const assetFiles = [
   'karui-seal-tagline.png',
   'karui-seal-tagline-large.png',
   'karui-social.png',
-  // The card for sharing the Karui Cloud page.
+  // The card for sharing the Karui Private Cloud page.
   'karui-cloud-social.png',
   // The cards for sharing KN010, English and Japanese.
   'karui-kn010-social.png',

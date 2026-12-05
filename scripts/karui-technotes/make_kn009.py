@@ -354,8 +354,8 @@ how = [
     + li(runs_en + " An answer that took longer than Karui’s 20 seconds counts as no answer, as it would in the app.",
          runs_ja + "Karuiの20秒の制限を超えた答えは、アプリと同じく、答えなしとして数えています。")
     + "</ul>",
-    mixed(("Nothing in this test left my Mac. Karui itself uses only Apple’s on-device model and, with Private Cloud Sorting on, Private Cloud Compute (",
-           "このテストでは、何もMacの外に送っていません。Karui自体が使うのは、Appleのオンデバイスモデルと、Private Cloud分類がオンのときのPrivate Cloud Computeだけです（"),
+    mixed(("Nothing in this test left my Mac. Karui itself uses only Apple’s on-device model and, with Apple Private Cloud on, Private Cloud Compute (",
+           "このテストでは、何もMacの外に送っていません。Karui自体が使うのは、Appleのオンデバイスモデルと、Apple Private CloudがオンのときのPrivate Cloud Computeだけです（"),
           link("karui-technote-kn004.html", "KN004"), (").", "）。")),
 ]
 

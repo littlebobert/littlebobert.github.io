@@ -418,7 +418,7 @@ test('builds the Karui Cloud page in English and Japanese, linked from every pag
   assert.match(privacyPage, /hardware enclave operated by Tinfoil/);
   // The opening names the enclave; OpenAI comes up only for earlier versions.
   assert.doesNotMatch(privacyPage, /sends limited data through a server of ours to OpenAI, as described below/);
-  assert.match(privacyPage, /sends it through a server of ours, which can’t read it, as described below/);
+  assert.match(privacyPage, /Karui Cloud Sorting encrypts your notifications on your iPhone to be categorized in a hardware enclave operated by Tinfoil, as described below/);
   assert.match(privacyPage, /<a href="\/technotes\/kn010"[^>]*>Technical Note KN010<\/a>/);
   assert.match(privacyPage, />Karui 1\.3\.1 and earlier, and Karui for Mac 1\.3\.0 and earlier, send/);
   assert.match(page, />Keeps categorizing when your iPhone is unplugged and Karui is in the background</);

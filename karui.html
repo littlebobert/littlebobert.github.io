@@ -166,7 +166,7 @@
     .karui-demo { position: relative; width: 100%; max-width: 360px; aspect-ratio: 720 / 1004; margin: 0 auto; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
     .karui-demo-shot { position: absolute; inset: 0; display: block; width: 100%; height: auto; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
     .karui-demo-shot.is-current { opacity: 1; }
-    /* The first screen's clip of notifications sorting themselves, over its still, seen
+    /* The second screen's clip of notifications sorting themselves, over its still, seen
        only once it's really playing: if a browser won't autoplay (Low Power Mode on
        iPhone), the still is simply there, as it is with Reduce Motion. */
     .karui-demo-clip { position: absolute; inset: 0; display: block; width: 100%; height: auto; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
@@ -277,7 +277,7 @@
       </div>
       <div class="karui-demo-captions" aria-live="polite">
         <p class="karui-demo-caption is-current" data-label-en="Read unsent messages." data-label-ja="送信取り消しされたメッセージも読める" data-label-ko="전송 취소된 메시지도 읽을 수 있습니다." data-label-de="Widerrufene Nachrichten lesen.">Read unsent messages.</p>
-        <p class="karui-demo-caption" data-label-en="With Karui, only friends and important notifications get through." data-label-ja="Karuiなら、友だちと重要な通知だけが届く" data-label-ko="Karui를 쓰면 친구와 중요한 알림만 울립니다." data-label-de="Mit Karui kommen nur Freunde und wichtige Mitteilungen durch.">With Karui, only friends and important notifications get through.</p>
+        <p class="karui-demo-caption" data-label-en="With Karui’s notification filtering, only friends and important notifications get through." data-label-ja="Karuiの通知のフィルタリングなら、友だちと重要な通知だけが届く" data-label-ko="Karui의 알림 필터링을 쓰면 친구와 중요한 알림만 울립니다." data-label-de="Mit Karuis Mitteilungsfilter kommen nur Freunde und wichtige Mitteilungen durch.">With Karui’s notification filtering, only friends and important notifications get through.</p>
         <p class="karui-demo-caption" data-label-en="Spam and unimportant notifications stay quiet." data-label-ja="スパムや大事でない通知は、鳴らさずに届く" data-label-ko="스팸과 중요하지 않은 알림은 조용히 도착합니다." data-label-de="Spam und Unwichtiges bleiben still.">Spam and unimportant notifications stay quiet.</p>
         <p class="karui-demo-caption" data-label-en="Emergencies wake you up, even on silent." data-label-ja="緊急の連絡は、寝ていてもアラームで知らせる" data-label-ko="긴급한 연락은 무음 모드에서도 알람으로 깨워 드립니다." data-label-de="Notfälle wecken dich, auch wenn dein iPhone stumm ist.">Emergencies wake you up, even on silent.</p>
       </div>
@@ -464,14 +464,15 @@
       });
       syncDemoClip();
     };
-    // The first screen's clip plays while that screen is showing and on the page, from
+    // The second screen's clip plays while that screen is showing and on the page, from
     // the start each time someone comes back to it, and never with Reduce Motion.
     const demoClip = demo.querySelector('.karui-demo-clip');
+    const demoClipIndex = 1;
     const reduceMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
     let demoInView = false;
     function syncDemoClip() {
-      if (demoIndex !== 0 || reduceMotionQuery.matches) demoClip.classList.remove('is-playing');
-      if (demoIndex !== 0 || reduceMotionQuery.matches || !demoInView || document.hidden) {
+      if (demoIndex !== demoClipIndex || reduceMotionQuery.matches) demoClip.classList.remove('is-playing');
+      if (demoIndex !== demoClipIndex || reduceMotionQuery.matches || !demoInView || document.hidden) {
         demoClip.pause();
         return;
       }
@@ -479,7 +480,7 @@
       demoClip.play().catch(() => {});
     }
     demoClip.addEventListener('playing', () => {
-      if (demoIndex === 0 && !reduceMotionQuery.matches) demoClip.classList.add('is-playing');
+      if (demoIndex === demoClipIndex && !reduceMotionQuery.matches) demoClip.classList.add('is-playing');
     });
     // Switching language swaps its file, which starts over.
     demoClip.addEventListener('emptied', () => {

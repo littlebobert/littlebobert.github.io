@@ -89,14 +89,11 @@
 
     body.sasu-site { background: #fff; }
     .sasu-page { padding-top: 8pt; padding-bottom: 24pt; }
-    .sasu-hero .download-link { margin-top: 9pt; }
     /* Apple’s Download on the App Store badge, in each language, as Apple supplies it:
        black, 40px tall (its minimum), unaltered, with clear space of a quarter of its
        height around it, which the requirements line’s margin keeps. */
     .karui-app-store-badge { display: inline-block; vertical-align: middle; line-height: 0; }
     .karui-app-store-badge img { display: block; height: 40px; width: auto; }
-    .sasu-hero .karui-app-store-badge { margin-top: 9pt; }
-    .sasu-hero .sasu-subtitle { font-size: 11pt; line-height: 1.3; }
     /* The second line of the pitch, below the icon and name, in plain body text. */
     .hero-proposition { margin: 8pt 0 0; }
     /* The first screen: the 通知をかるく seal inking in, large, with what it says, who
@@ -118,12 +115,13 @@
        on the first screen. White behind the image's transparent corners and a white ring
        around it: the ink-in needs paper on every side of the border to thin it evenly. */
     .karui-intro-seal { display: block; width: auto; height: min(283px, 36vh); height: min(283px, 36svh); margin-bottom: 4pt; background: #fff; box-shadow: 0 0 0 6px #fff; }
-    .karui-intro-title { font-size: 14pt; font-weight: bold; line-height: 1.3; }
+    .karui-intro .karui-intro-title { margin: 0; font-size: 14pt; font-weight: bold; line-height: 1.3; }
     .karui-intro-note { max-width: 28em; margin: 0; text-wrap: pretty; }
     .karui-intro-credit { margin: 0; }
     /* Below the underscores in @tae___art, which an underline at the usual depth hides. */
     .karui-intro-credit a, .karui-intro-note a { color: inherit; text-underline-offset: 4px; }
-    .karui-intro .karui-app-store-badge { margin-top: 8pt; }
+    .karui-intro .karui-qr-trigger { margin-top: 8pt; }
+    .karui-intro .karui-app-store-badge { margin-top: 2pt; }
     /* More, over a chevron in the stroke of the demo's arrows; the whole block is the
        tap target. It fades out once the page has scrolled a little, and comes back at
        the top. */
@@ -138,6 +136,8 @@
     #app { scroll-margin-top: 12pt; }
     .karui-detail { padding: 6pt 0 5pt; }
     .karui-detail p { margin: 0; }
+    .karui-group .karui-group-label { padding: 14pt 0 2pt; font-size: 13pt; }
+    .karui-detail h3 { padding: 0 0 5pt; }
     .karui-detail p + p { margin-top: 7pt; }
     .feature-list { margin: 3pt 0 0; padding-left: 20pt; }
     .feature-list li + li { margin-top: 3pt; }
@@ -255,27 +255,16 @@
           // first paint so it never flashes in place.
           karuiInkIn(document.currentScript.previousElementSibling.previousElementSibling, 100);
         </script>
-        <div class="karui-intro-title" data-label-en="Unsent messages, still readable. Unimportant notifications silenced." data-label-ja="送⁠信⁠取⁠り⁠消⁠し⁠さ⁠れ⁠て⁠も、読⁠め⁠る。大⁠事⁠で⁠な⁠い⁠通⁠知⁠は、鳴⁠ら⁠な⁠い。" data-label-ko="전송 취소된 메시지도 그대로. 중요하지 않은 알림은 조용히." data-label-de="Widerrufene Nachrichten bleiben lesbar. Unwichtige Mitteilungen bleiben still.">Unsent messages, still readable. Unimportant notifications silenced.</div>
-        <p class="karui-intro-note"><span data-label-en="Free, with no subscriptions. " data-label-ja="無⁠料、サ⁠ブ⁠ス⁠ク⁠リ⁠プ⁠シ⁠ョ⁠ン⁠な⁠し。" data-label-ko="무료, 구독 없음. " data-label-de="Kostenlos, ohne Abo. ">Free, with no subscriptions. </span><a href="karui-privacy.html" data-label-en="Private" data-label-ja="プライバシー保護" data-label-ko="개인정보 보호" data-label-de="Privat">Private</a><span data-label-en="." data-label-ja="。" data-label-ko="." data-label-de=".">.</span></p>
+        <h1 class="karui-intro-title" data-label-en="See unsent messages. Silence unimportant notifications." data-label-ja="送⁠信⁠取⁠り⁠消⁠し⁠さ⁠れ⁠て⁠も、読⁠め⁠る。大⁠事⁠で⁠な⁠い⁠通⁠知⁠は、鳴⁠ら⁠な⁠い。" data-label-ko="전송 취소된 메시지도 확인. 중요하지 않은 알림은 조용히." data-label-de="Widerrufene Nachrichten lesen. Unwichtige Mitteilungen stummschalten.">See unsent messages. Silence unimportant notifications.</h1>
+        <p class="karui-intro-note"><span data-label-en="Free, with no subscriptions. " data-label-ja="無⁠料、サ⁠ブ⁠ス⁠ク⁠リ⁠プ⁠シ⁠ョ⁠ン⁠な⁠し。" data-label-ko="무료, 구독 없음. " data-label-de="Kostenlos, ohne Abo. ">Free, with no subscriptions. </span><a href="karui-privacy.html" data-label-en="Private" data-label-ja="プライバシー保護" data-label-ko="개인정보 보호" data-label-de="Privat">Private</a><span data-label-en=". No sign-up." data-label-ja="。登⁠録⁠不⁠要。" data-label-ko=". 가입 불필요." data-label-de=". Ohne Anmeldung.">. No sign-up.</span></p>
         <p class="karui-intro-credit"><span data-label-en="This stamp was hand-carved by " data-label-ja="このはんこは" data-label-ko="이 도장은 " data-label-de="Dieses Siegel hat ">This stamp was hand-carved by </span><a href="https://www.instagram.com/tae___art">@tae___art</a><span data-label-en="." data-label-ja="による手彫りです。" data-label-ko=" 님이 손으로 새겼습니다." data-label-de=" von Hand geschnitzt.">.</span></p>
+        <a href="karui-qr.html" class="karui-qr-trigger" aria-label="Show a QR code for karui.jp"><span class="karui-icon"><span class="karui-icon-shape"><img src="assets/karui-icon-sketch.jpg?v=16" alt="Karui app icon, a frosted glass tray" data-alt-en="Karui app icon, a frosted glass tray" data-alt-ja="すりガラスのトレイのKaruiアプリアイコン" data-alt-ko="반투명 유리 트레이 모양의 Karui 앱 아이콘" data-alt-de="Karui-App-Symbol: eine Ablage aus Milchglas" width="64" height="64"><video src="assets/karui-icon-sketch.mp4?v=16" muted loop playsinline preload="auto" aria-hidden="true"></video></span></span></a>
         <a class="karui-app-store-badge" href="https://apps.apple.com/app/karui-notifications/id6814134614"><img src="assets/karui-app-store-badge-en.svg?v=1" data-src-en="assets/karui-app-store-badge-en.svg?v=1" data-src-ja="assets/karui-app-store-badge-ja.svg?v=1" data-src-ko="assets/karui-app-store-badge-ko.svg?v=1" data-src-de="assets/karui-app-store-badge-de.svg?v=1" alt="Download on the App Store" data-alt-en="Download on the App Store" data-alt-ja="App Storeからダウンロード" data-alt-ko="App Store에서 다운로드" data-alt-de="Laden im App Store" height="40"></a>
       </div>
       <a class="karui-intro-more" href="#app"><span data-label-en="More" data-label-ja="もっと見る" data-label-ko="더 보기" data-label-de="Mehr">More</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
     </section>
 
-    <section class="sasu-hero" id="app">
-      <div class="sasu-hero-header">
-        <a href="karui-qr.html" class="karui-qr-trigger" aria-label="Show a QR code for karui.jp"><span class="karui-icon"><span class="karui-icon-shape"><img src="assets/karui-icon-sketch.jpg?v=16" alt="Karui app icon, a frosted glass tray" data-alt-en="Karui app icon, a frosted glass tray" data-alt-ja="すりガラスのトレイのKaruiアプリアイコン" data-alt-ko="반투명 유리 트레이 모양의 Karui 앱 아이콘" data-alt-de="Karui-App-Symbol: eine Ablage aus Milchglas" width="64" height="64"><video src="assets/karui-icon-sketch.mp4?v=16" muted loop playsinline preload="auto" aria-hidden="true"></video></span></span></a>
-        <div>
-          <h1>Karui</h1>
-          <div class="sasu-subtitle" data-label-en="See messages people unsend. Silence spam notifications." data-label-ja="送信取り消しされたメッセージも読める。迷惑通知は消音。" data-label-ko="전송 취소된 메시지도 확인. 스팸 알림은 조용히." data-label-de="Widerrufene Nachrichten lesen. Spam-Mitteilungen stummschalten.">See messages people unsend. Silence spam notifications.</div>
-        </div>
-      </div>
-      <a class="karui-app-store-badge" href="https://apps.apple.com/app/karui-notifications/id6814134614"><img src="assets/karui-app-store-badge-en.svg?v=1" data-src-en="assets/karui-app-store-badge-en.svg?v=1" data-src-ja="assets/karui-app-store-badge-ja.svg?v=1" data-src-ko="assets/karui-app-store-badge-ko.svg?v=1" data-src-de="assets/karui-app-store-badge-de.svg?v=1" alt="Download on the App Store" data-alt-en="Download on the App Store" data-alt-ja="App Storeからダウンロード" data-alt-ko="App Store에서 다운로드" data-alt-de="Laden im App Store" height="40"></a>
-      <div class="small-note karui-price-note"><span data-label-en="Free, with no subscriptions. " data-label-ja="無料、サブスクリプションなし。" data-label-ko="무료, 구독 없음. " data-label-de="Kostenlos, ohne Abo. ">Free, with no subscriptions. </span><a href="karui-privacy.html" data-label-en="Private" data-label-ja="プライバシー保護" data-label-ko="개인정보 보호" data-label-de="Privat">Private</a><span data-label-en=". No account and no analytics." data-label-ja="。アカウント不要、分析データの収集なし。" data-label-ko=". 계정도 분석 데이터 수집도 없습니다." data-label-de=". Kein Konto und keine Analyse.">. No account and no analytics.</span></div>
-    </section>
-
-    <section class="sasu-section">
+    <section class="sasu-section" id="app">
       <div class="karui-demo" role="group" aria-roledescription="carousel" aria-label="Karui on iPhone Duo, four screens" data-aria-label-en="Karui on iPhone Duo, four screens" data-aria-label-ja="iPhone DuoのKarui、4画面" data-aria-label-ko="iPhone Duo의 Karui, 4개 화면" data-aria-label-de="Karui auf dem iPhone Duo, vier Bildschirme" tabindex="0">
         <img class="karui-demo-shot is-current" src="assets/karui-demo-en-1.jpg?v=10" data-src-en="assets/karui-demo-en-1.jpg?v=10" data-src-ja="assets/karui-demo-ja-1.jpg?v=10" data-src-ko="assets/karui-demo-ko-1.jpg?v=10" width="720" height="1004" alt="History keeps Sam’s party message." data-alt-en="History keeps Sam’s party message." data-alt-ja="サムのパーティーのメッセージが残った履歴" data-alt-ko="샘의 파티 메시지가 남아 있는 기록." data-alt-de="Der Verlauf behält Sams Nachricht zur Party.">
         <img class="karui-demo-shot" src="assets/karui-demo-en-2.jpg?v=10" data-src-en="assets/karui-demo-en-2.jpg?v=10" data-src-ja="assets/karui-demo-ja-2.jpg?v=10" data-src-ko="assets/karui-demo-ko-2.jpg?v=10" width="720" height="1004" alt="Karui’s History, with notifications sorted as they arrived." data-alt-en="Karui’s History, with notifications sorted as they arrived." data-alt-ja="届いた通知が仕分けされたKaruiの履歴" data-alt-ko="도착한 알림이 분류된 Karui의 기록." data-alt-de="Karuis Verlauf mit Mitteilungen, sortiert, sobald sie ankamen." loading="lazy">
@@ -301,79 +290,82 @@
       </div>
     </section>
 
-    <section class="karui-detail">
-      <h2 data-label-en="Already keep notifications off?" data-label-ja="通知をオフにしていませんか？" data-label-ko="알림을 꺼 두셨나요?" data-label-de="Hast du Mitteilungen schon ausgeschaltet?">Already keep notifications off?</h2>
-      <p data-label-en="You might miss an important delivery notification or a message from a friend changing their plans at the last minute. Turn notifications back on and Karui will only let important ones through and keep the rest silent." data-label-ja="大切な配達のお知らせや、直前に予定を変えた友だちからのメッセージを見逃しているかもしれません。通知をオンに戻せば、Karuiは大切な通知だけを通し、それ以外は鳴らしません。" data-label-ko="중요한 배송 알림이나 직전에 약속을 바꾼 친구의 메시지를 놓칠 수도 있습니다. 알림을 다시 켜면 Karui가 중요한 알림만 전달하고 나머지는 조용히 처리합니다." data-label-de="Dann verpasst du vielleicht ein wichtiges Paket oder die Nachricht von Freunden, die ihre Pläne in letzter Minute ändern. Schalte Mitteilungen wieder ein: Karui lässt nur die wichtigen durch und hält den Rest still.">You might miss an important delivery notification or a message from a friend changing their plans at the last minute. Turn notifications back on and Karui will only let important ones through and keep the rest silent.</p>
-    </section>
+    <div class="karui-group">
+      <h2 class="karui-group-label" data-label-en="Notification Filtering" data-label-ja="通知のフィルタリング" data-label-ko="알림 필터링" data-label-de="Mitteilungen filtern">Notification Filtering</h2>
+      <section class="karui-detail">
+        <h3 data-label-en="Already keep notifications off?" data-label-ja="通知をオフにしていませんか？" data-label-ko="알림을 꺼 두셨나요?" data-label-de="Hast du Mitteilungen schon ausgeschaltet?">Already keep notifications off?</h3>
+        <p data-label-en="You might miss an important delivery notification or a message from a friend changing their plans at the last minute. Turn notifications back on and Karui will only let important ones through and keep the rest silent." data-label-ja="大切な配達のお知らせや、直前に予定を変えた友だちからのメッセージを見逃しているかもしれません。通知をオンに戻せば、Karuiは大切な通知だけを通し、それ以外は鳴らしません。" data-label-ko="중요한 배송 알림이나 직전에 약속을 바꾼 친구의 메시지를 놓칠 수도 있습니다. 알림을 다시 켜면 Karui가 중요한 알림만 전달하고 나머지는 조용히 처리합니다." data-label-de="Dann verpasst du vielleicht ein wichtiges Paket oder die Nachricht von Freunden, die ihre Pläne in letzter Minute ändern. Schalte Mitteilungen wieder ein: Karui lässt nur die wichtigen durch und hält den Rest still.">You might miss an important delivery notification or a message from a friend changing their plans at the last minute. Turn notifications back on and Karui will only let important ones through and keep the rest silent.</p>
+      </section>
 
-    <section class="karui-detail" id="compare">
-      <h2 data-label-en="Already using Apple’s Focus modes with Intelligent Breakthrough &amp; Silencing?" data-label-ja="Appleの集中モードと「インテリジェントな割り込みと消音」をもう使っていますか？" data-label-ko="Apple의 집중 모드와 ‘지능형 알림 허용 및 무음’을 이미 사용하고 계신가요?" data-label-de="Nutzt du schon Apples Fokus mit „Intelligentes Durchlassen und Stummschalten“?">Already using Apple’s Focus modes with Intelligent Breakthrough &amp; Silencing?</h2>
-      <table class="karui-compare-table">
-        <thead>
-          <tr>
-            <td></td>
-            <th scope="col" class="karui-compare-focus" data-label-en="Focus + Apple Intelligence" data-label-ja="集中モード＋Apple Intelligence" data-label-ko="집중 모드 + Apple Intelligence" data-label-de="Fokus + Apple Intelligence">Focus + Apple Intelligence</th>
-            <th scope="col" class="karui-compare-karui">Karui</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row" data-label-en="Read messages people unsend" data-label-ja="送信取り消しされたメッセージも読める" data-label-ko="전송 취소된 메시지도 읽을 수 있음" data-label-de="Widerrufene Nachrichten lesen">Read messages people unsend</th>
-            <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Quiets busy chats" data-label-ja="にぎやかなチャットを静かに" data-label-ko="활발한 채팅을 조용히" data-label-de="Hält lebhafte Chats still">Quiets busy chats</th>
-            <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Combines a burst of messages into a single alert" data-label-ja="連続したメッセージを1つの通知にまとめる" data-label-ko="연달아 온 메시지를 하나의 알림으로 모음" data-label-de="Fasst viele schnelle Nachrichten zu einer Mitteilung zusammen">Combines a burst of messages into a single alert</th>
-            <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Learns when you correct it" data-label-ja="誤りを直すと学習" data-label-ko="고쳐 주면 학습" data-label-de="Lernt aus deinen Korrekturen">Learns when you correct it</th>
-            <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Lets your VIPs through" data-label-ja="VIPの通知を通す" data-label-ko="VIP의 알림을 전달" data-label-de="Lässt deine VIPs durch">Lets your VIPs through</th>
-            <td class="karui-compare-focus"><span class="karui-compare-partial" data-label-en="Only in some apps" data-label-ja="一部のアプリのみ" data-label-ko="일부 앱에서만" data-label-de="Nur in manchen Apps">Only in some apps</span></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Optional deadline reminders" data-label-ja="期限リマインダー（オプション）" data-label-ko="마감 미리 알림(선택 사항)" data-label-de="Optionale Fristerinnerungen">Optional deadline reminders</th>
-            <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Keeps your iPhone quiet while you’re at your Mac" data-label-ja="Macを使っている間はiPhoneを静かに" data-label-ko="Mac을 쓰는 동안 iPhone을 조용히 유지" data-label-de="Hält dein iPhone still, während du am Mac bist">Keeps your iPhone quiet while you’re at your Mac</th>
-            <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Can auto-reply to your VIPs" data-label-ja="VIPに自動返信できる" data-label-ko="VIP에게 자동 응답 가능" data-label-de="Kann deinen VIPs automatisch antworten">Can auto-reply to your VIPs</th>
-            <td class="karui-compare-focus"><span class="karui-compare-partial" data-label-en="Only in Messages, while driving" data-label-ja="運転中の「メッセージ」のみ" data-label-ko="운전 중 메시지 앱에서만" data-label-de="Nur in Nachrichten, beim Fahren">Only in Messages, while driving</span></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Can mark a conversation Important temporarily" data-label-ja="会話を一時的に重要にできる" data-label-ko="대화를 일시적으로 중요로 표시 가능" data-label-de="Kann ein Gespräch vorübergehend als wichtig markieren">Can mark a conversation Important temporarily</th>
-            <td class="karui-compare-focus"><span class="karui-compare-partial" data-label-en="Only in Mail" data-label-ja="「メール」のみ" data-label-ko="Mail 앱에서만" data-label-de="Nur in Mail">Only in Mail</span></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label-en="Translates your notifications" data-label-ja="通知を翻訳" data-label-ko="알림 번역" data-label-de="Übersetzt deine Mitteilungen">Translates your notifications</th>
-            <td class="karui-compare-focus"><span class="karui-compare-partial" data-label-en="Only in Messages" data-label-ja="「メッセージ」内のみ" data-label-ko="메시지 앱에서만" data-label-de="Nur in Nachrichten">Only in Messages</span></td>
-            <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-    <section class="karui-detail">
-      <h2 data-label-en="How good is Karui’s filtering?" data-label-ja="Karuiのフィルタリングの精度は？" data-label-ko="Karui의 필터링은 얼마나 정확한가요?" data-label-de="Wie gut filtert Karui?">How good is Karui’s filtering?</h2>
-      <p><span data-label-en="With Karui Private Cloud on, Karui matches my own by-hand judgments of what’s Important about 85%. " data-label-ja="Karui Private Cloudをオンにすると、Karuiが「重要」と判断するかどうかは、私自身が手で分類した結果と約85%一致します。" data-label-ko="Karui Private Cloud를 켜면, Karui가 무엇을 중요로 판단하는지가 제가 직접 분류한 결과와 약 85% 일치합니다. " data-label-de="Mit Karui Private Cloud stimmt Karui in etwa 85 % der Fälle mit meiner eigenen Einschätzung überein, was wichtig ist. ">With Karui Private Cloud on, Karui matches my own by-hand judgments of what’s Important about 85%. </span><a href="karui-technote-kn010.html" data-label-en="More details here" data-label-ja="詳しくはこちら" data-label-ko="자세히 보기" data-label-de="Mehr dazu">More details here</a><span data-label-en="." data-label-ja="。" data-label-ko="." data-label-de=".">.</span></p>
-    </section>
+      <section class="karui-detail" id="compare">
+        <h3 data-label-en="Already using Apple’s Focus modes with Intelligent Breakthrough &amp; Silencing?" data-label-ja="Appleの集中モードと「インテリジェントな割り込みと消音」をもう使っていますか？" data-label-ko="Apple의 집중 모드와 ‘지능형 알림 허용 및 무음’을 이미 사용하고 계신가요?" data-label-de="Nutzt du schon Apples Fokus mit „Intelligentes Durchlassen und Stummschalten“?">Already using Apple’s Focus modes with Intelligent Breakthrough &amp; Silencing?</h3>
+        <table class="karui-compare-table">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col" class="karui-compare-focus" data-label-en="Focus + Apple Intelligence" data-label-ja="集中モード＋Apple Intelligence" data-label-ko="집중 모드 + Apple Intelligence" data-label-de="Fokus + Apple Intelligence">Focus + Apple Intelligence</th>
+              <th scope="col" class="karui-compare-karui">Karui</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" data-label-en="Read messages people unsend" data-label-ja="送信取り消しされたメッセージも読める" data-label-ko="전송 취소된 메시지도 읽을 수 있음" data-label-de="Widerrufene Nachrichten lesen">Read messages people unsend</th>
+              <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Quiets busy chats" data-label-ja="にぎやかなチャットを静かに" data-label-ko="활발한 채팅을 조용히" data-label-de="Hält lebhafte Chats still">Quiets busy chats</th>
+              <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Combines a burst of messages into a single alert" data-label-ja="連続したメッセージを1つの通知にまとめる" data-label-ko="연달아 온 메시지를 하나의 알림으로 모음" data-label-de="Fasst viele schnelle Nachrichten zu einer Mitteilung zusammen">Combines a burst of messages into a single alert</th>
+              <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Learns when you correct it" data-label-ja="誤りを直すと学習" data-label-ko="고쳐 주면 학습" data-label-de="Lernt aus deinen Korrekturen">Learns when you correct it</th>
+              <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Lets your VIPs through" data-label-ja="VIPの通知を通す" data-label-ko="VIP의 알림을 전달" data-label-de="Lässt deine VIPs durch">Lets your VIPs through</th>
+              <td class="karui-compare-focus"><span class="karui-compare-partial" data-label-en="Only in some apps" data-label-ja="一部のアプリのみ" data-label-ko="일부 앱에서만" data-label-de="Nur in manchen Apps">Only in some apps</span></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Optional deadline reminders" data-label-ja="期限リマインダー（オプション）" data-label-ko="마감 미리 알림(선택 사항)" data-label-de="Optionale Fristerinnerungen">Optional deadline reminders</th>
+              <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Keeps your iPhone quiet while you’re at your Mac" data-label-ja="Macを使っている間はiPhoneを静かに" data-label-ko="Mac을 쓰는 동안 iPhone을 조용히 유지" data-label-de="Hält dein iPhone still, während du am Mac bist">Keeps your iPhone quiet while you’re at your Mac</th>
+              <td class="karui-compare-focus"><svg class="karui-compare-no" viewBox="0 0 24 24" role="img" aria-label="No" data-aria-label-en="No" data-aria-label-ja="なし" data-aria-label-ko="아니요" data-aria-label-de="Nein"><path d="M8 12h8"/></svg></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Can auto-reply to your VIPs" data-label-ja="VIPに自動返信できる" data-label-ko="VIP에게 자동 응답 가능" data-label-de="Kann deinen VIPs automatisch antworten">Can auto-reply to your VIPs</th>
+              <td class="karui-compare-focus"><span class="karui-compare-partial" data-label-en="Only in Messages, while driving" data-label-ja="運転中の「メッセージ」のみ" data-label-ko="운전 중 메시지 앱에서만" data-label-de="Nur in Nachrichten, beim Fahren">Only in Messages, while driving</span></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Can mark a conversation Important temporarily" data-label-ja="会話を一時的に重要にできる" data-label-ko="대화를 일시적으로 중요로 표시 가능" data-label-de="Kann ein Gespräch vorübergehend als wichtig markieren">Can mark a conversation Important temporarily</th>
+              <td class="karui-compare-focus"><span class="karui-compare-partial" data-label-en="Only in Mail" data-label-ja="「メール」のみ" data-label-ko="Mail 앱에서만" data-label-de="Nur in Mail">Only in Mail</span></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+            <tr>
+              <th scope="row" data-label-en="Translates your notifications" data-label-ja="通知を翻訳" data-label-ko="알림 번역" data-label-de="Übersetzt deine Mitteilungen">Translates your notifications</th>
+              <td class="karui-compare-focus"><span class="karui-compare-partial" data-label-en="Only in Messages" data-label-ja="「メッセージ」内のみ" data-label-ko="메시지 앱에서만" data-label-de="Nur in Nachrichten">Only in Messages</span></td>
+              <td class="karui-compare-karui"><svg class="karui-compare-yes" viewBox="0 0 24 24" role="img" aria-label="Yes" data-aria-label-en="Yes" data-aria-label-ja="あり" data-aria-label-ko="예" data-aria-label-de="Ja"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="karui-detail">
+        <h3 data-label-en="How good is Karui’s filtering?" data-label-ja="Karuiのフィルタリングの精度は？" data-label-ko="Karui의 필터링은 얼마나 정확한가요?" data-label-de="Wie gut filtert Karui?">How good is Karui’s filtering?</h3>
+        <p><span data-label-en="With Karui Private Cloud on, Karui matches my own by-hand judgments about 85% of the time. " data-label-ja="Karui Private Cloudをオンにすると、Karuiの判断は、私自身が手で分類した結果と約85%の割合で一致します。" data-label-ko="Karui Private Cloud를 켜면, Karui의 판단은 제가 직접 분류한 결과와 약 85% 일치합니다. " data-label-de="Mit Karui Private Cloud stimmt Karui in etwa 85 % der Fälle mit meiner eigenen Einschätzung überein. ">With Karui Private Cloud on, Karui matches my own by-hand judgments about 85% of the time. </span><a href="karui-technote-kn010.html" data-label-en="More details here" data-label-ja="詳しくはこちら" data-label-ko="자세히 보기" data-label-de="Mehr dazu">More details here</a><span data-label-en="." data-label-ja="。" data-label-ko="." data-label-de=".">.</span></p>
+      </section>
+    </div>
 
     <section class="karui-detail">
       <h2 data-label-en="On your Mac too" data-label-ja="Macでも" data-label-ko="Mac에서도" data-label-de="Auch auf deinem Mac">On your Mac too</h2>

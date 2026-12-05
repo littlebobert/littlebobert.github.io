@@ -88,15 +88,16 @@ test('builds the changelog page and links to it from every page', async () => {
   // first with a clip over its still; no label above it and no App Store screenshots.
   assert.doesNotMatch(pages[0], /karui-demo-label/);
   // Nothing beside the Download buttons: with Karui Private Cloud, any iPhone that runs Karui can filter
-  // spam, and the full requirements are in Tech Specs. Under the top one, the price and privacy.
-  assert.match(pages[0], /<div class="small-note karui-price-note"><span data-label-en="Free, with no subscriptions\. "[^>]*>Free, with no subscriptions\. <\/span><a href="\/privacy" data-label-en="Private"/);
+  // spam, and the full requirements are in Tech Specs. No header under the first screen:
+  // its icon moved up above the first badge.
   assert.doesNotMatch(pages[0], /karui-requirements/);
-  // Download again at the end, after Privacy, and before both on the first screen, under the seal.
+  assert.doesNotMatch(pages[0], /sasu-hero|<h1>Karui<\/h1>|No account and no analytics/);
+  // Download on the first screen, under the seal, and again at the end, after Privacy.
   // As Apple's App Store badge, in the page's language.
-  assert.strictEqual(pages[0].match(/<a class="karui-app-store-badge" href="https:\/\/apps\.apple\.com\/app\/karui-notifications\/id6814134614"><img src="\/assets\/karui-app-store-badge-en\.svg\?v=\d+"[^>]*data-src-de="\/assets\/karui-app-store-badge-de\.svg\?v=\d+"[^>]*alt="Download on the App Store"/g).length, 3);
+  assert.strictEqual(pages[0].match(/<a class="karui-app-store-badge" href="https:\/\/apps\.apple\.com\/app\/karui-notifications\/id6814134614"><img src="\/assets\/karui-app-store-badge-en\.svg\?v=\d+"[^>]*data-src-de="\/assets\/karui-app-store-badge-de\.svg\?v=\d+"[^>]*alt="Download on the App Store"/g).length, 2);
   assert.doesNotMatch(pages[0], /<a class="download-link"/);
   for (const [file, language] of [['ja/index.html', 'ja'], ['ko/index.html', 'ko'], ['de/index.html', 'de']]) {
-    assert.strictEqual((await readOutputFile(file)).match(new RegExp(`<img src="/assets/karui-app-store-badge-${language}\\.svg\\?v=\\d+"`, 'g')).length, 3, file);
+    assert.strictEqual((await readOutputFile(file)).match(new RegExp(`<img src="/assets/karui-app-store-badge-${language}\\.svg\\?v=\\d+"`, 'g')).length, 2, file);
   }
   assert.match(pages[0], /<div class="karui-demo" role="group" aria-roledescription="carousel"/);
   assert.match(pages[0], /<img class="karui-demo-shot is-current" src="\/assets\/karui-demo-en-1\.jpg\?v=\d+" data-src-en="\/assets\/karui-demo-en-1\.jpg\?v=\d+" data-src-ja="\/assets\/karui-demo-ja-1\.jpg\?v=\d+"/);
@@ -136,20 +137,24 @@ test('builds the changelog page and links to it from every page', async () => {
   assert.match(sealPage, /<a class="karui-hanko-close" href="\/"/);
   assert.doesNotMatch(pages[0], /karui-seal-view/);
   // The home page opens on the 通知をかるく seal, large and inking in, over a short
-  // pitch, the price and privacy, who carved it, the App Store badge, and More, which leads to the rest
+  // pitch, the price and privacy, who carved it, the animated icon over the App Store badge, and More, which leads to the rest
   // of the page, in each of the page's languages.
-  const intro = pages[0].slice(pages[0].indexOf('<section class="karui-intro">'), pages[0].indexOf('<section class="sasu-hero" id="app">'));
+  const intro = pages[0].slice(pages[0].indexOf('<section class="karui-intro">'), pages[0].indexOf('<section class="sasu-section" id="app">'));
   assert.match(intro, /<img class="karui-intro-seal" src="\/assets\/karui-seal-tagline-large\.png/);
   assert.match(intro, /<script src="\/karui-seal-ink\.js\?v=1"><\/script>\s*<script>[^<]*karuiInkIn\(/);
   assert.match(intro, /<select id="language-select"/);
-  assert.match(intro, /<div class="karui-intro-title"[^>]*>Unsent messages, still readable\. Unimportant notifications silenced\.<\/div>/);
-  assert.match(intro, /<p class="karui-intro-credit"><span[^>]*>This stamp was hand-carved by <\/span><a href="https:\/\/www\.instagram\.com\/tae___art">@tae___art<\/a><span[^>]*>\.<\/span><\/p>\s*<a class="karui-app-store-badge"/);
+  assert.match(intro, /<h1 class="karui-intro-title"[^>]*>See unsent messages\. Silence unimportant notifications\.<\/h1>/);
+  // It is the page's only h1.
+  assert.strictEqual(pages[0].match(/<h1[\s>]/g).length, 1);
+  // The three questions about filtering sit under one label; the Mac and Privacy don't.
+  assert.match(pages[0], /<div class="karui-group">\s*<h2 class="karui-group-label"[^>]*>Notification Filtering<\/h2>\s*<section class="karui-detail">\s*<h3[^>]*>Already keep notifications off\?<\/h3>[\s\S]*<h3[^>]*>How good is Karui’s filtering\?<\/h3>\s*<p>[\s\S]*?<\/section>\s*<\/div>\s*<section class="karui-detail">\s*<h2[^>]*>On your Mac too<\/h2>/);
+  assert.match(intro, /<p class="karui-intro-credit"><span[^>]*>This stamp was hand-carved by <\/span><a href="https:\/\/www\.instagram\.com\/tae___art">@tae___art<\/a><span[^>]*>\.<\/span><\/p>\s*<a href="\/qr" class="karui-qr-trigger"[^>]*><span class="karui-icon">.*?<\/a>\s*<a class="karui-app-store-badge"/);
   assert.match(intro, /<a class="karui-intro-more" href="#app"><span[^>]*>More<\/span>/);
   assert.doesNotMatch(intro, /karui-requirements/);
-  for (const [file, title, more] of [['ja/index.html', '送信取り消しされても、読める。大事でない通知は、鳴らない。', 'もっと見る'], ['ko/index.html', '전송 취소된 메시지도 그대로\\. 중요하지 않은 알림은 조용히\\.', '더 보기'], ['de/index.html', 'Widerrufene Nachrichten bleiben lesbar\\. Unwichtige Mitteilungen bleiben still\\.', 'Mehr']]) {
+  for (const [file, title, more] of [['ja/index.html', '送信取り消しされても、読める。大事でない通知は、鳴らない。', 'もっと見る'], ['ko/index.html', '전송 취소된 메시지도 확인\\. 중요하지 않은 알림은 조용히\\.', '더 보기'], ['de/index.html', 'Widerrufene Nachrichten lesen\\. Unwichtige Mitteilungen stummschalten\\.', 'Mehr']]) {
     const localized = await readOutputFile(file);
     // Japanese keeps each phrase whole with word joiners, so a narrow screen breaks only at 、 and 。.
-    assert.match(localized.replaceAll('\u2060', ''), new RegExp(`<div class="karui-intro-title"[^>]*>${title}</div>`), file);
+    assert.match(localized.replaceAll('\u2060', ''), new RegExp(`<h1 class="karui-intro-title"[^>]*>${title}</h1>`), file);
     assert.match(localized, new RegExp(`<a class="karui-intro-more" href="#app"><span[^>]*>${more}</span>`), file);
   }
   // More goes away once the page has scrolled a little.

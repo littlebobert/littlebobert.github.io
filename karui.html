@@ -96,9 +96,9 @@
     .karui-app-store-badge img { display: block; height: 40px; width: auto; }
     /* The second line of the pitch, below the icon and name, in plain body text. */
     .hero-proposition { margin: 8pt 0 0; }
-    /* The first screen: the 通知をかるく seal inking in, large, with what it says, who
-       carved it, and the download button, and More at the bottom edge leading to the
-       rest of the page. As tall as the window, less the padding above it (the body's
+    /* The first screen: the 通知をかるく seal inking in, large, with who carved it right
+       under it, what Karui does, and the download button, and More at the bottom edge
+       leading to the rest of the page. As tall as the window, less the padding above it (the body's
        12pt and the page's 8pt), so the rest starts just below the fold. */
     .karui-intro { --karui-intro-above: 20pt; --karui-intro-under: 0px; display: flex; flex-direction: column; min-height: calc(100vh - var(--karui-intro-above)); }
     /* On an iPhone, Safari's toolbar floats over the page, and the page shows through
@@ -117,7 +117,8 @@
     .karui-intro-seal { display: block; width: auto; height: min(283px, 36vh); height: min(283px, 36svh); margin-bottom: 4pt; background: #fff; box-shadow: 0 0 0 6px #fff; }
     .karui-intro .karui-intro-title { margin: 0; font-size: 14pt; font-weight: bold; line-height: 1.3; }
     .karui-intro-note { max-width: 28em; margin: 0; text-wrap: pretty; }
-    .karui-intro-credit { margin: 0; }
+    /* Just under the seal, closer than the gap between the rest. */
+    .karui-intro-credit { margin: -6pt 0 0; }
     /* Below the underscores in @tae___art, which an underline at the usual depth hides. */
     .karui-intro-credit a, .karui-intro-note a { color: inherit; text-underline-offset: 4px; }
     .karui-intro .karui-qr-trigger { margin-top: 8pt; }
@@ -255,9 +256,9 @@
           // first paint so it never flashes in place.
           karuiInkIn(document.currentScript.previousElementSibling.previousElementSibling, 100);
         </script>
+        <p class="karui-intro-credit"><span data-label-en="Hand-carved by " data-label-ja="" data-label-ko="" data-label-de="Handgeschnitzt von ">Hand-carved by </span><a href="https://www.instagram.com/tae___art">@tae___art</a><span data-label-en="." data-label-ja="による手彫り。" data-label-ko=" 님이 손으로 새김." data-label-de=".">.</span></p>
         <h1 class="karui-intro-title" data-label-en="See unsent messages. Silence unimportant notifications." data-label-ja="送⁠信⁠取⁠り⁠消⁠し⁠さ⁠れ⁠て⁠も、読⁠め⁠る。大⁠事⁠で⁠な⁠い⁠通⁠知⁠は、鳴⁠ら⁠な⁠い。" data-label-ko="전송 취소된 메시지도 확인. 중요하지 않은 알림은 조용히." data-label-de="Widerrufene Nachrichten lesen. Unwichtige Mitteilungen stummschalten.">See unsent messages. Silence unimportant notifications.</h1>
         <p class="karui-intro-note"><span data-label-en="Free, with no subscriptions. " data-label-ja="無⁠料、サ⁠ブ⁠ス⁠ク⁠リ⁠プ⁠シ⁠ョ⁠ン⁠な⁠し。" data-label-ko="무료, 구독 없음. " data-label-de="Kostenlos, ohne Abo. ">Free, with no subscriptions. </span><a href="karui-privacy.html" data-label-en="Private" data-label-ja="プライバシー保護" data-label-ko="개인정보 보호" data-label-de="Privat">Private</a><span data-label-en=". No sign-up." data-label-ja="。登⁠録⁠不⁠要。" data-label-ko=". 가입 불필요." data-label-de=". Ohne Anmeldung.">. No sign-up.</span></p>
-        <p class="karui-intro-credit"><span data-label-en="This stamp was hand-carved by " data-label-ja="このはんこは" data-label-ko="이 도장은 " data-label-de="Dieses Siegel hat ">This stamp was hand-carved by </span><a href="https://www.instagram.com/tae___art">@tae___art</a><span data-label-en="." data-label-ja="による手彫りです。" data-label-ko=" 님이 손으로 새겼습니다." data-label-de=" von Hand geschnitzt.">.</span></p>
         <a href="karui-qr.html" class="karui-qr-trigger" aria-label="Show a QR code for karui.jp"><span class="karui-icon"><span class="karui-icon-shape"><img src="assets/karui-icon-sketch.jpg?v=16" alt="Karui app icon, a frosted glass tray" data-alt-en="Karui app icon, a frosted glass tray" data-alt-ja="すりガラスのトレイのKaruiアプリアイコン" data-alt-ko="반투명 유리 트레이 모양의 Karui 앱 아이콘" data-alt-de="Karui-App-Symbol: eine Ablage aus Milchglas" width="64" height="64"><video src="assets/karui-icon-sketch.mp4?v=16" muted loop playsinline preload="auto" aria-hidden="true"></video></span></span></a>
         <a class="karui-app-store-badge" href="https://apps.apple.com/app/karui-notifications/id6814134614"><img src="assets/karui-app-store-badge-en.svg?v=1" data-src-en="assets/karui-app-store-badge-en.svg?v=1" data-src-ja="assets/karui-app-store-badge-ja.svg?v=1" data-src-ko="assets/karui-app-store-badge-ko.svg?v=1" data-src-de="assets/karui-app-store-badge-de.svg?v=1" alt="Download on the App Store" data-alt-en="Download on the App Store" data-alt-ja="App Storeからダウンロード" data-alt-ko="App Store에서 다운로드" data-alt-de="Laden im App Store" height="40"></a>
       </div>

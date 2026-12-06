@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.4.1</title>
+            <pubDate>Mon, 07 Dec 2026 05:49:35 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>118</sparkle:version>
+            <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[When Karui Private Cloud is chosen, Karui double-checks that a notification is what you're expecting before it marks it Important.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.4.1/Karui-1.4.1-mac.zip" length="16157971" type="application/octet-stream" sparkle:edSignature="ywtdx6NtNMEuL8G9bCZGTnpFhfK6xVRh3PRMeqcVMCRF5jDe84OvI+HBlOracpyuJLBdh7r8kYOflUfeCTrOBw=="/>
+        </item>
+        <item>
             <title>1.4.0</title>
             <pubDate>Sat, 05 Dec 2026 18:46:30 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,18 +37,6 @@
             <description sparkle:format="markdown"><![CDATA[- Karui Cloud’s description in Settings now says an open model in a hardware enclave, run by Tinfoil, categorizes your notifications, once Karui on your iPhone is 1.3.2 or later. Notifications are encrypted on this Mac so only the enclave can read them.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.3.2/Karui-1.3.2-mac.zip" length="16133881" type="application/octet-stream" sparkle:edSignature="X42VRW0+HRAwmQ997NxDrN+P8vEQU28LeZvdnjp6h0AIHoY3dPQSyQuuUHJlze+d3tttv9pvUfwmoUiVDWnWBQ=="/>
-        </item>
-        <item>
-            <title>1.3.1</title>
-            <pubDate>Fri, 04 Dec 2026 10:52:10 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>115</sparkle:version>
-            <sparkle:shortVersionString>1.3.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Groundwork for a private route to Karui Cloud: the text is sealed on your Mac for a server that Karui verifies first, and nothing in between can read it. It is off for now and will be turned on from Karui for iPhone in a later update.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.3.1/Karui-1.3.1-mac.zip" length="16134261" type="application/octet-stream" sparkle:edSignature="ZwBH02qvQWc6ExQKfCCZXOqWvLGm1BAIKdjjnEvOhZUHumEnFdwfIEjRyV4VMg1fbPFtq7gY16+KlnJ4m1oOAw=="/>
         </item>
     </channel>
 </rss>

@@ -1,16 +1,20 @@
 {
-  "version": "1.3.2",
-  "date": "December 4, 2026",
+  "version": "1.3.3",
+  "date": "December 5, 2026",
   "notes": {
     "en": [
-      "Karui Cloud now categorizes with an open model in a hardware enclave instead of OpenAI’s decision model. Your iPhone checks the enclave and encrypts each notification so that only the enclave can read it.",
-      "If Karui Cloud is on, it switches by itself, and a tip at the top of History says so.",
-      "Groundwork for a private route to Karui Cloud: the text is sealed on your iPhone for a server that Karui verifies first, and nothing in between can read it. It is off for now, and nothing changes in how notifications are categorized."
+      "On an iPad, setup now checks the Shortcut when you tap back into Karui beside the Shortcuts app, so Continue no longer stays off.",
+      "A new Cloud Categorization page in Settings chooses the cloud Karui uses.",
+      "The Expecting feature, Wake Me, and Deadline Reminders now use only the chosen cloud, never Apple's on-device model, which missed too much in internal benchmarks.",
+      "When Cloud Categorization is off, Wake Me can still ring for missed calls, repeated attempts, and your emergency terms.",
+      "Improved the setup wizard."
     ],
     "ja": [
-      "Karui Cloudは、OpenAIの判定モデルに代わり、ハードウェアエンクレーブ内のオープンモデルで分類するようになりました。iPhoneがエンクレーブを検証し、各通知を暗号化するため、内容を読み取れるのはエンクレーブだけです。",
-      "Karui Cloudがオンの場合は自動で切り替わり、その旨が「履歴」上部のヒントに表示されます。",
-      "Karui Cloudへのプライベートな経路を準備しました。テキストは、Karuiが事前に検証したサーバー向けにiPhone上で暗号化され、途中で読み取られることはありません。現在は無効で、通知の分類方法に変更はありません。"
+      "iPadでは、ショートカットAppの横にあるKaruiに戻るとショートカットが確認されるようになり、「続ける」が無効のままにならなくなりました。",
+      "設定に「クラウド分類」ページを追加し、Karuiが使用するクラウドを選べるようになりました。",
+      "「Expecting」機能、「Wake Me」、期限リマインダーは、選択したクラウドのみを使用するようになりました。社内ベンチマークで見逃しが多かったAppleのオンデバイスモデルは使用しません。",
+      "クラウド分類がオフでも、不在着信、繰り返しの着信、緊急ワードを検知すると「Wake Me」が鳴ります。",
+      "セットアップウィザードを改善しました。"
     ]
   }
 }

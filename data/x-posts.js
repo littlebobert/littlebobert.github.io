@@ -1,8 +1,33 @@
 window.X_POSTS_SNAPSHOT = {
-  "updatedAt": "2026-12-05T22:21:50.997Z",
+  "updatedAt": "2026-12-06T22:23:45.204Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
+    {
+      "id": "2129567325984903189",
+      "text": "It’s Time to Build https://t.co/2mIIb0SDtQ",
+      "createdAt": "2026-12-06T13:23:10.000Z",
+      "url": "https://x.com/_bobertdowney/status/2129567325984903189",
+      "urls": [
+        {
+          "url": "https://t.co/2mIIb0SDtQ",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2129567325984903189/photo/1",
+          "displayUrl": "pic.x.com/2mIIb0SDtQ",
+          "start": 19,
+          "end": 42
+        }
+      ],
+      "avatar": "assets/generated/x/mine-avatar.webp",
+      "authorName": "Justin Garcia",
+      "username": "_bobertdowney",
+      "media": [
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2129567325984903189-0.webp"
+        }
+      ]
+    },
     {
       "id": "2128439178212016422",
       "text": "やっぱり日本が大好き 🤓 https://t.co/xnB63JOLIz",
@@ -424,25 +449,6 @@ window.X_POSTS_SNAPSHOT = {
           "image": "assets/generated/x/mine-post-2122950203103957000-0.webp"
         }
       ]
-    },
-    {
-      "id": "2122444816277700858",
-      "text": "We’re joining ElevenLabs! https://t.co/xIHeNuXHsP",
-      "createdAt": "2026-11-16T21:40:51.000Z",
-      "url": "https://x.com/_bobertdowney/status/2122444816277700858",
-      "urls": [
-        {
-          "url": "https://t.co/xIHeNuXHsP",
-          "expandedUrl": "https://twitter.com/noriyuki_kojima/status/2122419489111461962",
-          "displayUrl": "x.com/noriyuki_kojim…",
-          "start": 26,
-          "end": 49
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": []
     }
   ]
 };

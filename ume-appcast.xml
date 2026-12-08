@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.5.9</title>
+            <pubDate>Tue, 08 Dec 2026 11:42:16 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>49.1</sparkle:version>
+            <sparkle:shortVersionString>0.5.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.9
+
+On iPhone, add and edit addresses, doctors, and emergency contacts, and pick dates, gender, and a phone's country code from lists. Fills "Prefer not to say" however a form words it.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="eqm6yHIwd6eH3NsE7laZ9NstvTz9EuAEWWSbio3R8vAVcovgPQb/fzqr1U1LVJrB1iE6agZk/Ax0YX9MA25+Ag==" sparkle:length="432">https://umete.jp/Umete-0.5.9-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="Pn19TBrMQYpEk9MIzvWadArmQG2fpZ4sPHAsWL563fSrBGJpK+sFCDQEJFJZlzXGay1iEWP2Z/nt5Fh5xt+nBg==" sparkle:length="512">https://umete.jp/Umete-0.5.9-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.9/Umete-0.5.9-macOS.dmg" length="3720631" type="application/octet-stream" sparkle:edSignature="YXmogqwEc2pUy1V+AP5ZCH6TodpgFLu8sicJrO+sTA7+LKALxi+OTKtCFN6P4PUQMX9u+iXDeCJ7w/1dnF/VCA=="/>
+        </item>
+        <item>
             <title>0.5.8</title>
             <pubDate>Fri, 27 Nov 2026 07:33:55 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -149,25 +165,9 @@ New app icon.
             <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="iTFW4d08kgxmBq31tefVvsi2BmPszlcem23Epe242FLXHdYKJESBmndfMSv0xzsruHyKqh/Lk0XHFPmBnqHdDQ==" sparkle:length="284">https://umete.jp/Umete-0.5.0-macOS.ja.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.0/Umete-0.5.0-macOS.dmg" length="4591031" type="application/octet-stream" sparkle:edSignature="MFRZ51550Z64VRKS5gJNr+mRx+pAQO6gFvi5/10Lpw3a4fKs0qgHZTRZwlBZaDh/AyPuSlxdcccoeJCNZy5fAQ=="/>
         </item>
-        <item>
-            <title>0.4.11</title>
-            <pubDate>Thu, 19 Nov 2026 07:29:23 +0000</pubDate>
-            <link>https://umete.jp/</link>
-            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>39.1</sparkle:version>
-            <sparkle:shortVersionString>0.4.11</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Umete 0.4.11
-
-Umete is now in Japanese and Korean. Dropdowns built from buttons, like Delta's date of birth, gender, and phone country code, are now filled.
-]]></description>
-            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="C5SoFwtfjQp0Al5jGckLeQl46uAIpjOAX907DcG+x0eLvXF9erNMyiuXaMSWdS5L0lTAqMJCAo8V6N9FHvpoBQ==" sparkle:length="394">https://umete.jp/Umete-0.4.11-macOS.en.md</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="71d4fyQGpxxEDlt6Erm8szptYHYOaEmnczQyOG7B1saWlA6ZaFZ3tlFiyJuVu8tPLqu+zCEZWpwQNuIr/W2ADw==" sparkle:length="460">https://umete.jp/Umete-0.4.11-macOS.ja.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.4.11/Umete-0.4.11-macOS.dmg" length="7010743" type="application/octet-stream" sparkle:edSignature="8i/K0SHPZ86/LorVabCRPmz6O1JvFjKrYKHdxjqgvEgB0BVvwtjz5ExVVC+BZZ16JDGayVqATtJ2zQMJ3LxsAA=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: qLnpeYymTldcLlvB+wF54uJ+2heEElCV+rYeDhpmJWCUjHGeJTUR0xYXIrS0rvg29IjkCHCOMLvhNqYt6KYkBQ==
-length: 15212
+edSignature: Y/nzlcu/gkA0ndVcDGzEtkOk9k55Bqkqfw6vGwuRoRTg8TF5zsjgqDk8rofcaZ0mx3MWCbR5j0gbi/dqvLcICA==
+length: 15244
 -->

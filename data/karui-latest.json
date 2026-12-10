@@ -3,16 +3,16 @@
   "date": "December 6, 2026",
   "notes": {
     "en": [
-      "When Karui Private Cloud is chosen, it double-checks that a notification is what you're expecting before it alerts you or rings an alarm.",
-      "When Karui Private Cloud is chosen, it now writes the reason and search tags for notifications it categorizes differently than the on-device model.",
-      "When Karui Private Cloud is chosen, notifications the on-device model couldn't categorize are rechecked with Karui Private Cloud.",
-      "When Karui Private Cloud is chosen, it alone decides whether your reply finished a Deadline Reminder."
+      "Karui Private Cloud now double-checks that a notification is the one you’re expecting before Karui alerts you or rings an alarm.",
+      "Karui Private Cloud now writes the reason and search tags when it categorizes a notification differently than the on-device model.",
+      "Karui Private Cloud now rechecks notifications the on-device model couldn’t categorize.",
+      "Karui Private Cloud alone now decides whether your reply finished a Deadline Reminder."
     ],
     "ja": [
-      "Karui Private Cloudを選択すると、通知やアラームを作動させる前に、その通知が意図したものかどうかを再確認します。",
-      "Karui Private Cloudを選択している場合、端末内モデルと異なる分類をした通知に、分類理由と検索タグが記録されるようになりました。",
-      "Karui Private Cloudを選択している場合、端末内モデルで分類できなかった通知がKarui Private Cloudで再確認されます。",
-      "Karui Private Cloudを選択している場合、返信によって期限リマインダーが完了したかどうかは、Karui Private Cloudのみが判定します。"
+      "Karui Private Cloudが、待っている通知かどうかを確かめてから知らせたりアラームを鳴らしたりするようになりました。",
+      "Karui Private Cloudがオンデバイスモデルと異なる分類をした通知に、理由と検索タグを書くようになりました。",
+      "オンデバイスモデルが分類できなかった通知を、Karui Private Cloudが再確認するようになりました。",
+      "返信で期限リマインダーが完了したかどうかは、Karui Private Cloudだけが判断するようになりました。"
     ]
   }
 }

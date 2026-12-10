@@ -3812,7 +3812,10 @@ body.home-page .wrapped-card .wrapped-note {
    Each opens a small pitch window (.app-window-slot) over the About window. */
 .app-shelf {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  /* Each icon keeps the width it had when the shelf held seven, and the row is centered. */
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 12px) / 7);
+  justify-content: center;
   gap: 2px;
   width: 100%;
   margin-top: 12px;

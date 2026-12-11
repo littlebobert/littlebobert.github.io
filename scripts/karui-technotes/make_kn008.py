@@ -335,7 +335,7 @@ how = [
 ]
 
 caveats = [
-    "      " + el("h2", "Caveats and next", "注意点と今後"),
+    "      " + el("h2", "Caveats", "注意点"),
     "      <ul>"
     + li("One grader, me. And of the 830 notifications only 221 are Important, so the share of Important notifications caught could be about 6 points off either way.",
          "採点者は私1人です。また、830件のうち重要な通知は221件だけなので、重要な通知を拾えた割合は前後6ポイントほどずれる可能性があります。")
@@ -344,11 +344,19 @@ caveats = [
     + link("karui-technote-kn001.html", "KN001", "KN001")
     + span("). On my iPhone, unplugged, it refused 89% of short requests one night, against 88% of long ones the week before, and none of either while charging.",
            "）。私のiPhoneでは、充電していないとき、短いリクエストはある晩89%が拒否され、その前の週の長いリクエストは88%でした。充電中はどちらも拒否されませんでした。") + "</li>"
-    + li("The times are from a Mac with the app in front. An iPhone 17 Pro is slower, by about the same ratio: in ten days of real use the long prompt took a median of 5.2 seconds with Karui in front and 12.3 in the background, and a short prompt, the two-question one, 1.1 and 2.5. The yes/no question has only been on my iPhone for a day.",
-         "時間は、アプリを前面に出したMacでのものです。iPhone 17 Proではもっと遅くなりますが、比率はほぼ同じです。10日間の実際の利用で、長いプロンプトはKaruiを前面に出した状態で中央値5.2秒、バックグラウンドで12.3秒、短いプロンプト（質問2つの版）は1.1秒と2.5秒でした。はい／いいえの質問は、iPhoneではまだ1日しか使っていません。")
-    + li("Next: Karui’s TestFlight build can sort with the yes/no question from Developer Tools, and I’m running it on my own iPhone. Apple Private Cloud keeps the long prompt, since that’s where a reason, tags, and deadlines still come from.",
-         "今後：KaruiのTestFlightビルドでは、開発者ツールからはい／いいえの質問で仕分けられます。いま自分のiPhoneで試しています。Apple Private Cloudは長いプロンプトのままです。理由、タグ、期限は今もそこから得ているためです。")
+    + li("The times are from a Mac with the app in front. An iPhone 17 Pro is slower, by about the same ratio: in ten days of real use the long prompt took a median of 5.2 seconds with Karui in front and 12.3 in the background, and a short prompt, the two-question one, 1.1 and 2.5.",
+         "時間は、アプリを前面に出したMacでのものです。iPhone 17 Proではもっと遅くなりますが、比率はほぼ同じです。10日間の実際の利用で、長いプロンプトはKaruiを前面に出した状態で中央値5.2秒、バックグラウンドで12.3秒、短いプロンプト（質問2つの版）は1.1秒と2.5秒でした。")
+    + li("Apple Private Cloud keeps the long prompt, since that’s where a reason, tags, and deadlines still come from.",
+         "Apple Private Cloudは長いプロンプトのままです。理由、タグ、期限は今もそこから得ているためです。")
     + "</ul>",
+]
+
+revisions = [
+    "      " + el("h2", "Revision History", "改訂履歴"),
+    "      <ul><li>" + el("span", "2026-12-11", "2026-12-11", "karui-revision-date")
+    + span(" Dropped two lines that said the yes/no question had just gone onto my iPhone and that I was trying it there.",
+           " はい／いいえの質問をiPhoneに入れたばかりで、そこで試しているという2つの記述を削除しました。")
+    + "</li></ul>",
 ]
 
 # What Karui is, for someone who lands on the note: the line KN001 and KN002 open with.
@@ -361,7 +369,7 @@ lede = section(
     KARUI_LINE,
     p("Karui uses Apple’s on-device model to categorize notifications. Its older, longer prompt asks for a reason, a category, a confidence, an interest score, and search tags. One question, “Should this notification interrupt the user right now?”, was right about what’s Important just as often, in a sixth of the time.",
       "Karuiは、Appleのオンデバイスモデルを使って通知を分類します。以前の長いプロンプトでは、理由、カテゴリ、確信度、興味度、検索タグを答えさせていました。「この通知は今すぐユーザーの手を止めるべきか」という質問1つでも、何が重要かは同じくらい正しく答え、時間は6分の1でした。"),
-    p("830 notifications · Run on macOS 27.3 · November 30, 2026", "830件の通知 · macOS 27.3で実行 · 2026年11月30日", "karui-note-meta"),
+    p("830 notifications · Run on macOS 27.3 · November 30, 2026 · Updated December 11, 2026", "830件の通知 · macOS 27.3で実行 · 2026年11月30日 · 2026年12月11日更新", "karui-note-meta"),
 )
 
 # ---------------------------------------------------------------- page, from KN006's frame
@@ -391,6 +399,6 @@ head = head.replace("technotes/kn006", "technotes/kn008").replace('content="2026
 head = head.replace('data-label-en="KN006"', 'data-label-en="KN008"').replace('data-label-ja="KN006"', 'data-label-ja="KN008"').replace(">KN006</span>", ">KN008</span>")
 assert "KN006" not in head and "kn006" not in head, [m.start() for m in re.finditer("KN006|kn006", head)]
 
-page = "\n".join([head, lede, section(*results), section(*tried), section(*unused), section(*how), section(*caveats), tail])
+page = "\n".join([head, lede, section(*results), section(*tried), section(*unused), section(*how), section(*caveats), section(*revisions), tail])
 open(f"{SITE}/karui-technote-kn008.html", "w", encoding="utf-8").write(page)
 print("written", len(page), "bytes;", f"title speedup check: {speedup:.1f}x")

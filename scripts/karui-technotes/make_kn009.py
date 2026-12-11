@@ -155,6 +155,20 @@ assert 5.5 <= SPEEDUP["apple"] < 7 and 3.5 <= SPEEDUP["qwen"] < 4.5 and 2.5 <= S
 ALARM_RATIO = qwen["yesno"].alarms / apple["yesno"].alarms
 assert 0.45 <= ALARM_RATIO <= 0.55, ALARM_RATIO
 
+# A model smaller than Apple's, kept out of the charts: its own section answers the
+# question the note used to leave open. The 8-bit build is the one the text leads
+# with; the 4-bit build, which caught fewer, gets a sentence.
+lfm3 = model("lfm3", "LFM3 1.7B", "LFM3", "1.7 billion", "17億",
+             ("kn009-lfm3-q8-3-runs-old", "kn009-lfm3-q8-3-runs-new"), ("kn009-lfm3-q8-3-runs-old", "kn009-lfm3-q8-3-runs-new"))
+lfm3_4bit = model("lfm3-4bit", "LFM3 1.7B, 4-bit", "LFM3", "1.7 billion", "17億",
+                  ("kn009-lfm3-3-runs-old", "kn009-lfm3-3-runs-new"), ("kn009-lfm3-3-runs-old", "kn009-lfm3-3-runs-new"))
+LFM3_GB, LFM3_4BIT_GB = 1.8, 1.1
+lfm3_caught = paired_p(apple["long"], lfm3["long"], lambda label: label == "notifyNow")
+print(f"LFM3 8-bit: long {lfm3['long'].caught}/{lfm3['long'].important} {lfm3['long'].alarms} {pct(lfm3['long'].right, lfm3['long'].n, 1)}, timeouts {lfm3['long'].timeouts}; yes/no {lfm3['yesno'].caught} {lfm3['yesno'].alarms}; caught vs Apple p {lfm3_caught:.4f}; 4-bit caught {lfm3_4bit['long'].caught}")
+assert lfm3_caught < 0.05 and lfm3["long"].caught < apple["long"].caught, "LFM3 is no longer clearly behind Apple's model on Important notifications"
+assert abs(lfm3["long"].alarms - apple["long"].alarms) / apple["long"].others < 0.03, "LFM3's false alarms are no longer about Apple's"
+assert lfm3_4bit["long"].caught < lfm3["long"].caught and lfm3["yesno"].caught < lfm3["long"].caught
+
 
 # ---------------------------------------------------------------- markup
 
@@ -284,8 +298,8 @@ lede = section(
            "iOS 27を搭載した最新のデバイスにはどれもAppleのオンデバイスモデルが入っているのに、なぜサードパーティのモデルを同梱するのでしょうか。それは、"),
           f'<a href="karui-technote-kn001.html" {label("iOS can refuse background requests to Apple’s model", "iOSがAppleのモデルへのバックグラウンドリクエストを拒否することがあり")}>iOS can refuse background requests to Apple’s model</a>',
           (", and a model an app brings itself isn’t rate limited.", "、アプリが自分で用意したモデルにはレート制限がかからないからです。")),
-    p("830 notifications · Run on macOS 27.3 · " + ("Updated December 1, 2026" if THREE_RUNS else "November 30, 2026"),
-      "830件の通知 · macOS 27.3で実行 · " + ("2026年12月1日更新" if THREE_RUNS else "2026年11月30日"), "karui-note-meta"),
+    p("830 notifications · Run on macOS 27.3 · " + ("Updated December 11, 2026" if THREE_RUNS else "November 30, 2026"),
+      "830件の通知 · macOS 27.3で実行 · " + ("2026年12月11日更新" if THREE_RUNS else "2026年11月30日"), "karui-note-meta"),
     # Until Qwen and Gemma have their three runs, the note says it isn't final.
     *([] if THREE_RUNS else [p(
         f"Preliminary: {ONCE_NAME} {'have' if BOTH_ONCE else 'has'} only run the benchmark once so far. Two more runs {'of each ' if BOTH_ONCE else ''}are under way, and I’ll update the figures when they finish.",
@@ -341,6 +355,13 @@ transfer = [
       f"Appleのモデルはほとんど変わらず、Qwenはより多く拾うようになり、Bonsaiは拾える数が減り、Gemmaは大事な通知のほとんどを見逃すようになりました。はい／いいえの質問では、全体で最も正確なのはQwenです。Qwenが{overall(qwen['yesno'])}、Appleのモデルが{overall(apple['yesno'])}で（{p_text(yesno_overall_ps[('apple', 'qwen')])}）、誤報がおよそ半分で済むためです。{overall(bonsai['yesno'])}のBonsaiとの差は、はっきりしません（{p_text(yesno_qwen_bonsai)}）。それでもQwenは重要な通知の{pct(qwen['yesno'].important - qwen['yesno'].caught, qwen['yesno'].important)}を見逃し、Appleのモデルが見逃すのは{pct(apple['yesno'].important - apple['yesno'].caught, apple['yesno'].important)}です。速度はどれも上がり、Appleのモデルは約6倍、Qwenは約4倍、Bonsaiは約3倍、Gemmaは3倍弱でした。アプリが用意するモデルには、Karuiのプロンプトをそのまま使うのではなく、そのモデル用の文面と、そのモデルでのテストが必要です。"),
 ]
 
+l_lfm3 = lfm3["long"]
+smaller = [
+    "      " + el("h2", "A smaller model catches fewer", "より小さなモデルは、拾える数がさらに少ない"),
+    p(f"I also tried a model smaller than Apple’s: Liquid AI’s LFM3 1.7B, with {lfm3['parameters_en']} parameters, in its 8-bit build (a {LFM3_GB} GB download) on Ollama 0.40.19. With the long prompt it caught {share(l_lfm3)} of my Important notifications, against {share(l_apple)} for Apple’s model ({p_text(lfm3_caught)}), while raising about as many false alarms, {alarms(l_lfm3)} against {alarms(l_apple)}; overall it was {overall(l_lfm3)}. Its 4-bit build ({LFM3_4BIT_GB} GB) caught fewer still, {share(lfm3_4bit['long'])}. With the yes/no question it caught only {share(lfm3['yesno'])}. A smaller model didn’t do this job, even with the simpler question.",
+      f"Appleのモデルより小さいモデルも試しました。Liquid AIのLFM3 1.7B（パラメータ数{lfm3['parameters_ja']}）の8ビット版で、ダウンロードサイズは{LFM3_GB} GB、Ollama 0.40.19で動かしています。長いプロンプトでは、重要な通知を拾えたのは{share(l_lfm3)}で、Appleのモデルの{share(l_apple)}に届きませんでした（{p_text(lfm3_caught)}）。誤報は{alarms(l_lfm3)}で、Appleのモデルの{alarms(l_apple)}とほぼ同じです。全体では{overall(l_lfm3)}でした。4ビット版（{LFM3_4BIT_GB} GB）は、拾えた割合がさらに低い{share(lfm3_4bit['long'])}でした。はい／いいえの質問では、拾えたのは{share(lfm3['yesno'])}だけです。このタスクには、より小さなモデルでは足りず、質問を単純にしても変わりませんでした。"),
+]
+
 runs_en = "Every model answered each notification three times, and the figures use the majority." if THREE_RUNS else ("Apple’s model answered each notification three times, and its figures use the majority. Qwen and Gemma answered once." if BOTH_ONCE else f"Apple’s model and {'Gemma' if ONCE_NAME == 'Qwen' else 'Qwen'} answered each notification three times, and their figures use the majority. {ONCE_NAME} answered once.")
 runs_ja = "どのモデルも各通知に3回ずつ答え、数値にはその多数決を使っています。" if THREE_RUNS else ("Appleのモデルは各通知に3回ずつ答え、数値にはその多数決を使っています。QwenとGemmaは1回ずつです。" if BOTH_ONCE else f"Appleのモデルと{'Gemma' if ONCE_NAME == 'Qwen' else 'Qwen'}は各通知に3回ずつ答え、数値にはその多数決を使っています。{ONCE_NAME}は1回だけです。")
 
@@ -364,8 +385,6 @@ caveats = [
     bullets(
         li("The prompts favor Apple’s model, since that’s the one they were written and adjusted against. With wording of their own, the other three might do better than this.",
            "プロンプトはAppleのモデルに有利です。そのモデルに合わせて書き、調整してきたものだからです。専用の文面を用意すれば、ほかの3つはこれより良い結果になるかもしれません。"),
-        li("Three models, each with more parameters than Apple’s. One with fewer would be easier still to ship and may be enough for a yes/no question; I haven’t tried one.",
-           "試したのは3つのモデルだけで、どれもAppleのモデルよりパラメータ数が多いものです。パラメータ数がもっと少ないモデルのほうがさらに同梱しやすく、はい／いいえの質問には十分かもしれませんが、まだ試していません。"),
         "<li>" + span("This ran on a Mac. On an iPhone, ", "これはMacでの結果です。iPhoneでは、")
         + f'<a href="https://developer.apple.com/documentation/metal/preparing-your-metal-app-to-run-in-the-background" {label("an app in the background can’t use the GPU", "バックグラウンドのアプリはGPUを使えません")}>an app in the background can’t use the GPU</a>'
         + span(", which is where models like these usually run. Karui sorts in the background, so a model it brought would have to run on the Neural Engine or the CPU there, and fit the memory an app gets. I haven’t tried either.",
@@ -377,7 +396,10 @@ caveats = [
 
 revisions = [
     "      " + el("h2", "Revision History", "改訂履歴"),
-    "      <ul><li>" + el("span", "2026-12-01", "2026-12-01", "karui-revision-date")
+    "      <ul><li>" + el("span", "2026-12-11", "2026-12-11", "karui-revision-date")
+    + span(" Added LFM3 1.7B, a model smaller than Apple’s, in place of the caveat that I hadn’t tried one. It caught fewer Important notifications than Apple’s model.",
+           " Appleのモデルより小さいLFM3 1.7Bを追加し、小さいモデルはまだ試していないという注意点を置き換えました。重要な通知を拾えた数は、Appleのモデルより少ない結果でした。")
+    + "</li><li>" + el("span", "2026-12-01", "2026-12-01", "karui-revision-date")
     + span(" Qwen and Gemma have now answered each notification three times; the first version had one run of each. With three runs, Qwen leads overall with the yes/no question, and the summary says so.",
            " QwenとGemmaが、各通知に3回ずつ答え終わりました。最初の版ではそれぞれ1回だけでした。3回の結果では、はい／いいえの質問でQwenが全体で最も正確になったため、冒頭の要約もそれに合わせました。")
     + "</li><li>" + el("span", "2026-12-01", "2026-12-01", "karui-revision-date")
@@ -439,6 +461,6 @@ assert head.count("  </style>") == 1 and tail.count("</body>") == 1
 head = head.replace("  </style>", SWITCH_STYLE)
 tail = tail.replace("</body>", SWITCH_SCRIPT)
 
-page = "\n".join([head, lede, section(*results), section(*transfer), section(*how), section(*caveats), *([section(*revisions)] if THREE_RUNS else []), tail])
+page = "\n".join([head, lede, section(*results), section(*transfer), section(*smaller), section(*how), section(*caveats), *([section(*revisions)] if THREE_RUNS else []), tail])
 open(f"{SITE}/karui-technote-kn009.html", "w", encoding="utf-8").write(page)
 print("written", len(page), "bytes; three runs for all:", THREE_RUNS)

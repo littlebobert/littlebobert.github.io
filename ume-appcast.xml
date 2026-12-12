@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.5.10</title>
+            <pubDate>Sat, 12 Dec 2026 12:14:52 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>51.1</sparkle:version>
+            <sparkle:shortVersionString>0.5.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.10
+
+Free AI matching now has a daily limit of its own for your iPhone and Mac together, once you've opened Umete 0.5.10 on your iPhone with iCloud sync on.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="U1sZI9qoTP9Pm9Rx1qVfzPo930ZjQMx9ooUXLNpNl1HszPOyXyJX5KAELUWIMfEkPx3knCcqJ+jXyy0Q8jdIAA==" sparkle:length="403">https://umete.jp/Umete-0.5.10-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="LPZsmBJ+ksVUB0icb39nWI+7in0qVUOt3jvkAl8q8O/Unglv9d8O4aIDXrNdpCwjQg0jZPNWb5WDOFlNjTi3Aw==" sparkle:length="450">https://umete.jp/Umete-0.5.10-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.10/Umete-0.5.10-macOS.dmg" length="3735991" type="application/octet-stream" sparkle:edSignature="zAv7xfTU64irdZns5DVNVyLAN/CsG+hNWHwJGWm5oVSsSIJyyxIH1pLLPh20kF5byrYkt146shIzip6TJjaaAw=="/>
+        </item>
+        <item>
             <title>0.5.9</title>
             <pubDate>Tue, 08 Dec 2026 11:42:16 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -149,25 +165,9 @@ The About window's icon is now animated in glass, as on umete.jp.
             <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="4Q6326rKLGONlgrGeuq/PvFPZaysr23tR4KFhwEWrCq+K/MybqVn0IhMpW8HO7RAo1nkh8iFqfotnl0pj5XCAg==" sparkle:length="410">https://umete.jp/Umete-0.5.1-macOS.ja.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.1/Umete-0.5.1-macOS.dmg" length="4528055" type="application/octet-stream" sparkle:edSignature="V0yHFmJ/paxQOaSHY0KiTT0S7Qd0tCZtF4bRGfDqT0CLfnaiQkc0vlNUXqZJnFh9m2JtsI1/JHeJVvf8Li9JBQ=="/>
         </item>
-        <item>
-            <title>0.5.0</title>
-            <pubDate>Wed, 25 Nov 2026 02:41:48 +0000</pubDate>
-            <link>https://umete.jp/</link>
-            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>40.1</sparkle:version>
-            <sparkle:shortVersionString>0.5.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.0
-
-New app icon.
-]]></description>
-            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="CrlSiJAtGNhdG10/Q9VrEe+dhwljr3wIXlpPLQE3eVjRuM84hCQxFDMGfwOer4WkbR5hQ8M3FFzKKV2IdY3aAw==" sparkle:length="264">https://umete.jp/Umete-0.5.0-macOS.en.md</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="iTFW4d08kgxmBq31tefVvsi2BmPszlcem23Epe242FLXHdYKJESBmndfMSv0xzsruHyKqh/Lk0XHFPmBnqHdDQ==" sparkle:length="284">https://umete.jp/Umete-0.5.0-macOS.ja.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.0/Umete-0.5.0-macOS.dmg" length="4591031" type="application/octet-stream" sparkle:edSignature="MFRZ51550Z64VRKS5gJNr+mRx+pAQO6gFvi5/10Lpw3a4fKs0qgHZTRZwlBZaDh/AyPuSlxdcccoeJCNZy5fAQ=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Y/nzlcu/gkA0ndVcDGzEtkOk9k55Bqkqfw6vGwuRoRTg8TF5zsjgqDk8rofcaZ0mx3MWCbR5j0gbi/dqvLcICA==
-length: 15244
+edSignature: lwV4AXY3jA/IC9Olhi/TQdGjl0mnDTaMD2TQgeM1t93uatjcc4D3VtDvOx6UnveYyQnRNn+W3RqMAPuebFNAAg==
+length: 15389
 -->

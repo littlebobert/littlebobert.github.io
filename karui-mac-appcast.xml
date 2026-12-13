@@ -3,6 +3,19 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.5.0</title>
+            <pubDate>Sun, 13 Dec 2026 19:45:00 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>120</sparkle:version>
+            <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- A Slack post whose iPhone notification begins with its #channel now shows once and opens at the message, instead of also appearing as a copy that only opened Slack.
+- Slack group messages that reach both your Mac and your iPhone now show once, with the link to the message.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.0/Karui-1.5.0-mac.zip" length="16155495" type="application/octet-stream" sparkle:edSignature="em++qswgHSW5dI2dfBSHB2M2U3s76v9JM/C8liaiAtHKfMX9FzmmAFSdjrqabcp6tOFIs89aQa52dUGJ2yMwCA=="/>
+        </item>
+        <item>
             <title>1.4.2</title>
             <pubDate>Fri, 11 Dec 2026 08:39:27 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[When Karui Private Cloud is chosen, Karui double-checks that a notification is what you're expecting before it marks it Important.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.4.1/Karui-1.4.1-mac.zip" length="16157971" type="application/octet-stream" sparkle:edSignature="ywtdx6NtNMEuL8G9bCZGTnpFhfK6xVRh3PRMeqcVMCRF5jDe84OvI+HBlOracpyuJLBdh7r8kYOflUfeCTrOBw=="/>
-        </item>
-        <item>
-            <title>1.4.0</title>
-            <pubDate>Sat, 05 Dec 2026 18:46:30 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>117</sparkle:version>
-            <sparkle:shortVersionString>1.4.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Expecting is now decided only by a cloud: with Karui Private Cloud, an open model in Tinfoil’s hardware enclave reads whether a notification is the one you’re waiting for; with Apple Private Cloud, Apple’s cloud model does, through the Shortcut. Apple’s on-device model, which missed most arrivals in testing, no longer decides it.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.4.0/Karui-1.4.0-mac.zip" length="16154282" type="application/octet-stream" sparkle:edSignature="xkOcoqDyeHtz337h+zLkF5wyGwJ9hRaX39jcgyTkJZmQ2QqP2m5gLnJBwbgJxxADmaHhDeGmh8rEWCvsQYGBAg=="/>
         </item>
     </channel>
 </rss>

@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.5.11</title>
+            <pubDate>Sun, 13 Dec 2026 09:09:21 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>52.1</sparkle:version>
+            <sparkle:shortVersionString>0.5.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.11
+
+Fills gender questions that use Male and Female buttons, billing address fields beside card details, and whole dates of birth in the order the page expects.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="aU8Xd5V7M5xTUi1gnV42JpDHVvyykJ25a5x/PuOkUx5kkVS3H6VoPu63LL7WlkWkNbEqPD745A25jniMmuVCBg==" sparkle:length="408">https://umete.jp/Umete-0.5.11-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="FeufnjgsIl/Z1KF1z3TFdTUHarsAvLkawgH27nA+MDXVBK0wohQI+c38psynvRqtQ6f1WLIbe5Cmt0IuTQR4DA==" sparkle:length="483">https://umete.jp/Umete-0.5.11-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.11/Umete-0.5.11-macOS.dmg" length="3731383" type="application/octet-stream" sparkle:edSignature="2Em9mLbW7oC98gTsFTPfOjK6IywMC42cIQY8XEc/CDK4dcZI6AuVMuVyW2a5PgfSRaHMWNw/wX65bY9iFFupDg=="/>
+        </item>
+        <item>
             <title>0.5.10</title>
             <pubDate>Sat, 12 Dec 2026 12:14:52 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -149,25 +165,9 @@ Umete fills more forms correctly. It reads field names on older checkout pages, 
             <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="axvxg03dnR9cRzfdfubjTF8iHcyBaHDhRCOVbDBZoWG8sybod5o+yn0FBOT1vdyMbacphGEhRgslaiDScSxhDw==" sparkle:length="598">https://umete.jp/Umete-0.5.2-macOS.ja.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.2/Umete-0.5.2-macOS.dmg" length="4532151" type="application/octet-stream" sparkle:edSignature="OW+mjZ3G8bl+HbFHlDAAbdL20RSVcootXnNOWyItR4Z3HiQt65ic6FBt/udDPjDniglI8a4MV4MO/VA6BSTyAg=="/>
         </item>
-        <item>
-            <title>0.5.1</title>
-            <pubDate>Wed, 25 Nov 2026 03:10:53 +0000</pubDate>
-            <link>https://umete.jp/</link>
-            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>41.1</sparkle:version>
-            <sparkle:shortVersionString>0.5.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.1
-
-The About window's icon is now animated in glass, as on umete.jp.
-]]></description>
-            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="Y1/0e1DRjVc7DjcXm0UVz/ZEWD6Nodq5+LbiBswUL49arCBsC0vjBPZM8zY0e4FzZP9Vq73BUr4cqb74vXTBCw==" sparkle:length="316">https://umete.jp/Umete-0.5.1-macOS.en.md</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="4Q6326rKLGONlgrGeuq/PvFPZaysr23tR4KFhwEWrCq+K/MybqVn0IhMpW8HO7RAo1nkh8iFqfotnl0pj5XCAg==" sparkle:length="410">https://umete.jp/Umete-0.5.1-macOS.ja.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.1/Umete-0.5.1-macOS.dmg" length="4528055" type="application/octet-stream" sparkle:edSignature="V0yHFmJ/paxQOaSHY0KiTT0S7Qd0tCZtF4bRGfDqT0CLfnaiQkc0vlNUXqZJnFh9m2JtsI1/JHeJVvf8Li9JBQ=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: lwV4AXY3jA/IC9Olhi/TQdGjl0mnDTaMD2TQgeM1t93uatjcc4D3VtDvOx6UnveYyQnRNn+W3RqMAPuebFNAAg==
-length: 15389
+edSignature: Vq+LlWcs5lH27izQWmUm3CODUZQgl1LFY71Pyj1avYoCJaOT8D1eSpU1alT80Lov6+rPjzct4oZYNvMVXPnJAw==
+length: 15487
 -->

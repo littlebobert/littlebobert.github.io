@@ -1,8 +1,33 @@
 window.X_POSTS_SNAPSHOT = {
-  "updatedAt": "2026-12-14T05:43:22.038Z",
+  "updatedAt": "2026-12-15T12:03:28.405Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
+    {
+      "id": "2132798048422314264",
+      "text": "日光でこの猿を見ました https://t.co/hOkSRUrt3P",
+      "createdAt": "2026-12-15T11:20:54.000Z",
+      "url": "https://x.com/_bobertdowney/status/2132798048422314264",
+      "urls": [
+        {
+          "url": "https://t.co/hOkSRUrt3P",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2132798048422314264/video/1",
+          "displayUrl": "pic.x.com/hOkSRUrt3P",
+          "start": 12,
+          "end": 35
+        }
+      ],
+      "avatar": "assets/generated/x/mine-avatar.webp",
+      "authorName": "Justin Garcia",
+      "username": "_bobertdowney",
+      "media": [
+        {
+          "alt": "",
+          "type": "video",
+          "image": "assets/generated/x/mine-post-2132798048422314264-0.webp"
+        }
+      ]
+    },
     {
       "id": "2129567325984903189",
       "text": "It’s Time to Build https://t.co/2mIIb0SDtQ",
@@ -396,57 +421,6 @@ window.X_POSTS_SNAPSHOT = {
           "alt": "",
           "type": "photo",
           "image": "assets/generated/x/mine-post-2124783571122655433-0.webp"
-        }
-      ]
-    },
-    {
-      "id": "2123321154211594558",
-      "text": "name a better crossover, I’ll wait https://t.co/OMUDpuSJ7Z",
-      "createdAt": "2026-11-19T07:43:07.000Z",
-      "url": "https://x.com/_bobertdowney/status/2123321154211594558",
-      "urls": [
-        {
-          "url": "https://t.co/OMUDpuSJ7Z",
-          "expandedUrl": "https://twitter.com/salesforce/status/2122798862641291665",
-          "displayUrl": "x.com/salesforce/sta…",
-          "start": 35,
-          "end": 58
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": []
-    },
-    {
-      "id": "2122950203103957000",
-      "text": "Karui 1.0 is out. it hides unwanted notifications privately with Apple Intelligence and lets you see messages people unsend. big thank you to everyone who’s tried it so far. https://t.co/XvhuIJPcHX https://t.co/syc7fnCDQx",
-      "createdAt": "2026-11-18T07:09:05.000Z",
-      "url": "https://x.com/_bobertdowney/status/2122950203103957000",
-      "urls": [
-        {
-          "url": "https://t.co/XvhuIJPcHX",
-          "expandedUrl": "https://karui.jp",
-          "displayUrl": "karui.jp",
-          "start": 174,
-          "end": 197
-        },
-        {
-          "url": "https://t.co/syc7fnCDQx",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2122950203103957000/photo/1",
-          "displayUrl": "pic.x.com/syc7fnCDQx",
-          "start": 198,
-          "end": 221
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": [
-        {
-          "alt": "",
-          "type": "photo",
-          "image": "assets/generated/x/mine-post-2122950203103957000-0.webp"
         }
       ]
     }

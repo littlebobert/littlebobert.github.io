@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.5.13</title>
+            <pubDate>Tue, 15 Dec 2026 04:39:58 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>54.1</sparkle:version>
+            <sparkle:shortVersionString>0.5.13</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.13
+
+On the Mac, AI Provider settings now explain how to get a higher daily limit for free AI matching: install Umete on your iPhone or iPad and turn on Sync with iCloud there. Once that's set up, the settings show that your Mac shares the higher limit.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="K4y4Y2zjaPUqI4YmzGkuz9lskwH1KmQ6UqGPmiQbD8cIXzrx+tGOOcrEYN9U/M6Rpl6Pt4IC5XOrZk6wNqS5Dg==" sparkle:length="500">https://umete.jp/Umete-0.5.13-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="qSHGjmvN8H5w/h7fvw5LuRVbgK/rojOJLVAnQXLhwE5pmgAhfHi03ZRIhuE/6SHGz7WkyQuzb59k8ZPZYHHXBg==" sparkle:length="623">https://umete.jp/Umete-0.5.13-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.13/Umete-0.5.13-macOS.dmg" length="3748791" type="application/octet-stream" sparkle:edSignature="GJEYzE2jhwplD1ikkhvUjF69ZVlKTQy/yreY52msOx9Q2Y/EUwt8zZJqfWKxuFyAL1m3nLZ2KQDhihNK5jzRCw=="/>
+        </item>
+        <item>
             <title>0.5.12</title>
             <pubDate>Sun, 13 Dec 2026 23:00:47 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -149,25 +165,9 @@ Umete fills more state, country, email, and company fields: a state chosen from 
             <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="q9/k/Hj2osuqqDiRKqPz2Ao7BSANpZcZJtXGQ66PSh7l95Jxfk17v0kxEi6XStoecFaQkmmi97yUy74kdaywDQ==" sparkle:length="564">https://umete.jp/Umete-0.5.4-macOS.ja.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.4/Umete-0.5.4-macOS.dmg" length="4540855" type="application/octet-stream" sparkle:edSignature="1qXjxEX5oZfNymtmMNmiPE8KuyOpKf166WK+tad8viP3027sv8VQ/F9MwyLFbYFV/zI11vEsU00YK71pCTBcCw=="/>
         </item>
-        <item>
-            <title>0.5.3</title>
-            <pubDate>Wed, 25 Nov 2026 10:22:49 +0000</pubDate>
-            <link>https://umete.jp/</link>
-            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>43.1</sparkle:version>
-            <sparkle:shortVersionString>0.5.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.3
-
-Umete reads more field names on older forms, like labels in the row above a field and names shown inside an empty box, and no longer asks the AI about ZIP+4 boxes or fields it just filled.
-]]></description>
-            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="81G5K96mgyXuftzEG5IusOdhU6zj15GlXObraoi6mKhHD/tefIQCvrBPsIbuthMn1L+Bk2WIyHVxzzQ1F0gOAw==" sparkle:length="439">https://umete.jp/Umete-0.5.3-macOS.en.md</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="nRF4wx3bWX5FvaEl4BwhMm7ciCS3+iynw6cJGy+98wr/eVV6nLcnp4h2oN5IWOzTs8r2uBet4Y5wyQlLHqf9DA==" sparkle:length="558">https://umete.jp/Umete-0.5.3-macOS.ja.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.3/Umete-0.5.3-macOS.dmg" length="4518839" type="application/octet-stream" sparkle:edSignature="addTsNUuymzaS9j5+iFRULd0gzHCdQiRzMkj/NWI07KVPnQwmBSCePZVIV2LSm69afx8XGDqlr0raLPYnsWEAw=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: nDzJzDxUbDkuT1NvMMdPNhN5iHoNPH9UQ7pQkvNWgWyIXkSLhEsyuqfPTOrMhGwFz9r2/iCQGUfdm/f+A8g+DA==
-length: 15596
+edSignature: EAlKiHzs++ws1Mwp7M31jyFyOZHGvwcOIDlx2nvSF0J6gatdFBn969yeNcw77Dy67FL0IJkfvIAOjx2jv0AACg==
+length: 15663
 -->

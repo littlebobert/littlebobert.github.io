@@ -53,7 +53,7 @@ const background = Buffer.from(`
   <text x="82" y="${iconTop + iconSize + 78}" font-family="Verdana" font-size="21" fill="${navy}">categorizes your notifications.</text>
   <text x="80" y="${iconTop + iconSize + 150}" font-family="Verdana" font-weight="bold" font-size="40" fill="${navy}">30% fewer mistakes</text>
   <text x="82" y="${iconTop + iconSize + 212}" font-family="Verdana" font-size="20" fill="${muted}">Optional. Off by default.</text>
-  <text x="82" y="${iconTop + iconSize + 240}" font-family="Verdana" font-size="20" fill="${muted}">Free for now, up to 300 a day.</text>
+  <text x="82" y="${iconTop + iconSize + 240}" font-family="Verdana" font-size="20" fill="${muted}">Free for now, up to 500 a day.</text>
 </svg>
 `);
 

@@ -1,8 +1,93 @@
 window.X_POSTS_SNAPSHOT = {
-  "updatedAt": "2026-12-16T22:39:47.799Z",
+  "updatedAt": "2026-12-17T19:47:09.193Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
+    {
+      "id": "2133358288280678581",
+      "text": "母を兵庫県に連れて行きました。私たちはジョン・レノンが描いた絵を見ました https://t.co/CQrkBOsAZ2",
+      "createdAt": "2026-12-17T00:27:06.000Z",
+      "url": "https://x.com/_bobertdowney/status/2133358288280678581",
+      "urls": [
+        {
+          "url": "https://t.co/CQrkBOsAZ2",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2133358288280678581/photo/1",
+          "displayUrl": "pic.x.com/CQrkBOsAZ2",
+          "start": 37,
+          "end": 60
+        },
+        {
+          "url": "https://t.co/CQrkBOsAZ2",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2133358288280678581/photo/2",
+          "displayUrl": "pic.x.com/CQrkBOsAZ2",
+          "start": 37,
+          "end": 60
+        },
+        {
+          "url": "https://t.co/CQrkBOsAZ2",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2133358288280678581/photo/3",
+          "displayUrl": "pic.x.com/CQrkBOsAZ2",
+          "start": 37,
+          "end": 60
+        },
+        {
+          "url": "https://t.co/CQrkBOsAZ2",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2133358288280678581/photo/4",
+          "displayUrl": "pic.x.com/CQrkBOsAZ2",
+          "start": 37,
+          "end": 60
+        },
+        {
+          "url": "https://t.co/CQrkBOsAZ2",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2133358288280678581/photo/5",
+          "displayUrl": "pic.x.com/CQrkBOsAZ2",
+          "start": 37,
+          "end": 60
+        },
+        {
+          "url": "https://t.co/CQrkBOsAZ2",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2133358288280678581/photo/6",
+          "displayUrl": "pic.x.com/CQrkBOsAZ2",
+          "start": 37,
+          "end": 60
+        }
+      ],
+      "avatar": "assets/generated/x/mine-avatar.webp",
+      "authorName": "Justin Garcia",
+      "username": "_bobertdowney",
+      "media": [
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2133358288280678581-0.webp"
+        },
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2133358288280678581-1.webp"
+        },
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2133358288280678581-2.webp"
+        },
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2133358288280678581-3.webp"
+        },
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2133358288280678581-4.webp"
+        },
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2133358288280678581-5.webp"
+        }
+      ]
+    },
     {
       "id": "2132955135190175980",
       "text": "日本で働き始めてから、日の出とともに目が覚めるようになった https://t.co/aLqEntXPDg",

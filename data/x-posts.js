@@ -1,8 +1,33 @@
 window.X_POSTS_SNAPSHOT = {
-  "updatedAt": "2026-12-17T19:47:09.193Z",
+  "updatedAt": "2026-12-18T19:49:32.313Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
+    {
+      "id": "2133854549060575598",
+      "text": "時代が変わりました😰 https://t.co/uNqiInw2mP",
+      "createdAt": "2026-12-18T09:19:04.000Z",
+      "url": "https://x.com/_bobertdowney/status/2133854549060575598",
+      "urls": [
+        {
+          "url": "https://t.co/uNqiInw2mP",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2133854549060575598/photo/1",
+          "displayUrl": "pic.x.com/uNqiInw2mP",
+          "start": 11,
+          "end": 34
+        }
+      ],
+      "avatar": "assets/generated/x/mine-avatar.webp",
+      "authorName": "Justin Garcia",
+      "username": "_bobertdowney",
+      "media": [
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2133854549060575598-0.webp"
+        }
+      ]
+    },
     {
       "id": "2133358288280678581",
       "text": "母を兵庫県に連れて行きました。私たちはジョン・レノンが描いた絵を見ました https://t.co/CQrkBOsAZ2",
@@ -498,38 +523,6 @@ window.X_POSTS_SNAPSHOT = {
           "alt": "",
           "type": "photo",
           "image": "assets/generated/x/mine-post-2126146377159971234-0.webp"
-        }
-      ]
-    },
-    {
-      "id": "2125567970823049367",
-      "text": "Umete autofills web forms. In my benchmark of real web forms from Walmart, Home Depot and more about 86% of all fields get filled and 99.2% are filled correctly in Umete 0.5.5. It’s free, private, with no sign-up. https://t.co/aNKnr7L2be https://t.co/OE2K73VILQ",
-      "createdAt": "2026-11-25T12:31:10.000Z",
-      "url": "https://x.com/_bobertdowney/status/2125567970823049367",
-      "urls": [
-        {
-          "url": "https://t.co/aNKnr7L2be",
-          "expandedUrl": "https://umete.jp",
-          "displayUrl": "umete.jp",
-          "start": 214,
-          "end": 237
-        },
-        {
-          "url": "https://t.co/OE2K73VILQ",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2125567970823049367/photo/1",
-          "displayUrl": "pic.x.com/OE2K73VILQ",
-          "start": 238,
-          "end": 261
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": [
-        {
-          "alt": "",
-          "type": "photo",
-          "image": "assets/generated/x/mine-post-2125567970823049367-0.webp"
         }
       ]
     }

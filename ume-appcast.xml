@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.5.15</title>
+            <pubDate>Fri, 18 Dec 2026 08:48:30 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>56.1</sparkle:version>
+            <sparkle:shortVersionString>0.5.15</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.15
+
+“Remember my answers” now recognizes an email address or phone number typed into a field with no useful label and saves it under that name, so it can fill other forms.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="G8GJGCO/OPeAOTmrou1d1Z7gDpHrXysxfA/zKVUStzdCCxNYNhkly5fyjsk9vO0m2dVLZZH1wxbl2WTzKPcFDw==" sparkle:length="423">https://umete.jp/Umete-0.5.15-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="PNklZqAoQPmLx3pHm3631Jmo+Z40vgm3ghS6nsH+xAuUbp78HA6Bs26y1AYmgViSZI13NPQY/F9OP+2/ovnlBw==" sparkle:length="525">https://umete.jp/Umete-0.5.15-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.15/Umete-0.5.15-macOS.dmg" length="3765175" type="application/octet-stream" sparkle:edSignature="YlYVzrpGmvQDf53gEI2/WOxyY7IlPwougOyZAkuOauVwFr6W0WPLbVkzwXnZfsicgFlNLKS2ETYsfU8CcKZ7Ag=="/>
+        </item>
+        <item>
             <title>0.5.14</title>
             <pubDate>Fri, 18 Dec 2026 08:25:52 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -149,25 +165,9 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
             <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="96L3yn2F5H8xgRUkAVccGOwgeg8K1ndnihkq77p9ssAJ0iwczYYBw93jls03bS/FLNH7IazYVFK4EJ8OHzSWBA==" sparkle:length="554">https://umete.jp/Umete-0.5.6-macOS.ja.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.6/Umete-0.5.6-macOS.dmg" length="4093879" type="application/octet-stream" sparkle:edSignature="8dzsKQNn9V3oKd/NOJY9aafRo+ACURby/b67XyLNXgMcxC44k+xQiBQ1gzgq6KfE4CbI5U0gtVxma+bE4Z0VAg=="/>
         </item>
-        <item>
-            <title>0.5.5</title>
-            <pubDate>Wed, 25 Nov 2026 12:07:35 +0000</pubDate>
-            <link>https://umete.jp/</link>
-            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>45.1</sparkle:version>
-            <sparkle:shortVersionString>0.5.5</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.5
-
-The launch screen on iPhone and iPad, and Settings, now show the new glass icon.
-]]></description>
-            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="/WuhYvLXwRx+oMMhd7RPGd/4fAdIl6wqMhINgVT4t48Huu29WWyvF0cwhsgttdTeuEUG3wLJMd7BvYJkHVs9AA==" sparkle:length="331">https://umete.jp/Umete-0.5.5-macOS.en.md</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="yUqtLDdIWoEOQjUkoG7Sf5KjyzYSby5rRHct5gaIYoi8oo+e8nPn2djsJZmegOkEIof48KU8O7wrFizizUyKDw==" sparkle:length="381">https://umete.jp/Umete-0.5.5-macOS.ja.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.5/Umete-0.5.5-macOS.dmg" length="4038583" type="application/octet-stream" sparkle:edSignature="agR1QrZ8CNqa8cjlLlWpLyYdqUqJ6BkgZfEygDF5N69il+od5u/FuyH+vq9HqTj5A9fR2tKzoAAM2u8RcIIjBg=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: niUe96iW9tl1M3V7cTHrNxTEC1hqUilXLtRPCskWzd4NyTxJIfOZVrA0iNqksCaK8MztLXlGWXF8ymz2vOhOAA==
-length: 15779
+edSignature: VxXGJThOUARxyI0W4hfD+Ea/OkToQ9w6kmI8p8ue9T/Q0PiL9hIDQQVTbE0Fp9/Ur6hMV+5PWA2nQabTb9VoAA==
+length: 15877
 -->

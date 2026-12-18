@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.5.14</title>
+            <pubDate>Fri, 18 Dec 2026 08:25:52 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>55.1</sparkle:version>
+            <sparkle:shortVersionString>0.5.14</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.14
+
+With AI matching on, Fill recognizes more address fields, such as city and postal code boxes with unusual names. “Remember my answers” now skips search boxes and empty fields, and you can undo it right away. Fixes phone numbers saved in one piece, like +818012345678, losing their first digits.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="QbtY1QLV94EpUq3LUf5zRyd8PrYxknc5XA0zzcseo4kVAfgWlxO4Oxbu+7uc/OnGVWavw8WVV2cqwUAt41kBDg==" sparkle:length="550">https://umete.jp/Umete-0.5.14-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="i3AbA9TcU3wFRwPmm8gmex0JKofPby4mDrR0DZoI9iMIenUJsKqTVln1sCctuPJd+6BaUmwuT8iQW+Y3NTsBAg==" sparkle:length="693">https://umete.jp/Umete-0.5.14-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.14/Umete-0.5.14-macOS.dmg" length="3751863" type="application/octet-stream" sparkle:edSignature="Ew5jaQhQGoAHg0kRvPtKflKVxpK8wKzHSUhCddXwGGskdMW5V8+LufbX9NoPp1zLHruci4AC9fzMbR+FkUtADg=="/>
+        </item>
+        <item>
             <title>0.5.13</title>
             <pubDate>Tue, 15 Dec 2026 04:39:58 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -149,25 +165,9 @@ The launch screen on iPhone and iPad, and Settings, now show the new glass icon.
             <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="yUqtLDdIWoEOQjUkoG7Sf5KjyzYSby5rRHct5gaIYoi8oo+e8nPn2djsJZmegOkEIof48KU8O7wrFizizUyKDw==" sparkle:length="381">https://umete.jp/Umete-0.5.5-macOS.ja.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.5/Umete-0.5.5-macOS.dmg" length="4038583" type="application/octet-stream" sparkle:edSignature="agR1QrZ8CNqa8cjlLlWpLyYdqUqJ6BkgZfEygDF5N69il+od5u/FuyH+vq9HqTj5A9fR2tKzoAAM2u8RcIIjBg=="/>
         </item>
-        <item>
-            <title>0.5.4</title>
-            <pubDate>Wed, 25 Nov 2026 11:32:53 +0000</pubDate>
-            <link>https://umete.jp/</link>
-            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>44.1</sparkle:version>
-            <sparkle:shortVersionString>0.5.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Umete 0.5.4
-
-Umete fills more state, country, email, and company fields: a state chosen from a menu now fills a State text box, labels next to hidden fields are read, and Company Name gets your company.
-]]></description>
-            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="KKf4YYBSSZlySrW/9HwxGe+3eDwjac5oM5hvKbGHUAMg00+91eeHJOs4Zi7u4LkmwKeuycPmjNC+bX4Pm8wxDA==" sparkle:length="440">https://umete.jp/Umete-0.5.4-macOS.en.md</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="q9/k/Hj2osuqqDiRKqPz2Ao7BSANpZcZJtXGQ66PSh7l95Jxfk17v0kxEi6XStoecFaQkmmi97yUy74kdaywDQ==" sparkle:length="564">https://umete.jp/Umete-0.5.4-macOS.ja.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.5.4/Umete-0.5.4-macOS.dmg" length="4540855" type="application/octet-stream" sparkle:edSignature="1qXjxEX5oZfNymtmMNmiPE8KuyOpKf166WK+tad8viP3027sv8VQ/F9MwyLFbYFV/zI11vEsU00YK71pCTBcCw=="/>
-        </item>
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: EAlKiHzs++ws1Mwp7M31jyFyOZHGvwcOIDlx2nvSF0J6gatdFBn969yeNcw77Dy67FL0IJkfvIAOjx2jv0AACg==
-length: 15663
+edSignature: niUe96iW9tl1M3V7cTHrNxTEC1hqUilXLtRPCskWzd4NyTxJIfOZVrA0iNqksCaK8MztLXlGWXF8ymz2vOhOAA==
+length: 15779
 -->

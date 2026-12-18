@@ -1,6 +1,7 @@
 // Rebuilds assets/about-social.png (the onemorething.tokyo link preview) with
-// the About desktop icon drawn larger. The photo and the "About" label are
-// lifted from the original screenshot-based image, kept in the scratch copy at
+// the About desktop icon drawn larger. The photo is the home page headshot,
+// assets/img-color.jpg, in black and white. The "About" label is lifted from
+// the original screenshot-based image, kept in the scratch copy at
 // assets/about-social-source.png, and scaled up; the icon frame, shadow and
 // checkerboard are redrawn at the new scale.
 import path from 'node:path';
@@ -9,6 +10,7 @@ import sharp from 'sharp';
 
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourcePath = path.join(rootDirectory, 'assets', 'about-social-source.png');
+const headshotPath = path.join(rootDirectory, 'assets', 'img-color.jpg');
 const outputPath = path.join(rootDirectory, 'assets', 'about-social.png');
 
 const width = 1200;
@@ -53,9 +55,10 @@ for (let y = 0; y < height; y += 1) {
   }
 }
 
-const photo = await sharp(sourcePath)
-  .extract({ left: source.photo.left, top: source.photo.top, width: source.photo.size, height: source.photo.size })
-  .resize(photoSize, photoSize, { kernel: 'lanczos3' })
+const photo = await sharp(headshotPath)
+  .resize(photoSize, photoSize, { fit: 'cover', kernel: 'lanczos3' })
+  .greyscale()
+  .linear(1.15, -12) // a little more contrast, to sit with the black frame
   .png()
   .toBuffer();
 

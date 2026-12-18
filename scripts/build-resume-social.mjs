@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -33,9 +32,6 @@ const headshotSize = wide ? height - 2 * edgePadding : Math.round(400 * contentS
 const headshotGap = Math.round((wide ? 64 : 48) * scale);
 const headshotCornerRadius = Math.round(headshotSize * 0.16);
 const headshotBorderWidth = wide ? 8 : Math.round(8 * contentScale);
-// The source photo is cropped tight around the face, so zoom out by mirroring
-// its left and right edges outward before cropping to a square.
-const headshotZoomOut = 1.15;
 const contentTop = edgePadding;
 const contentRight = width - edgePadding;
 const contentBottom = height - edgePadding;
@@ -148,13 +144,7 @@ const roundedCornerMask = Buffer.from(`
   <rect width="${headshotSize}" height="${headshotSize}" rx="${headshotCornerRadius}" fill="#ffffff"/>
 </svg>
 `);
-const headshotSource = await readFile(headshotPath);
-const { width: headshotSourceWidth } = await sharp(headshotSource).metadata();
-const headshotSidePadding = Math.round((headshotSourceWidth * (headshotZoomOut - 1)) / 2);
-const zoomedOutHeadshot = await sharp(headshotSource)
-  .extend({ left: headshotSidePadding, right: headshotSidePadding, extendWith: 'mirror' })
-  .toBuffer();
-const headshot = await sharp(zoomedOutHeadshot)
+const headshot = await sharp(headshotPath)
   .resize(headshotSize, headshotSize, { fit: 'cover', position: 'top' })
   .composite([{ input: roundedCornerMask, blend: 'dest-in' }])
   .png()

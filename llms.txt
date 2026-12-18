@@ -15,7 +15,7 @@
 - [Karui](https://karui.jp/): Silence spam notifications and reveal unsent messages on iPhone, privately with Apple Intelligence.
 - [Kaketa](https://kaketa.jp/): Practice handwritten Japanese words with kanji on iPhone and iPad, with an on-device stroke check.
 - [Umete](https://umete.jp/): Private autofill for forms.
-- [Yubi](https://onemorething.tokyo/yubi.html): Translate on-screen content and Japanese text input.
+- [Yubi](https://onemorething.tokyo/yubi.html): Translate what's on your iPhone's screen and what you type, free and private with Yubi Private Cloud.
 
 ## Identity
 

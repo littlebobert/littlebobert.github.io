@@ -3,6 +3,19 @@
     <channel>
         <title>Sasu</title>
         <item>
+            <title>0.4.1</title>
+            <pubDate>Fri, 18 Dec 2026 16:26:19 +0900</pubDate>
+            <link>https://sasu.jp</link>
+            <sparkle:version>54</sparkle:version>
+            <sparkle:shortVersionString>0.4.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[You can now set a hotkey by clicking it in Settings and pressing the new key combination, and any key can be used.
+Sasu now tells you when a hotkey is already used by another Sasu action instead of saving the conflict.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.4.1/Sasu-0.4.1-mac.zip" length="4572851" type="application/octet-stream" sparkle:edSignature="uZRlnMRW/ch6XXwc58OubmZCl1/9l7De7UNPEht42F9JJvN/fgmES7C8aVNfBmziqNQ+lSacFLFcxYMSnzfmBA=="/>
+        </item>
+        <item>
             <title>0.4.0</title>
             <pubDate>Fri, 18 Dec 2026 09:53:17 +0900</pubDate>
             <link>https://sasu.jp</link>
@@ -25,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[Sasu now asks GPT-6 models for lighter reasoning on translations and furigana, so they should arrive faster.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.3.4/Sasu-0.3.4-mac.zip" length="4560646" type="application/octet-stream" sparkle:edSignature="41dFBZhiYP6NR76o/vhmXnEgoBvoHD5JwjMR4QQjijbFbq+1IOfomv/bQL4vY7amFyYJHOCsMrbXyDSmG0C5Ag=="/>
-        </item>
-        <item>
-            <title>0.3.3</title>
-            <pubDate>Wed, 25 Nov 2026 18:46:31 +0900</pubDate>
-            <link>https://sasu.jp</link>
-            <sparkle:version>51</sparkle:version>
-            <sparkle:shortVersionString>0.3.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[Sasu has a new app icon: a glass hand pointing the way.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.3.3/Sasu-0.3.3-mac.zip" length="4548790" type="application/octet-stream" sparkle:edSignature="EGzl02mw/fxrbMBEhEq5cVy9WRRy+TAvr+u0P6OmPkwaU3HAF481lVNARUBFgEys+/3Kl4gVrf598MiiqtAjBA=="/>
         </item>
     </channel>
 </rss>

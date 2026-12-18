@@ -41,6 +41,9 @@ const assetFiles = [
   'karui-icon.png',
   'karui-icon-sketch.jpg',
   'karui-icon-sketch.mp4',
+  // The landing page's stop-motion bell, where the other pages have the sketch.
+  'karui-icon-bell.jpg',
+  'karui-icon-bell.mp4',
   // The lightning talk's What is Karui slide.
   'karui-app-icon.png',
   'karui-qr.png',

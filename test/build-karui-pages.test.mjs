@@ -104,7 +104,7 @@ test('builds the changelog page and links to it from every page', async () => {
   assert.strictEqual(pages[0].match(/class="karui-demo-shot/g).length, 4);
   assert.strictEqual(pages[0].match(/<p class="karui-demo-caption/g).length, 4);
   assert.strictEqual(pages[0].match(/<video/g).length, 2);
-  assert.match(pages[0], /<span class="karui-icon-shape"><img src="\/assets\/karui-icon-sketch\.jpg\?v=\d+"[^>]*><video src="\/assets\/karui-icon-sketch\.mp4\?v=\d+" muted loop playsinline/);
+  assert.match(pages[0], /<span class="karui-icon-shape"><img src="\/assets\/karui-icon-bell\.jpg\?v=\d+"[^>]*><video src="\/assets\/karui-icon-bell\.mp4\?v=\d+" muted loop playsinline/);
   assert.match(pages[0], /<video class="karui-demo-clip" src="\/assets\/karui-demo-en-sort\.mp4\?v=\d+" data-src-en="\/assets\/karui-demo-en-sort\.mp4\?v=\d+" data-src-ja="\/assets\/karui-demo-ja-sort\.mp4\?v=\d+"[^>]* muted loop playsinline/);
   assert.doesNotMatch(pages[0], /karui-shot-|shot-viewer/);
   assert.match(pages[0], /data-src-ko="\/assets\/karui-demo-ko-1\.jpg\?v=\d+"/);

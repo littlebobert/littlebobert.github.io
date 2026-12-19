@@ -3,8 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-// A card for sharing Karui Private Cloud: Karui's icon, the name, what it does, the
-// one number worth quoting, the 通知をかるく seal, and the History screen. In the family of karui-social.png
+// A card for sharing Karui Private Cloud, laid out as KN010's is: Karui's icon beside
+// the name Karui, Karui Private Cloud as the title, what it does, the one number worth
+// quoting, a caption, the 通知をかるく seal, and the History screen. In the family of karui-social.png
 // (build-karui-social.mjs), for a post about Karui Private Cloud, not the site's default.
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const iconPath = path.join(rootDirectory, 'assets', 'karui-bell-icon.png');
@@ -15,7 +16,7 @@ const width = 1200;
 const height = 630;
 const iconSize = 88;
 const iconCornerRadius = 20;
-const iconTop = 132;
+const iconTop = 92;
 const screenWidth = 440;
 const screenTop = 70;
 const sealHeight = 300;
@@ -45,15 +46,17 @@ const croppedScreen = await sharp(screen)
 // and only the ink shows.
 const seal = await sharp(await readFile(sealPath)).resize({ height: sealHeight }).png().toBuffer();
 
+const textTop = iconTop + iconSize;
 const background = Buffer.from(`
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${width}" height="${height}" fill="#ffffff"/>
-  <text x="${80 + iconSize + 24}" y="${iconTop + 58}" font-family="Verdana" font-weight="bold" font-size="38" fill="${ink}">Karui Private Cloud</text>
-  <text x="82" y="${iconTop + iconSize + 50}" font-family="Verdana" font-size="21" fill="${navy}">An open model in a verified enclave</text>
-  <text x="82" y="${iconTop + iconSize + 78}" font-family="Verdana" font-size="21" fill="${navy}">categorizes your notifications.</text>
-  <text x="80" y="${iconTop + iconSize + 150}" font-family="Verdana" font-weight="bold" font-size="40" fill="${navy}">30% fewer mistakes</text>
-  <text x="82" y="${iconTop + iconSize + 212}" font-family="Verdana" font-size="20" fill="${muted}">Optional. Off by default.</text>
-  <text x="82" y="${iconTop + iconSize + 240}" font-family="Verdana" font-size="20" fill="${muted}">Free for now, up to 500 a day.</text>
+  <text x="${80 + iconSize + 24}" y="${iconTop + 60}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Karui</text>
+  <text x="80" y="${textTop + 90}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Karui Private</text>
+  <text x="80" y="${textTop + 150}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Cloud</text>
+  <text x="82" y="${textTop + 202}" font-family="Verdana" font-size="22" fill="${navy}">An open model in a verified enclave</text>
+  <text x="82" y="${textTop + 234}" font-family="Verdana" font-size="22" fill="${navy}">categorizes your notifications.</text>
+  <text x="82" y="${textTop + 280}" font-family="Verdana" font-weight="bold" font-size="26" fill="${navy}">30% fewer mistakes</text>
+  <text x="82" y="${textTop + 340}" font-family="Verdana" font-size="18" fill="${muted}">Optional. Free for now, up to 500 a day.</text>
 </svg>
 `);
 

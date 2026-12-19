@@ -3,8 +3,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
-// The card: icon, name, pitch, the 通知をかるく seal and the History
-// screen, since X no longer shows a link's title under the image.
+// The card, laid out as KN010's is (build-karui-kn010-social.mjs): the icon beside the
+// name, the site's headline as the title, one line under it, the
+// 通知をかるく seal and the History screen, since X no longer shows a link's title
+// under the image.
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The app's icon, the ink-printed bell; the pages' own karui-icon.png stays the flat one.
 const iconPath = path.join(rootDirectory, 'assets', 'karui-bell-icon.png');
@@ -13,8 +15,9 @@ const sealPath = path.join(rootDirectory, 'assets', 'karui-seal-tagline-large.pn
 const outputPath = path.join(rootDirectory, 'assets', 'karui-social.png');
 const width = 1200;
 const height = 630;
-const iconSize = 112;
-const iconCornerRadius = 26;
+const iconSize = 88;
+const iconCornerRadius = 20;
+const iconTop = 92;
 const screenWidth = 440;
 const screenTop = 70;
 const sealHeight = 300;
@@ -40,19 +43,24 @@ const croppedScreen = await sharp(screen)
 // Multiplied so the seal's white paper drops out and only the ink shows.
 const seal = await sharp(await readFile(sealPath)).resize({ height: sealHeight }).png().toBuffer();
 
+const ink = '#0E1530';
+const navy = '#1B2A5C';
+const textTop = iconTop + iconSize;
+// The headline keeps to the left of the seal: three lines at 38.
 const background = Buffer.from(`
 <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${width}" height="${height}" fill="#ffffff"/>
-  <text x="80" y="318" font-family="Verdana" font-weight="bold" font-size="92" fill="#0E1530">Karui</text>
-  <text x="82" y="388" font-family="Verdana" font-size="34" fill="#1B2A5C">Spam filter for iPhone</text>
-  <text x="82" y="433" font-family="Verdana" font-size="34" fill="#1B2A5C">notifications.</text>
-  <text x="82" y="526" font-family="Verdana" font-size="24" fill="#5A6380">Privately with Apple Intelligence.</text>
+  <text x="${80 + iconSize + 24}" y="${iconTop + 60}" font-family="Verdana" font-weight="bold" font-size="50" fill="${ink}">Karui</text>
+  <text x="80" y="${textTop + 88}" font-family="Verdana" font-weight="bold" font-size="38" fill="${ink}">See unsent messages.</text>
+  <text x="80" y="${textTop + 138}" font-family="Verdana" font-weight="bold" font-size="38" fill="${ink}">Silence unimportant</text>
+  <text x="80" y="${textTop + 188}" font-family="Verdana" font-weight="bold" font-size="38" fill="${ink}">notifications.</text>
+  <text x="82" y="${textTop + 244}" font-family="Verdana" font-size="22" fill="${navy}">Free, private, and no sign-up.</text>
 </svg>
 `);
 
 await sharp(background)
   .composite([
-    { input: icon, left: 80, top: 96 },
+    { input: icon, left: 80, top: iconTop },
     { input: croppedScreen, left: width - screenWidth - 50, top: screenTop },
     { input: seal, left: 580, top: 200, blend: 'multiply' },
   ])

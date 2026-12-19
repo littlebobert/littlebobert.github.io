@@ -39,9 +39,10 @@ const assetFiles = [
   'karui-glass-icon.png',
   'karui-developer.jpg',
   'karui-icon.png',
+  // The pencil sketch no page shows any more, kept for copies of the pages still in caches.
   'karui-icon-sketch.jpg',
   'karui-icon-sketch.mp4',
-  // The landing page's stop-motion bell, where the other pages have the sketch.
+  // The stop-motion bell at the top of every page.
   'karui-icon-bell.jpg',
   'karui-icon-bell.mp4',
   // The lightning talk's What is Karui slide.

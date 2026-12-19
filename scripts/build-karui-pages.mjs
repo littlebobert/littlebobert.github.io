@@ -34,7 +34,10 @@ const siteFiles = [
 
 const assetFiles = [
   'karui-favicon.png',
-  // The glass icon: the pages' favicon, home screen icon, and the social card's source.
+  // The bell, as the app icon has it: the pages' favicon and home screen icon.
+  'karui-bell-favicon.png',
+  'karui-bell-icon.png',
+  // The glass icon: the social cards' source, and the favicon of pages still in caches.
   'karui-glass-favicon.png',
   'karui-glass-icon.png',
   'karui-developer.jpg',

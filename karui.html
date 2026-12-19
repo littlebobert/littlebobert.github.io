@@ -5,8 +5,8 @@
   <title>Karui: See messages people unsend. Silence spam notifications.</title>
   <link href="sasu-common.css?v=5" rel="stylesheet">
   <link href="karui-animated-icon.css?v=2" rel="stylesheet">
-  <link rel="icon" href="assets/karui-glass-favicon.png?v=1" type="image/png">
-  <link rel="apple-touch-icon" href="assets/karui-glass-icon.png?v=1">
+  <link rel="icon" href="assets/karui-bell-favicon.png?v=1" type="image/png">
+  <link rel="apple-touch-icon" href="assets/karui-bell-icon.png?v=1">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://karui.jp/">
   <meta name="description" content="An iPhone app that keeps messages people unsend and silences spam notifications, so friends and important ones still get through." data-label-en="An iPhone app that keeps messages people unsend and silences spam notifications, so friends and important ones still get through." data-label-ja="送信取り消しされたメッセージも残し、迷惑通知は消音して、友だちや大事な通知は届けるiPhoneアプリ。" data-label-ko="전송 취소된 메시지도 남겨 두고, 스팸 알림은 조용히 하면서 친구와 중요한 알림은 전달하는 iPhone 앱입니다." data-label-de="Eine iPhone-App, die widerrufene Nachrichten aufbewahrt und Spam-Mitteilungen stummschaltet, während Freunde und Wichtiges durchkommen.">
@@ -298,6 +298,28 @@
         </script>
       </div>
       <a class="karui-intro-more" href="#app"><span data-label-en="More" data-label-ja="もっと見る" data-label-ko="더 보기" data-label-de="Mehr">More</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+      <script>
+        // The seal gives way when the first screen is too tall for the window: on an
+        // iPhone in Safari a long explanation would otherwise push More under the
+        // toolbar. It gives up just the overflow, never going below 150px, and again
+        // whenever the text above it rewraps (another language, a turned phone).
+        (() => {
+          const intro = document.currentScript.parentElement;
+          const seal = intro.querySelector('.karui-intro-seal');
+          const fit = () => {
+            seal.style.height = '';
+            const room = parseFloat(getComputedStyle(intro).minHeight);
+            const over = intro.getBoundingClientRect().height - room;
+            if (over > 0.5) seal.style.height = `${Math.max(150, seal.getBoundingClientRect().height - over)}px`;
+          };
+          fit();
+          addEventListener('resize', fit);
+          if ('ResizeObserver' in window) {
+            const texts = new ResizeObserver(fit);
+            intro.querySelectorAll('.karui-intro-title, .karui-intro-note, .karui-intro-credit').forEach((text) => texts.observe(text));
+          }
+        })();
+      </script>
     </section>
 
     <section class="sasu-section" id="app">

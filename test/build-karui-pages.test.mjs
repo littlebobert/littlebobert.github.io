@@ -34,7 +34,7 @@ test('builds every Karui clean route', async () => {
   }
 
   assert.match(acknowledgementsPage, /href="\/sasu-common\.css\?v=\d+"/);
-  assert.match(acknowledgementsPage, /href="\/assets\/karui-glass-favicon\.png\?v=\d+"/);
+  assert.match(acknowledgementsPage, /href="\/assets\/karui-bell-favicon\.png\?v=\d+"/);
   assert.match(acknowledgementsPage, /src="\/assets\/karui-icon-bell\.jpg\?v=\d+"/);
   assert.match(acknowledgementsPage, /href="\/"/);
   assert.match(acknowledgementsPage, /href="\/privacy"/);
@@ -288,6 +288,8 @@ test('copies every asset a built page refers to', async () => {
   const pages = await Promise.all(files.filter((file) => file.endsWith('.html')).map(readOutputFile));
   const assets = new Set(pages.flatMap((page) => [...page.matchAll(/"\/assets\/([^"?]+)/g)].map((match) => match[1])));
   assert.ok(assets.has('karui-glass-icon.png'));
+  assert.ok(assets.has('karui-bell-favicon.png'));
+  assert.ok(assets.has('karui-bell-icon.png'));
   for (const asset of assets) {
     await access(path.join(outputDirectory, 'assets', asset));
   }

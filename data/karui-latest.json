@@ -1,28 +1,18 @@
 {
-  "version": "1.3.5",
-  "date": "December 15, 2026",
+  "version": "1.3.6",
+  "date": "December 16, 2026",
   "notes": {
     "en": [
-      "When Karui Private Cloud reaches today's limit, Apple Private Cloud now answers in its place for Expecting, Wake Me, and Deadline Reminders where it can, until the limit resets. This needs Apple Intelligence.",
-      "Cloud Categorization says when that is happening.",
-      "Premium voices are heard more often in Spoken Alerts: an alert for a message now waits a few more seconds while its voice is made, instead of going out with the standard voice just before the Premium one was ready.",
-      "Spoken Alerts says when Premium voices are paused because Karui Private Cloud reached today's limit, and when they come back.",
-      "Karui writes far less to your iPhone's storage: looking through History used to rewrite large temporary files each time.",
-      "Karui translates one History item at a time in the background, to avoid a rare crash.",
-      "History no longer stays empty after an iPhone restart until Karui is closed, and notifications that arrive before you first unlock are kept.",
-      "Spoken Alerts has new Premium voices (Neutral Male and Casual Female in English, Ono Anna in Japanese) that sound more natural and can read the whole message aloud. They need Karui Private Cloud: your iPhone encrypts the text, and the voice is made in Tinfoil’s secure enclave. Try them in Settings → Spoken Alerts.",
-      "Slack channel posts and group messages that reach both your iPhone and your Mac are now recognized as the same notification, so they aren't sorted twice and Karui for Mac opens them at the message."
+      "With Siri AI on iOS 27.3, you can ask Siri what you missed, have it search your messages and notifications, or open History, all of it or one category.",
+      "Tapping one of Siri's cards opens that notification in History.",
+      "Karui Private Cloud's daily limit is now 500, up from 300.",
+      "Settings → Cloud Categorization shows a changed limit right away, instead of after the iPhone's token is next renewed."
     ],
     "ja": [
-      "Karui Private Cloudがその日の上限に達すると、上限がリセットされるまで、「Expecting」「Wake Me」「Deadline Reminders」では、可能な場合にApple Private Cloudが代わりに応答するようになりました。Apple Intelligenceが必要です。",
-      "切り替わっている間は「Cloud Categorization」に表示されます。",
-      "読み上げ通知でプレミアム音声が使われる機会が増えました。メッセージの通知は音声の生成を数秒長く待つようになり、プレミアム音声の準備完了直前に標準音声で読み上げられることが減りました。",
-      "Karui Private Cloudが1日の上限に達してプレミアム音声が一時停止したときと、再開したときに、読み上げ通知でお知らせするようになりました。",
-      "KaruiによるiPhoneストレージへの書き込みを大幅に削減しました。これまでは履歴を確認するたびに、大きな一時ファイルが書き直されていました。",
-      "まれに発生するクラッシュを防ぐため、Karuiはバックグラウンドで履歴を1件ずつ翻訳するようになりました。",
-      "iPhoneを再起動したあと、Karuiを終了するまで履歴が空のままになる問題を修正しました。最初にロックを解除する前に届いた通知も残ります。",
-      "「通知の読み上げ」に、より自然な音声でメッセージ全体を読み上げられる新しいプレミアム音声（英語のNeutral MaleとCasual Female、日本語の小野アンナ）が追加されました。利用にはKarui Private Cloudが必要です。テキストはiPhoneで暗号化され、音声はTinfoilのセキュアエンクレーブ内で生成されます。「設定」→「通知の読み上げ」からお試しください。",
-      "iPhoneとMacの両方に届くSlackのチャンネル投稿やグループメッセージを同じ通知として認識するようになりました。重複して振り分けられることがなくなり、Mac版Karuiでは該当メッセージが直接開きます。"
+      "iOS 27.3のSiri AIで、見逃した通知をSiriに尋ねたり、メッセージや通知を検索してもらったり、履歴をすべて、またはカテゴリを選んで開いたりできるようになりました。",
+      "Siriが表示したカードをタップすると、その通知が履歴で開きます。",
+      "Karui Private Cloudの1日あたりの上限を300から500に引き上げました。",
+      "「設定」→「クラウド分類」で、iPhoneのトークンが次回更新されるのを待たず、変更後の上限がすぐに表示されるようになりました。"
     ]
   }
 }

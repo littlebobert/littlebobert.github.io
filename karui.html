@@ -114,15 +114,15 @@
     /* The size it is on /hanko, smaller in a short window so the download button stays
        on the first screen. White behind the image's transparent corners and a white ring
        around it: the ink-in needs paper on every side of the border to thin it evenly. */
-    .karui-intro-seal { display: block; width: auto; height: min(283px, 36vh); height: min(283px, 36svh); margin-bottom: 4pt; background: #fff; box-shadow: 0 0 0 6px #fff; }
+    .karui-intro-seal { display: block; width: auto; height: min(283px, 36vh); height: min(283px, 36svh); margin: 4pt 0 0; background: #fff; box-shadow: 0 0 0 6px #fff; }
     .karui-intro .karui-intro-title { margin: 0; font-size: 14pt; font-weight: bold; line-height: 1.3; }
-    .karui-intro-note { max-width: 28em; margin: 0; text-wrap: pretty; }
-    /* Just under the seal, closer than the gap between the rest. */
-    .karui-intro-credit { margin: -6pt 0 0; }
+    /* As wide as the headline: all three lines of text share the first screen's margins. */
+    .karui-intro-note { margin: 0; text-wrap: balance; }
+    /* What the seal is, just over it, set off from the subtitle above. */
+    .karui-intro-credit { margin: 10pt 0 0; text-wrap: balance; }
     /* Below the underscores in @tae___art, which an underline at the usual depth hides. */
     .karui-intro-credit a, .karui-intro-note a { color: inherit; text-underline-offset: 4px; }
-    .karui-intro .karui-qr-trigger { margin-top: 8pt; }
-    .karui-intro .karui-app-store-badge { margin-top: 2pt; }
+    .karui-intro .karui-app-store-badge { margin: 2pt 0 6pt; }
     /* More, over a chevron in the stroke of the demo's arrows; the whole block is the
        tap target. It fades out once the page has scrolled a little, and comes back at
        the top. */
@@ -186,14 +186,12 @@
     .footer-links a { white-space: nowrap; }
     .karui-maker { display: flex; flex-direction: column-reverse; align-items: center; gap: 6pt; margin-top: 10pt !important; }
     .karui-maker-marks { display: flex; align-items: center; justify-content: center; gap: 6pt; }
-    .karui-maker-photo { width: 40px; height: 51px; border-radius: 5px; object-fit: cover; flex: none; }
     .karui-maker-text { text-align: center; line-height: 1.65em; color: black; }
-    /* A surname seal beside the photo, as tall and with the same corners. */
+    /* A surname seal under the maker’s name. */
     .karui-maker-seal { width: 24px; height: 51px; flex: none; }
-    /* The photo and seal are links; the pointer covers all of each, not just the drawn lines. */
-    .karui-seal-trigger, .karui-maker-photo-link { display: flex; flex: none; cursor: pointer; }
-    .karui-seal-trigger { margin-left: -2pt; }
-    .karui-seal-trigger img, .karui-maker-photo-link img { cursor: pointer; }
+    /* The seal is a link; the pointer covers all of it, not just the drawn lines. */
+    .karui-seal-trigger { display: flex; flex: none; cursor: pointer; }
+    .karui-seal-trigger img { cursor: pointer; }
 
     /* The demo, recorded on iPhone Duo closed, in portrait, in Apple's iPhone Duo bezel
        (from Apple Design Resources) on the page's white, under its label. */
@@ -286,6 +284,11 @@
         </select>
       </div>
       <div class="karui-intro-body">
+        <a href="karui-qr.html" class="karui-qr-trigger" aria-label="Show a QR code for karui.jp"><span class="karui-icon"><span class="karui-icon-shape"><img src="assets/karui-icon-bell.jpg?v=3" alt="An ink-printed bell with a red dot" data-alt-en="An ink-printed bell with a red dot" data-alt-ja="インクで刷ったベルと赤い点" data-alt-ko="잉크로 찍은 종과 빨간 점" data-alt-de="Eine mit Tinte gedruckte Glocke mit rotem Punkt" width="64" height="64"><video src="assets/karui-icon-bell.mp4?v=3" muted loop playsinline preload="auto" aria-hidden="true"></video></span></span></a>
+        <a class="karui-app-store-badge" href="https://apps.apple.com/app/karui-notifications/id6814134614"><img src="assets/karui-app-store-badge-en.svg?v=1" data-src-en="assets/karui-app-store-badge-en.svg?v=1" data-src-ja="assets/karui-app-store-badge-ja.svg?v=1" data-src-ko="assets/karui-app-store-badge-ko.svg?v=1" data-src-de="assets/karui-app-store-badge-de.svg?v=1" alt="Download on the App Store" data-alt-en="Download on the App Store" data-alt-ja="App Storeからダウンロード" data-alt-ko="App Store에서 다운로드" data-alt-de="Laden im App Store" height="40"></a>
+        <h1 class="karui-intro-title" data-label-en="See unsent messages. Silence unimportant notifications." data-label-ja="送⁠信⁠取⁠り⁠消⁠し⁠さ⁠れ⁠て⁠も、読⁠め⁠る。大⁠事⁠で⁠な⁠い⁠通⁠知⁠は、鳴⁠ら⁠な⁠い。" data-label-ko="전송 취소된 메시지도 확인. 중요하지 않은 알림은 조용히." data-label-de="Widerrufene Nachrichten lesen. Unwichtige Mitteilungen stummschalten.">See unsent messages. Silence unimportant notifications.</h1>
+        <p class="karui-intro-note"><span data-label-en="Karui is completely free, " data-label-ja="Karuiは完⁠全⁠無⁠料、" data-label-ko="Karui는 완전 무료, " data-label-de="Karui ist komplett kostenlos, ">Karui is completely free, </span><a href="karui-privacy.html" data-label-en="private" data-label-ja="プライバシー保護" data-label-ko="개인정보 보호" data-label-de="privat">private</a><span data-label-en=" and there’s no sign-up." data-label-ja="、登⁠録⁠不⁠要⁠で⁠す。" data-label-ko=", 가입도 필요 없습니다." data-label-de=" und ohne Anmeldung."> and there’s no sign-up.</span></p>
+        <p class="karui-intro-credit"><span data-label-en="The stamp below was hand-carved by " data-label-ja="下の判子は" data-label-ko="아래 도장은 " data-label-de="Der Stempel unten wurde von ">The stamp below was hand-carved by </span><a href="https://www.instagram.com/tae___art">@tae___art</a><span data-label-en=". And she created the animation above with her own acorn ink and handmade paper. It says “Lighten your notifications”." data-label-ja="による手彫りです。上のアニメーションも、自作のどんぐりインクと手漉きの紙で制作してくれました。" data-label-ko=" 님이 손으로 새겼습니다. 위 애니메이션도 직접 만든 도토리 잉크와 수제 종이로 만들어 주었습니다. 도장에는 ‘알림을 가볍게’라고 새겨져 있습니다." data-label-de=" von Hand geschnitzt. Die Animation oben schuf sie mit eigener Eicheltinte und handgeschöpftem Papier. Auf dem Stempel steht: „Mach deine Mitteilungen leichter“.">. And she created the animation above with her own acorn ink and handmade paper. It says “Lighten your notifications”.</span></p>
         <img class="karui-intro-seal" src="assets/karui-seal-tagline-large.png?v=5" alt="Seal reading 通知をかるく (Lighten your notifications)" data-alt-en="Seal reading 通知をかるく (Lighten your notifications)" data-alt-ja="「通知をかるく」と入った判子" data-alt-ko="通知をかるく(알림을 가볍게)라고 새긴 도장" data-alt-de="Siegel mit der Aufschrift 通知をかるく (Mach deine Mitteilungen leichter)" width="118" height="283">
         <script src="karui-seal-ink.js?v=1"></script>
         <script>
@@ -293,11 +296,6 @@
           // first paint so it never flashes in place.
           karuiInkIn(document.currentScript.previousElementSibling.previousElementSibling, 100);
         </script>
-        <p class="karui-intro-credit"><span data-label-en="Hand-carved by " data-label-ja="" data-label-ko="" data-label-de="Handgeschnitzt von ">Hand-carved by </span><a href="https://www.instagram.com/tae___art">@tae___art</a><span data-label-en="." data-label-ja="による手彫り。" data-label-ko=" 님이 손으로 새김." data-label-de=".">.</span></p>
-        <h1 class="karui-intro-title" data-label-en="See unsent messages. Silence unimportant notifications." data-label-ja="送⁠信⁠取⁠り⁠消⁠し⁠さ⁠れ⁠て⁠も、読⁠め⁠る。大⁠事⁠で⁠な⁠い⁠通⁠知⁠は、鳴⁠ら⁠な⁠い。" data-label-ko="전송 취소된 메시지도 확인. 중요하지 않은 알림은 조용히." data-label-de="Widerrufene Nachrichten lesen. Unwichtige Mitteilungen stummschalten.">See unsent messages. Silence unimportant notifications.</h1>
-        <p class="karui-intro-note"><span data-label-en="Free, with no subscriptions. " data-label-ja="無⁠料、サ⁠ブ⁠ス⁠ク⁠リ⁠プ⁠シ⁠ョ⁠ン⁠な⁠し。" data-label-ko="무료, 구독 없음. " data-label-de="Kostenlos, ohne Abo. ">Free, with no subscriptions. </span><a href="karui-privacy.html" data-label-en="Private" data-label-ja="プライバシー保護" data-label-ko="개인정보 보호" data-label-de="Privat">Private</a><span data-label-en=". No sign-up." data-label-ja="。登⁠録⁠不⁠要。" data-label-ko=". 가입 불필요." data-label-de=". Ohne Anmeldung.">. No sign-up.</span></p>
-        <a href="karui-qr.html" class="karui-qr-trigger" aria-label="Show a QR code for karui.jp"><span class="karui-icon"><span class="karui-icon-shape"><img src="assets/karui-icon-bell.jpg?v=3" alt="An ink-printed bell with a red dot" data-alt-en="An ink-printed bell with a red dot" data-alt-ja="インクで刷ったベルと赤い点" data-alt-ko="잉크로 찍은 종과 빨간 점" data-alt-de="Eine mit Tinte gedruckte Glocke mit rotem Punkt" width="64" height="64"><video src="assets/karui-icon-bell.mp4?v=3" muted loop playsinline preload="auto" aria-hidden="true"></video></span></span></a>
-        <a class="karui-app-store-badge" href="https://apps.apple.com/app/karui-notifications/id6814134614"><img src="assets/karui-app-store-badge-en.svg?v=1" data-src-en="assets/karui-app-store-badge-en.svg?v=1" data-src-ja="assets/karui-app-store-badge-ja.svg?v=1" data-src-ko="assets/karui-app-store-badge-ko.svg?v=1" data-src-de="assets/karui-app-store-badge-de.svg?v=1" alt="Download on the App Store" data-alt-en="Download on the App Store" data-alt-ja="App Storeからダウンロード" data-alt-ko="App Store에서 다운로드" data-alt-de="Laden im App Store" height="40"></a>
       </div>
       <a class="karui-intro-more" href="#app"><span data-label-en="More" data-label-ja="もっと見る" data-label-ko="더 보기" data-label-de="Mehr">More</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
     </section>
@@ -516,7 +514,7 @@
 
     <footer class="karui-footer">
       <p class="footer-links"><a href="karui-cloud.html" data-label-en="Karui Private Cloud" data-label-ja="Karui Private Cloud" data-label-ko="Karui Private Cloud" data-label-de="Karui Private Cloud">Karui Private Cloud</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-changelog.html" data-changelog-link data-label-en="Changelog" data-label-ja="変更履歴" data-label-ko="변경 내역" data-label-de="Änderungen">Changelog</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー" data-label-ko="개인정보 보호" data-label-de="Datenschutz">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-support.html" data-label-en="Support" data-label-ja="サポート" data-label-ko="지원" data-label-de="Support">Support</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-known-issues.html" data-label-en="Known Issues" data-label-ja="既知の問題" data-label-ko="알려진 문제" data-label-de="Bekannte Probleme">Known Issues</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-guides.html" data-label-en="Guides" data-label-ja="ガイド" data-label-ko="가이드" data-label-de="Anleitungen">Guides</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-specs.html" data-label-en="Tech Specs" data-label-ja="技術仕様" data-label-ko="기술 사양" data-label-de="Technische Daten">Tech Specs</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-technotes.html" data-label-en="Tech Notes" data-label-ja="技術ノート" data-label-ko="기술 노트" data-label-de="Technische Hinweise">Tech Notes</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="karui-acknowledgements.html" data-label-en="Acknowledgements" data-label-ja="謝辞" data-label-ko="감사의 말" data-label-de="Danksagungen">Acknowledgements</a></p>
-      <p class="karui-maker"><span class="karui-maker-marks"><a href="https://onemorething.tokyo" class="karui-maker-photo-link" aria-label="Justin Garcia’s website"><img class="karui-maker-photo" src="assets/karui-developer.jpg?v=4" alt="" width="40" height="51"></a><a href="karui-seal.html" class="karui-seal-trigger" aria-label="About the name seal"><img class="karui-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="karui-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 " data-label-ko="도쿄의 개인 개발자 " data-label-de="Gestaltet von ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作" data-label-ko=" 제작" data-label-de=" in Tokio"> in Tokyo</span></span></p>
+      <p class="karui-maker"><span class="karui-maker-marks"><a href="karui-seal.html" class="karui-seal-trigger" aria-label="About the name seal"><img class="karui-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="karui-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 " data-label-ko="도쿄의 개인 개발자 " data-label-de="Gestaltet von ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作" data-label-ko=" 제작" data-label-de=" in Tokio"> in Tokyo</span></span></p>
     </footer>
   </main>
 

@@ -1,8 +1,33 @@
 {
-  "updatedAt": "2026-12-18T19:49:32.313Z",
+  "updatedAt": "2026-12-19T19:09:31.369Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
+    {
+      "id": "2134234128673628293",
+      "text": "日本のアーティストは私のアプリに新しいアニメーションを作りました https://t.co/b5xIhBMfJj",
+      "createdAt": "2026-12-19T10:27:23.000Z",
+      "url": "https://x.com/_bobertdowney/status/2134234128673628293",
+      "urls": [
+        {
+          "url": "https://t.co/b5xIhBMfJj",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2134234128673628293/video/1",
+          "displayUrl": "pic.x.com/b5xIhBMfJj",
+          "start": 33,
+          "end": 56
+        }
+      ],
+      "avatar": "assets/generated/x/mine-avatar.webp",
+      "authorName": "Justin Garcia",
+      "username": "_bobertdowney",
+      "media": [
+        {
+          "alt": "",
+          "type": "video",
+          "image": "assets/generated/x/mine-post-2134234128673628293-0.webp"
+        }
+      ]
+    },
     {
       "id": "2133854549060575598",
       "text": "時代が変わりました😰 https://t.co/uNqiInw2mP",
@@ -491,38 +516,6 @@
           "alt": "",
           "type": "photo",
           "image": "assets/generated/x/mine-post-2126801354786226515-0.webp"
-        }
-      ]
-    },
-    {
-      "id": "2126146377159971234",
-      "text": "spending about 130 yen (80 cents USD) per install here in Japan via Apple App Store ads for Karui. seems like a good CPI. retention is very low though since I think most people are just using the app to view unsent messages.\n\nany suggestions? https://t.co/XvhuIJPcHX https://t.co/zrmUu01WJF",
-      "createdAt": "2026-11-27T02:49:32.000Z",
-      "url": "https://x.com/_bobertdowney/status/2126146377159971234",
-      "urls": [
-        {
-          "url": "https://t.co/XvhuIJPcHX",
-          "expandedUrl": "https://karui.jp",
-          "displayUrl": "karui.jp",
-          "start": 243,
-          "end": 266
-        },
-        {
-          "url": "https://t.co/zrmUu01WJF",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2126146377159971234/photo/1",
-          "displayUrl": "pic.x.com/zrmUu01WJF",
-          "start": 267,
-          "end": 290
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": [
-        {
-          "alt": "",
-          "type": "photo",
-          "image": "assets/generated/x/mine-post-2126146377159971234-0.webp"
         }
       ]
     }

@@ -7,7 +7,7 @@ import sharp from 'sharp';
 // one number worth quoting, the 通知をかるく seal, and the History screen. In the family of karui-social.png
 // (build-karui-social.mjs), for a post about Karui Private Cloud, not the site's default.
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const iconPath = path.join(rootDirectory, 'assets', 'karui-glass-icon.png');
+const iconPath = path.join(rootDirectory, 'assets', 'karui-bell-icon.png');
 const screenPath = path.join(rootDirectory, 'assets', 'karui-demo-en-1.jpg');
 const sealPath = path.join(rootDirectory, 'assets', 'karui-seal-tagline-large.png');
 const outputPath = path.join(rootDirectory, 'assets', 'karui-cloud-social.png');

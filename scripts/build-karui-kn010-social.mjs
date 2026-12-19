@@ -8,7 +8,7 @@ import sharp from 'sharp';
 // language. In the family of karui-social.png (build-karui-social.mjs). Tinfoil is named
 // in words only; the cards carry none of its marks.
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const iconPath = path.join(rootDirectory, 'assets', 'karui-glass-icon.png');
+const iconPath = path.join(rootDirectory, 'assets', 'karui-bell-icon.png');
 const sealPath = path.join(rootDirectory, 'assets', 'karui-seal-tagline-large.png');
 const width = 1200;
 const height = 630;

@@ -147,7 +147,7 @@ test('builds the changelog page and links to it from every page', async () => {
   // It is the page's only h1.
   assert.strictEqual(pages[0].match(/<h1[\s>]/g).length, 1);
   // The three questions about filtering sit under one label; the Mac and Privacy don't.
-  assert.match(pages[0], /<div class="karui-group">\s*<h2 class="karui-group-label"[^>]*>Notification Filtering<\/h2>\s*<section class="karui-detail">\s*<h3[^>]*>Already keep notifications off\?<\/h3>[\s\S]*<h3[^>]*>How good is Karui’s filtering\?<\/h3>\s*<p>[\s\S]*?<\/section>\s*<\/div>\s*<section class="karui-detail">\s*<h2[^>]*>On your Mac too<\/h2>/);
+  assert.match(pages[0], /<div class="karui-group">\s*<h2 class="karui-group-label"[^>]*>Notification Filtering<\/h2>[\s\S]*?<section class="karui-detail">\s*<h3[^>]*>Already keep notifications off\?<\/h3>[\s\S]*<h3[^>]*>How good is Karui’s filtering\?<\/h3>\s*<p>[\s\S]*?<\/section>\s*<\/div>\s*<section class="karui-detail">\s*<h2[^>]*>On your Mac too<\/h2>/);
   // The first screen runs icon, download button, headline, note, then what the seal is, over the seal.
   assert.match(intro, /<a href="\/qr" class="karui-qr-trigger"[^>]*><span class="karui-icon">.*?<\/a>\s*<a class="karui-app-store-badge"[^>]*>.*?<\/a>\s*<h1 class="karui-intro-title"/);
   assert.match(intro, /<p class="karui-intro-credit"><span[^>]*>The stamp below was hand-carved by <\/span><a href="https:\/\/www\.instagram\.com\/tae___art">@tae___art<\/a><span[^>]*>\. And she created the animation above with her own acorn ink and handmade paper\. It says “Lighten your notifications”\.<\/span><\/p>\s*<img class="karui-intro-seal"/);

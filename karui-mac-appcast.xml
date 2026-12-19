@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.5.2</title>
+            <pubDate>Sat, 19 Dec 2026 20:47:35 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>122</sparkle:version>
+            <sparkle:shortVersionString>1.5.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Karui's icon no longer has a red dot.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.2/Karui-1.5.2-mac.zip" length="18820365" type="application/octet-stream" sparkle:edSignature="aPEV06UWAX9sUERALHX4D98lYs+HueBg9RvjyhXa+XR7otC4DgsDAoVIjPBCT0whrlsgXxE4y5tjR+aWCje1CQ=="/>
+        </item>
+        <item>
             <title>1.5.1</title>
             <pubDate>Sat, 19 Dec 2026 17:49:21 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -26,18 +38,6 @@
 - Slack group messages that reach both your Mac and your iPhone now show once, with the link to the message.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.0/Karui-1.5.0-mac.zip" length="16155495" type="application/octet-stream" sparkle:edSignature="em++qswgHSW5dI2dfBSHB2M2U3s76v9JM/C8liaiAtHKfMX9FzmmAFSdjrqabcp6tOFIs89aQa52dUGJ2yMwCA=="/>
-        </item>
-        <item>
-            <title>1.4.2</title>
-            <pubDate>Fri, 11 Dec 2026 08:39:27 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>119</sparkle:version>
-            <sparkle:shortVersionString>1.4.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- When an Important notification reaches both your iPhone and your Mac, Karui's banner on the Mac now shows once, not twice.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.4.2/Karui-1.4.2-mac.zip" length="16160303" type="application/octet-stream" sparkle:edSignature="x1dFMF71Thcbjkl2YUiwTMoLDHq7eJnPPvyjm6ooiNelcE/UImHD7pUp126BZJVZkteCwA1jKl0mffjLExAoCQ=="/>
         </item>
     </channel>
 </rss>

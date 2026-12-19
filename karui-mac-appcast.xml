@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.5.1</title>
+            <pubDate>Sat, 19 Dec 2026 17:49:21 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>121</sparkle:version>
+            <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Karui has a new icon designed by Japanese artist @tae___art (Instagram).
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.1/Karui-1.5.1-mac.zip" length="18835753" type="application/octet-stream" sparkle:edSignature="MWe117U3ozmnQ9e8o50614tuI/VbLs+VgEPkJC21Cq+VhryQmybqRX5IQ5BSX6N2U2qX8pXzX/RCqGB6ikKZDQ=="/>
+        </item>
+        <item>
             <title>1.5.0</title>
             <pubDate>Sun, 13 Dec 2026 19:45:00 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -26,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[- When an Important notification reaches both your iPhone and your Mac, Karui's banner on the Mac now shows once, not twice.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.4.2/Karui-1.4.2-mac.zip" length="16160303" type="application/octet-stream" sparkle:edSignature="x1dFMF71Thcbjkl2YUiwTMoLDHq7eJnPPvyjm6ooiNelcE/UImHD7pUp126BZJVZkteCwA1jKl0mffjLExAoCQ=="/>
-        </item>
-        <item>
-            <title>1.4.1</title>
-            <pubDate>Mon, 07 Dec 2026 05:49:35 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>118</sparkle:version>
-            <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[When Karui Private Cloud is chosen, Karui double-checks that a notification is what you're expecting before it marks it Important.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.4.1/Karui-1.4.1-mac.zip" length="16157971" type="application/octet-stream" sparkle:edSignature="ywtdx6NtNMEuL8G9bCZGTnpFhfK6xVRh3PRMeqcVMCRF5jDe84OvI+HBlOracpyuJLBdh7r8kYOflUfeCTrOBw=="/>
         </item>
     </channel>
 </rss>

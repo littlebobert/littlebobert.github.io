@@ -37,6 +37,12 @@ await cp(
   { recursive: true },
 );
 
+// Browsers ask for this one by name on pages that don't say where the icon is.
+await cp(
+  path.join(rootDirectory, 'assets/sasu-favicon.ico'),
+  path.join(outputDirectory, 'favicon.ico'),
+);
+
 // The Mac page, at the root and under its file name. Only its link to the iPhone page
 // changes; everything else in it is relative to the root already.
 const macPage = (await readFile(path.join(rootDirectory, 'sasu.html'), 'utf8'))
@@ -55,6 +61,7 @@ function createDeployedIPhonePage(source) {
     .replaceAll('src="product-click-tracking.js"', 'src="/product-click-tracking.js"')
     .replaceAll('href="assets/', 'href="/assets/')
     .replaceAll('src="assets/', 'src="/assets/')
+    .replaceAll('srcset="assets/', 'srcset="/assets/')
     .replaceAll('href="sasu-iphone-privacy.html"', 'href="/iphone/privacy"')
     .replaceAll('href="sasu-iphone-support.html"', 'href="/iphone/support"')
     .replaceAll('href="sasu-iphone.html"', 'href="/iphone"')

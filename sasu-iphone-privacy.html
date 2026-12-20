@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <title>Sasu for iPhone Privacy Policy</title>
   <link href="sasu-common.css?v=6" rel="stylesheet">
-  <link rel="icon" href="assets/yubi-icon.png?v=2">
-  <link rel="apple-touch-icon" href="assets/yubi-icon.png?v=2">
+  <link href="yubi-animated-icon.css?v=1" rel="stylesheet">
+  <link rel="icon" href="assets/sasu-favicon.png?v=1" type="image/png">
+  <link rel="apple-touch-icon" href="assets/sasu-apple-touch-icon.png?v=1">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
     body.sasu-site { background: #fff; }
     .sasu-page { padding-top: 8pt; padding-bottom: 24pt; }
     .sasu-page a { text-underline-offset: 2px; }
     /* The app icon, square in its file, in an app icon's rounded shape. */
-    .sasu-iphone-icon { border-radius: 22.5%; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25)); }
     .sasu-iphone-section { padding: 6pt 0 5pt; }
     .sasu-iphone-section p { margin: 0; }
     .sasu-iphone-section p + p, .sasu-iphone-section ul + p, .sasu-iphone-section ol + p { margin-top: 7pt; }
@@ -48,7 +48,7 @@
     <div class="language-switcher"><button class="language-switch" type="button" aria-label="日本語に切り替える">日本語</button></div>
     <section class="sasu-hero">
       <div class="sasu-hero-header">
-        <a href="sasu-iphone.html"><img class="sasu-icon sasu-iphone-icon" src="assets/yubi-icon.png?v=2" alt="Sasu for iPhone app icon" data-alt-en="Sasu for iPhone app icon" data-alt-ja="iPhone版Sasuのアプリアイコン" width="56" height="56"></a>
+        <a href="sasu-iphone.html"><span class="yubi-sketch-icon"><span class="yubi-sketch-icon-shape"><picture><source srcset="assets/yubi-icon-sketch-first.jpg?v=4" media="(prefers-reduced-motion: no-preference)"><img src="assets/yubi-icon-sketch.jpg?v=4" alt="Sasu for iPhone app icon, a shogi pawn printed in black ink" width="56" height="56"></picture><video src="assets/yubi-icon-sketch.mp4?v=4" muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video></span></span></a>
         <div><h1 data-label-en="Privacy Policy" data-label-ja="プライバシーポリシー">Privacy Policy</h1><div class="sasu-subtitle" data-label-en="Sasu for iPhone" data-label-ja="iPhone版Sasu">Sasu for iPhone</div></div>
       </div>
     </section>
@@ -139,5 +139,6 @@
     const savedLanguage = localStorage.getItem('sasu-language');
     setLanguage(savedLanguage ? (supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en') : preferredLanguage(), false);
   </script>
+  <script src="yubi-animated-icon.js?v=1"></script>
 </body>
 </html>

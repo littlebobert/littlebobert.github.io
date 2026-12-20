@@ -3,6 +3,18 @@
     <channel>
         <title>Sasu</title>
         <item>
+            <title>0.4.3</title>
+            <pubDate>Sun, 20 Dec 2026 20:38:45 +0900</pubDate>
+            <link>https://sasu.jp</link>
+            <sparkle:version>56</sparkle:version>
+            <sparkle:shortVersionString>0.4.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[In About Sasu, the pawn now turns over to a plain と, and the red dot leaves while it shows.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.4.3/Sasu-0.4.3-mac.zip" length="5713453" type="application/octet-stream" sparkle:edSignature="VpejUDhBCxjBOdCY74E/N+WbdRTe4zxmbmBWdReSPumvtixSJO+Z+m4Ky80K6WtlLb8RNxtsLodVXfmNiQiyCw=="/>
+        </item>
+        <item>
             <title>0.4.2</title>
             <pubDate>Sun, 20 Dec 2026 20:03:36 +0900</pubDate>
             <link>https://sasu.jp</link>
@@ -27,18 +39,6 @@ About Sasu now shows the pawn turning over to its red と. With Reduce Motion on
 Sasu now tells you when a hotkey is already used by another Sasu action instead of saving the conflict.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.4.1/Sasu-0.4.1-mac.zip" length="4572851" type="application/octet-stream" sparkle:edSignature="uZRlnMRW/ch6XXwc58OubmZCl1/9l7De7UNPEht42F9JJvN/fgmES7C8aVNfBmziqNQ+lSacFLFcxYMSnzfmBA=="/>
-        </item>
-        <item>
-            <title>0.4.0</title>
-            <pubDate>Fri, 18 Dec 2026 09:53:17 +0900</pubDate>
-            <link>https://sasu.jp</link>
-            <sparkle:version>53</sparkle:version>
-            <sparkle:shortVersionString>0.4.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[You can now ask follow-up questions after translating selected or clipboard text, without taking a screenshot first.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/sasu/releases/download/0.4.0/Sasu-0.4.0-mac.zip" length="4570895" type="application/octet-stream" sparkle:edSignature="hVogqcZtCwx5LYmY7vP1WVKV8XeWqIaSCps6rRzpPRB7/Gs/RN9ACtaihDs0+Dv2FVR3tpi+dJLkqLSAkhGkCg=="/>
         </item>
     </channel>
 </rss>

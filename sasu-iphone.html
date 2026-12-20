@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Sasu for iPhone: Translate screens. Type in Japanese.</title>
+  <link href="sasu-common.css?v=6" rel="stylesheet">
+  <link href="yubi-animated-icon.css?v=1" rel="stylesheet">
+  <link rel="icon" href="assets/yubi-icon.png?v=1">
+  <link rel="apple-touch-icon" href="assets/yubi-icon.png?v=1">
+  <link rel="canonical" href="https://sasu.jp/iphone">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Translate your iPhone’s screen with one tap, and translate what you type. Free and private with Sasu Private Cloud." data-label-en="Translate your iPhone’s screen with one tap, and translate what you type. Free and private with Sasu Private Cloud." data-label-ja="ワンタップでiPhoneの画面を翻訳。入力した文も翻訳。Sasu Private Cloudで、無料でプライベートに。">
+  <meta property="og:title" content="Sasu for iPhone: Translate screens. Type in Japanese." data-label-en="Sasu for iPhone: Translate screens. Type in Japanese." data-label-ja="iPhone版Sasu：画面を翻訳。日本語で入力。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sasu.jp/iphone">
+  <meta property="og:site_name" content="Sasu">
+  <meta property="og:description" content="Translate your iPhone’s screen with one tap, and translate what you type. Free and private with Sasu Private Cloud." data-label-en="Translate your iPhone’s screen with one tap, and translate what you type. Free and private with Sasu Private Cloud." data-label-ja="ワンタップでiPhoneの画面を翻訳。入力した文も翻訳。Sasu Private Cloudで、無料でプライベートに。">
+  <meta property="og:image" content="https://sasu.jp/assets/yubi-icon.png?v=1">
+  <meta property="og:image:secure_url" content="https://sasu.jp/assets/yubi-icon.png?v=1">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Sasu for iPhone app icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Sasu for iPhone: Translate screens. Type in Japanese." data-label-en="Sasu for iPhone: Translate screens. Type in Japanese." data-label-ja="iPhone版Sasu：画面を翻訳。日本語で入力。">
+  <meta name="twitter:description" content="Translate your iPhone’s screen with one tap, and translate what you type. Free and private with Sasu Private Cloud." data-label-en="Translate your iPhone’s screen with one tap, and translate what you type. Free and private with Sasu Private Cloud." data-label-ja="ワンタップでiPhoneの画面を翻訳。入力した文も翻訳。Sasu Private Cloudで、無料でプライベートに。">
+  <meta name="twitter:image" content="https://sasu.jp/assets/yubi-icon.png?v=1">
+  <meta name="twitter:image:alt" content="Sasu for iPhone app icon">
+  <style>
+    /* No double-tap zoom: two quick taps on the demo's buttons zoomed the page on iPhone.
+       Pinch zoom still works. */
+    body { touch-action: manipulation; }
+    :root {
+      --yubi-ink: #243040;
+      --yubi-muted: #5b6672;
+      --yubi-line: rgba(36, 48, 64, 0.14);
+      --yubi-accent: #3d6b8c;
+      --yubi-wash: rgba(61, 107, 140, 0.07);
+    }
+
+    body.sasu-site { background: #fff; }
+    .sasu-page { padding-top: 8pt; padding-bottom: 24pt; }
+    .sasu-page a { text-underline-offset: 2px; }
+    /* What Sasu costs and asks of you, under the button. */
+    .yubi-pitch a { color: inherit; }
+
+    .yubi-demo {
+      width: 460px;
+      max-width: 100%;
+      margin: 6pt auto 12pt;
+      text-align: center;
+    }
+
+    /* The demo's two halves, on screen and as you type, as a segmented control. */
+    .yubi-demo-tabs {
+      display: inline-flex;
+      margin: 0 0 10px;
+      padding: 2px;
+      border: 1px solid var(--yubi-line);
+      border-radius: 8px;
+      background: #f3f4f6;
+    }
+
+    .yubi-demo-tab {
+      padding: 3pt 11pt;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #555;
+      cursor: pointer;
+      font: 9pt/1.5 Verdana, Geneva, sans-serif;
+      box-shadow: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .yubi-demo-tab[aria-selected="true"] {
+      background: #fff;
+      color: var(--yubi-ink);
+      font-weight: bold;
+      box-shadow: 0 1px 2px rgba(36, 48, 64, 0.18);
+    }
+
+    .yubi-demo-tab:focus-visible,
+    .yubi-kb-translate:focus-visible { outline: 2px solid rgba(22, 117, 209, 0.55); outline-offset: 2px; }
+
+    .phone-wrap {
+      position: relative;
+      width: 430px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding-left: 110px;
+    }
+
+    /* Two lines tall, so the phone doesn't move when the demo changes. */
+    .yubi-demo-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.9em;
+      margin: 0 0 9px;
+      color: #555;
+      font-size: 11pt;
+      font-weight: bold;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .yubi-demo-label[hidden] { display: none; }
+
+    /* The label in the gutter beside the phone, its arrow nudging at what to press: the
+       Action Button on the phone's edge, or Translate Selection on the keyboard. */
+    .action-label {
+      position: absolute;
+      top: 52px;
+      left: -4px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 2px;
+      width: 100px;
+      height: 36px;
+      color: #555;
+      cursor: pointer;
+      font: 9pt/1 Verdana, Geneva, sans-serif;
+      white-space: nowrap;
+    }
+
+    .action-label.tap-label { top: auto; bottom: 58px; }
+    .action-label[hidden] { display: none; }
+    /* Once pressed there is nothing left to point at, until the demo is reset. */
+    .phone-wrap.is-done .action-label { visibility: hidden; }
+
+    .action-label-arrow {
+      display: inline-block;
+      font-size: 11pt;
+      line-height: 1;
+      animation: point-to-action-button 900ms ease-in-out infinite alternate;
+    }
+
+    @keyframes point-to-action-button {
+      from { transform: translateX(-20px); }
+      to { transform: translateX(0px); }
+    }
+
+    .action-button {
+      position: absolute;
+      top: 52px;
+      left: 100px;
+      z-index: 2;
+      width: 12px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid #6d6a64;
+      border-radius: 4px 0 0 4px;
+      background: #9a968e;
+      box-shadow: none;
+      cursor: pointer;
+    }
+
+    .action-button[hidden] { display: none; }
+    .action-button:focus-visible { outline: 2px solid rgba(22, 117, 209, 0.55); outline-offset: 2px; }
+    .action-button.is-pressed,
+    .action-button:disabled {
+      background: #7d7972;
+      cursor: default;
+    }
+
+    .phone {
+      overflow: hidden;
+      border: 1px solid var(--yubi-line);
+      border-radius: 28px;
+      background: #f4f1ea;
+      box-shadow: 0 10px 28px rgba(36, 48, 64, 0.13);
+      text-align: left;
+    }
+
+    .phone-screen {
+      min-height: 390px;
+    }
+
+    .phone-screen[hidden] { display: none; }
+
+    .notice {
+      padding: 18px 16px 16px;
+    }
+
+    .notice-kicker {
+      margin: 0 0 6px;
+      color: #8a3b2d;
+      font: 700 10px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .notice h3 {
+      margin: 0 0 8px;
+      padding: 0;
+      color: var(--yubi-ink);
+      font: 700 16px/1.3 -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .notice p {
+      margin: 0 0 8px;
+      color: #333;
+      font: 12px/1.45 -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .translation {
+      margin: 0 12px 12px;
+      padding: 12px;
+      border: 1px solid rgba(61, 107, 140, 0.22);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(36, 48, 64, 0.08);
+    }
+
+    .translation[hidden] { display: none; }
+
+    .translation-label {
+      margin: 0 0 4px;
+      color: var(--yubi-accent);
+      font: 700 9px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .translation p {
+      margin: 0 0 8px;
+      color: #243040;
+      font: 12px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .translation p:last-child { margin-bottom: 0; }
+
+    /* The keyboard half: a message being written, the text selected, over the Sasu
+       keyboard, which is a panel of translation controls, not letters. */
+    .kb-screen { display: flex; flex-direction: column; background: #fff; }
+    .compose { flex: 1; padding: 18px 14px 14px; }
+
+    .compose-kicker {
+      margin: 0 0 8px;
+      color: #8a8f98;
+      font: 700 10px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .compose-field {
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1px solid rgba(36, 48, 64, 0.2);
+      border-radius: 16px;
+      color: #1c2530;
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    }
+
+    .compose-text.is-selected { background: rgba(22, 117, 209, 0.22); box-shadow: -2px 0 0 #1675d1, 2px 0 0 #1675d1; }
+    .compose-text.is-working { opacity: 0.45; }
+
+    .yubi-kb {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px 10px 14px;
+      border-top: 1px solid rgba(36, 48, 64, 0.1);
+      background: #d9dce2;
+      font: 12px/1.2 -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    }
+
+    .yubi-kb-row { display: flex; gap: 8px; }
+
+    .yubi-kb-pill {
+      flex: 1;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      height: 30px;
+      padding: 8px 10px 0;
+      border-radius: 8px;
+      background: #fff;
+      color: #1c2530;
+      box-shadow: 0 1px 0 rgba(36, 48, 64, 0.25);
+      white-space: nowrap;
+    }
+
+    .yubi-kb-pill-label { color: #7a818c; font-size: 11px; }
+
+    .yubi-kb-translate {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--yubi-accent);
+      color: #fff;
+      cursor: pointer;
+      font: 600 14px/1 -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+      box-shadow: 0 1px 0 rgba(36, 48, 64, 0.35);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .yubi-kb-translate:disabled { background: #a9b3bd; cursor: default; }
+
+    .yubi-kb-key {
+      display: grid;
+      place-items: center;
+      min-width: 44px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: #aeb4be;
+      color: #1c2530;
+      box-shadow: 0 1px 0 rgba(36, 48, 64, 0.3);
+    }
+
+    .yubi-kb-key svg { display: block; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .yubi-kb-gap { flex: 1; }
+
+    .demo-reset {
+      margin: 8px 0 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #3d6b8c;
+      cursor: pointer;
+      font: 10pt Verdana, Geneva, sans-serif;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Holds its line while hidden, so nothing below the demo jumps when it appears. */
+    .demo-reset[hidden] { display: inline-block; visibility: hidden; }
+    .yubi-caption { margin: 0; padding: 6pt 6pt 0; color: #444; font-size: 10pt; }
+    /* Breaks before this half, not inside it. */
+    .yubi-caption-rest { display: inline-block; }
+
+    /* Sasu Private Cloud, as a card: what it is, the path a translation takes, and what
+       it costs. */
+    .yubi-cloud {
+      margin: 8pt 0 6pt;
+      padding: 16pt 16pt 14pt;
+      border: 1px solid var(--yubi-line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--yubi-ink);
+      scroll-margin-top: 12pt;
+    }
+
+    .yubi-cloud p { margin: 0; }
+    .yubi-cloud .yubi-cloud-kicker { color: var(--yubi-accent); font-size: 9pt; font-weight: bold; letter-spacing: 0.04em; }
+    .sasu-page .yubi-cloud h2 { padding: 0 0 6pt; font-size: 17pt; line-height: 1.2; }
+    .yubi-cloud a { color: inherit; }
+
+    /* Where a translation goes: three stops on a dashed line. A sealed packet slides
+       from the iPhone to the enclave and back, passing behind the server in between,
+       which never opens it. */
+    .yubi-path {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin: 16pt 0 0;
+      padding: 0;
+      list-style: none;
+      text-align: center;
+    }
+
+    .yubi-path::before {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 16.667%;
+      right: 16.667%;
+      border-top: 2px dashed rgba(61, 107, 140, 0.38);
+    }
+
+    .yubi-path-stop { padding: 0 4px; }
+
+    .yubi-path-icon {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 6px;
+      border: 1px solid rgba(61, 107, 140, 0.35);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--yubi-accent);
+    }
+
+    .yubi-path-icon svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    /* Japanese breaks only where the labels allow it, not inside a word. */
+    .yubi-path-name { display: block; font-weight: bold; line-height: 1.35; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+    .yubi-path-does { display: block; margin-top: 2pt; color: var(--yubi-muted); font-size: 9pt; line-height: 1.4; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
+
+    .yubi-path-packet {
+      position: absolute;
+      top: 13px;
+      left: 16.667%;
+      display: grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
+      border-radius: 50%;
+      background: var(--yubi-accent);
+      color: #fff;
+      animation: yubi-packet 7s ease-in-out infinite;
+    }
+
+    .yubi-path-packet svg { display: block; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    @keyframes yubi-packet {
+      0%, 6% { left: 16.667%; }
+      44%, 56% { left: 83.333%; }
+      94%, 100% { left: 16.667%; }
+    }
+
+    .yubi-cloud-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 12px;
+      margin-top: 14pt;
+      padding-top: 10pt;
+      border-top: 1px solid var(--yubi-line);
+    }
+
+    .yubi-cloud-facts p { color: var(--yubi-muted); font-size: 9pt; line-height: 1.35; text-wrap: balance; }
+    .yubi-cloud-fact { display: block; margin-bottom: 2pt; color: var(--yubi-accent); font-size: 16pt; font-weight: bold; line-height: 1.2; }
+
+    .yubi-detail { padding: 6pt 0 5pt; }
+    .yubi-detail p { margin: 0; }
+    .yubi-detail p + p { margin-top: 7pt; }
+    .yubi-detail h3 { padding: 0 0 3pt; }
+    .privacy-source { padding-top: 0; }
+
+
+    .yubi-download-again { padding-top: 10pt; text-align: center; }
+    .yubi-footer { padding: 10pt 0 8pt; color: #555; text-align: center; }
+    .yubi-footer p { margin: 4pt 0; }
+    .footer-links .footer-separator { margin: 0 6pt; color: #777; }
+    .footer-links a { white-space: nowrap; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .action-label-arrow { animation: none; }
+      .yubi-path-packet { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .sasu-page { padding-top: 4pt; padding-bottom: 36pt; }
+      .yubi-cloud { padding: 14pt 12pt 12pt; }
+      .sasu-page .yubi-cloud h2 { font-size: 15pt; }
+    }
+
+    /* A narrow phone: the gutter label gives way so the demo's phone keeps a readable width. */
+    @media (max-width: 420px) {
+      .phone-wrap { padding-left: 84px; }
+      .action-label { left: -4px; width: 74px; white-space: normal; text-align: right; line-height: 1.15; height: auto; min-height: 36px; }
+      .action-button { left: 74px; }
+      .yubi-kb-pill-label { display: none; }
+      .yubi-kb-pill { justify-content: center; }
+    }
+  </style>
+</head>
+
+<body class="sasu-site">
+  <main class="sasu-page">
+    <div class="language-switcher">
+      <button class="language-switch" type="button" aria-label="日本語に切り替える">日本語</button>
+    </div>
+
+    <section class="sasu-hero">
+      <div class="sasu-hero-header">
+        <span class="yubi-sketch-icon"><span class="yubi-sketch-icon-shape"><img src="assets/yubi-icon-sketch.jpg?v=1" alt="Sasu for iPhone app icon, the Peace Statue&#x27;s raised hand sketched in pencil, its finger tapping the sky" width="56" height="56"><video src="assets/yubi-icon-sketch.mp4?v=1" muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video></span></span>
+        <div>
+          <h1 data-label-en="Sasu for iPhone" data-label-ja="iPhone版Sasu">Sasu for iPhone</h1>
+          <div class="sasu-subtitle" data-label-en="Translate screens. Type in Japanese." data-label-ja="画面を翻訳。日本語で入力。">Translate screens. Type in Japanese.</div>
+        </div>
+      </div>
+      <div class="sasu-tagline" data-label-en="Press the Action Button to translate what’s on screen. Translate what you type, in any app." data-label-ja="アクションボタンを押して画面を翻訳。どのアプリでも、入力した文を翻訳。">Press the Action Button to translate what’s on screen. Translate what you type, in any app.</div>
+      <a class="download-link" data-product="yubi" data-product-action="join-testflight" href="https://testflight.apple.com/join/f1tdPGTj" data-label-en="Join the Beta" data-label-ja="ベータに参加">Join the Beta</a>
+      <div class="small-note yubi-pitch"><span data-label-en="Free, with no in-app purchases. " data-label-ja="無料で、アプリ内課金なし。">Free, with no in-app purchases. </span><a href="#private-cloud" data-label-en="Private" data-label-ja="プライベート">Private</a><span data-label-en=". No sign-up or API key." data-label-ja="。登録もAPIキーも不要。">. No sign-up or API key.</span></div>
+    </section>
+
+    <section class="sasu-section">
+      <figure class="yubi-demo">
+        <div class="yubi-demo-tabs" role="tablist" aria-label="Demo" data-aria-label-en="Demo" data-aria-label-ja="デモ">
+          <button class="yubi-demo-tab" type="button" role="tab" id="tab-screen" aria-controls="panel-screen" aria-selected="true" data-demo="screen" data-label-en="On screen" data-label-ja="画面を翻訳">On screen</button>
+          <button class="yubi-demo-tab" type="button" role="tab" id="tab-keyboard" aria-controls="panel-keyboard" aria-selected="false" tabindex="-1" data-demo="keyboard" data-label-en="As you type" data-label-ja="入力を翻訳">As you type</button>
+        </div>
+        <div class="yubi-demo-label" data-demo-part="screen" data-label-en="Use the Action Button to translate what’s on screen." data-label-ja="アクションボタンで画面上の内容を翻訳。">Use the Action Button to translate what’s on screen.</div>
+        <div class="yubi-demo-label" data-demo-part="keyboard" hidden data-label-en="Select what you typed and translate it with the Sasu keyboard." data-label-ja="入力した文を選択して、Sasuキーボードで翻訳。">Select what you typed and translate it with the Sasu keyboard.</div>
+        <div class="phone-wrap" id="yubi-demo">
+          <label class="action-label" for="action-button" data-demo-part="screen">
+            <span data-label-en="Action Button" data-label-ja="アクションボタン">Action Button</span>
+            <span class="action-label-arrow" aria-hidden="true">→</span>
+          </label>
+          <button class="action-button" id="action-button" type="button" aria-label="Action Button" data-aria-label-en="Action Button" data-aria-label-ja="アクションボタン" data-demo-part="screen"></button>
+          <label class="action-label tap-label" for="translate-button" data-demo-part="keyboard" hidden>
+            <span data-label-en="Tap to translate" data-label-ja="タップで翻訳">Tap to translate</span>
+            <span class="action-label-arrow" aria-hidden="true">→</span>
+          </label>
+          <div class="phone">
+            <div class="phone-screen" id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" data-demo-part="screen">
+              <div class="notice">
+                <div class="notice-kicker" data-label-en="Notice" data-label-ja="お知らせ">Notice</div>
+                <h3>本日の受付は17時までです</h3>
+                <p>窓口でのお手続きにはマイナンバーカードをお持ちください。</p>
+                <p>混雑時は番号札をお取りのうえ、お待ちください。</p>
+              </div>
+              <div class="translation" hidden>
+                <div class="translation-label" data-label-en="Summary" data-label-ja="要約">Summary</div>
+                <p data-label-en="Reception closes at 5 p.m. today. Bring your My Number card." data-label-ja="本日の受付は17時まで。マイナンバーカードが必要です。">Reception closes at 5 p.m. today. Bring your My Number card.</p>
+                <div class="translation-label" data-label-en="Translation" data-label-ja="翻訳">Translation</div>
+                <p data-label-en="Today’s reception is until 5:00 p.m. Please bring your My Number card for counter procedures. If it is crowded, take a numbered ticket and wait." data-label-ja="Today’s reception is until 5:00 p.m. Please bring your My Number card for counter procedures. If it is crowded, take a numbered ticket and wait.">Today’s reception is until 5:00 p.m. Please bring your My Number card for counter procedures. If it is crowded, take a numbered ticket and wait.</p>
+              </div>
+            </div>
+            <div class="phone-screen kb-screen" id="panel-keyboard" role="tabpanel" aria-labelledby="tab-keyboard" data-demo-part="keyboard" hidden>
+              <div class="compose">
+                <div class="compose-kicker" data-label-en="New message" data-label-ja="新規メッセージ">New message</div>
+                <div class="compose-field" aria-live="polite"><span class="compose-text is-selected" lang="en">Could you tell me where the nearest train station is</span></div>
+              </div>
+              <div class="yubi-kb">
+                <div class="yubi-kb-row">
+                  <span class="yubi-kb-pill"><span class="yubi-kb-pill-label" data-label-en="Language" data-label-ja="言語">Language</span><span data-label-en="Japanese" data-label-ja="日本語">Japanese</span></span>
+                  <span class="yubi-kb-pill"><span class="yubi-kb-pill-label" data-label-en="Tone" data-label-ja="トーン">Tone</span><span data-label-en="Polite" data-label-ja="丁寧">Polite</span></span>
+                </div>
+                <button class="yubi-kb-translate" id="translate-button" type="button" data-label-en="Translate Selection" data-label-ja="選択範囲を翻訳">Translate Selection</button>
+                <div class="yubi-kb-row" aria-hidden="true">
+                  <span class="yubi-kb-key"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5S9.4 5.9 12 3.5z"/></svg></span>
+                  <span class="yubi-kb-gap"></span>
+                  <span class="yubi-kb-key" data-label-en="Delete" data-label-ja="削除">Delete</span>
+                  <span class="yubi-kb-key" data-label-en="Return" data-label-ja="改行">Return</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="demo-reset" type="button" hidden data-label-en="Reset demo" data-label-ja="デモをリセット">Reset demo</button>
+        <figcaption class="yubi-caption"><span data-label-en="Translated by " data-label-ja="翻訳は">Translated by </span><a href="#private-cloud">Sasu Private Cloud</a><span data-label-en=": " data-label-ja="で。">: </span><span class="yubi-caption-rest" data-label-en="free, and encrypted on your iPhone." data-label-ja="無料で、iPhone上で暗号化されます。">free, and encrypted on your iPhone.</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="yubi-cloud" id="private-cloud" aria-labelledby="private-cloud-title">
+      <p class="yubi-cloud-kicker" data-label-en="NEW" data-label-ja="新機能">NEW</p>
+      <h2 id="private-cloud-title">Sasu Private Cloud</h2>
+      <p><span data-label-en="Your iPhone encrypts what you translate and sends it to a private hardware enclave run by " data-label-ja="翻訳する内容はiPhone上で暗号化され、">Your iPhone encrypts what you translate and sends it to a private hardware enclave run by </span><a href="https://tinfoil.sh">Tinfoil</a><span data-label-en=". It’s built so that neither Tinfoil nor Sasu’s server can read it." data-label-ja="が運用するプライベートなハードウェアエンクレーブに送信されます。TinfoilもSasuのサーバーも内容を読めない仕組みです。">. It’s built so that neither Tinfoil nor Sasu’s server can read it.</span></p>
+      <ol class="yubi-path" aria-label="Where a translation goes" data-aria-label-en="Where a translation goes" data-aria-label-ja="翻訳する内容の行き先">
+        <li class="yubi-path-stop">
+          <span class="yubi-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M10.8 18.5h2.4"/></svg></span>
+          <span class="yubi-path-name" data-label-en="Your iPhone" data-label-ja="あなたの&#8203;iPhone">Your iPhone</span>
+          <span class="yubi-path-does" data-label-en="Checks the enclave, then encrypts" data-label-ja="エンクレーブを&#8203;確認して暗号化">Checks the enclave, then encrypts</span>
+        </li>
+        <li class="yubi-path-stop">
+          <span class="yubi-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6.5" rx="1.8"/><rect x="4" y="13" width="16" height="6.5" rx="1.8"/><path d="M7.5 7.75h.01M7.5 16.25h.01"/></svg></span>
+          <span class="yubi-path-name" data-label-en="Sasu’s server" data-label-ja="Sasuの&#8203;サーバー">Sasu’s server</span>
+          <span class="yubi-path-does" data-label-en="Passes it on, but can’t read it" data-label-ja="中継のみで、&#8203;内容は読めない">Passes it on, but can’t read it</span>
+        </li>
+        <li class="yubi-path-stop">
+          <span class="yubi-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx="0.8"/><path d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/></svg></span>
+          <span class="yubi-path-name" data-label-en="Tinfoil’s enclave" data-label-ja="Tinfoilの&#8203;エンクレーブ">Tinfoil’s enclave</span>
+          <span class="yubi-path-does" data-label-en="Translates inside secure hardware" data-label-ja="隔離された&#8203;環境で翻訳">Translates inside secure hardware</span>
+        </li>
+        <li class="yubi-path-packet" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5.5" y="11" width="13" height="9.5" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg></li>
+      </ol>
+      <div class="yubi-cloud-facts">
+        <p><span class="yubi-cloud-fact" data-label-en="Free" data-label-ja="無料">Free</span><span data-label-en="no in&#8209;app purchases" data-label-ja="アプリ内課金なし">no in&#8209;app purchases</span></p>
+        <p><span class="yubi-cloud-fact">100</span><span data-label-en="translations a day" data-label-ja="1日の翻訳回数">translations a day</span></p>
+        <p><span class="yubi-cloud-fact">0</span><span data-label-en="sign-ups or API keys" data-label-ja="登録・APIキー">sign-ups or API keys</span></p>
+      </div>
+    </section>
+
+    <section class="yubi-detail">
+      <h3 data-label-en="Free, up to 100 translations a day" data-label-ja="無料、1日100回まで">Free, up to 100 translations a day</h3>
+      <p data-label-en="Sasu Private Cloud is on from the start, with nothing to sign up for and no API key to paste in. Each iPhone gets 100 translations a day, shared by the app and the keyboard. The count starts over at midnight UTC." data-label-ja="Sasu Private Cloudは最初からオンです。登録も、APIキーの貼り付けも必要ありません。iPhone 1台につき1日100回まで翻訳でき、アプリとキーボードの合計で数えます。回数は協定世界時（UTC）の午前0時にリセットされます。">Sasu Private Cloud is on from the start, with nothing to sign up for and no API key to paste in. Each iPhone gets 100 translations a day, shared by the app and the keyboard. The count starts over at midnight UTC.</p>
+    </section>
+
+    <section class="yubi-detail">
+      <h3 data-label-en="Checked before anything is sent" data-label-ja="送信する前に確認">Checked before anything is sent</h3>
+      <p data-label-en="Before sending anything, Sasu checks which code the enclave is running, then encrypts your text or screenshot so that only that enclave can read it. Sasu’s server passes it along and counts it toward your 100, and never sees what it says." data-label-ja="送信する前に、Sasuはエンクレーブでどのコードが動いているかを確認し、そのエンクレーブだけが読めるようにテキストやスクリーンショットを暗号化します。Sasuのサーバーはそれを中継して1日100回の枠に数えるだけで、内容を見ることはありません。">Before sending anything, Sasu checks which code the enclave is running, then encrypts your text or screenshot so that only that enclave can read it. Sasu’s server passes it along and counts it toward your 100, and never sees what it says.</p>
+    </section>
+
+    <section class="yubi-detail">
+      <h3 data-label-en="An open model, run by Tinfoil" data-label-ja="Tinfoilが動かすオープンモデル">An open model, run by Tinfoil</h3>
+      <p data-label-en="The translating is done by an open model, DeepSeek V4.1 Flash, running inside Tinfoil’s enclave. Nothing is sent to the model’s maker." data-label-ja="翻訳するのは、Tinfoilのエンクレーブの中で動くオープンモデル（DeepSeek V4.1 Flash）です。モデルの開発元には何も送信されません。">The translating is done by an open model, DeepSeek V4.1 Flash, running inside Tinfoil’s enclave. Nothing is sent to the model’s maker.</p>
+      <p><span data-label-en="This rests on hardware your iPhone can check rather than on a promise alone. It has limits: Sasu can check the enclave’s attestation, but not the hardware itself. It works the same way as Karui Private Cloud, which " data-label-ja="これは約束だけでなく、iPhoneが確かめられるハードウェアに支えられています。限界もあります。Sasuが確かめられるのはエンクレーブの証明であって、ハードウェアそのものではありません。仕組みはKarui Private Cloudと同じで、">This rests on hardware your iPhone can check rather than on a promise alone. It has limits: Sasu can check the enclave’s attestation, but not the hardware itself. It works the same way as Karui Private Cloud, which </span><a href="https://karui.jp/technotes/kn010" data-label-en="Karui’s tech note KN010" data-label-ja="Karuiの技術ノートKN010">Karui’s tech note KN010</a><span data-label-en=" describes in detail." data-label-ja="に詳しくまとめています。"> describes in detail.</span></p>
+    </section>
+
+    <section class="yubi-detail">
+      <h2 data-label-en="What it does:" data-label-ja="できること：">What it does:</h2>
+      <p data-label-en="Press the Action Button and Sasu summarizes and translates what’s on screen into your iPhone’s language. In any app, switch to the Sasu keyboard, select what you typed, and translate it into Japanese, Korean, Chinese, English, Tagalog, Spanish, French, or German, in a polite or casual tone." data-label-ja="アクションボタンを押すと、画面上の内容をiPhoneの言語で要約・翻訳します。どのアプリでも、Sasuキーボードに切り替えて入力した文を選択すれば、日本語、韓国語、中国語、英語、タガログ語、スペイン語、フランス語、ドイツ語に、丁寧またはカジュアルなトーンで翻訳できます。">Press the Action Button and Sasu summarizes and translates what’s on screen into your iPhone’s language. In any app, switch to the Sasu keyboard, select what you typed, and translate it into Japanese, Korean, Chinese, English, Tagalog, Spanish, French, or German, in a polite or casual tone.</p>
+    </section>
+
+    <section class="yubi-detail">
+      <h2 data-label-en="Privacy:" data-label-ja="プライバシー：">Privacy:</h2>
+      <p data-label-en="Sasu sends a screenshot or selected text only when you ask, and collects no analytics. With Sasu Private Cloud, Sasu’s server keeps an anonymous ID for your copy of Sasu and a count of its requests each day, and never what you translate. If you switch to OpenAI or Claude with your own API key, the key stays in your iPhone’s Keychain and requests go straight from your iPhone to them." data-label-ja="Sasuは、指示したときだけスクリーンショットまたは選択したテキストを送信し、分析データは収集しません。Sasu Private Cloudでは、SasuのサーバーはあなたのSasuの匿名IDと1日ごとのリクエスト数だけを保存し、翻訳する内容は保存しません。自分のAPIキーでOpenAIやClaudeに切り替えた場合、キーはiPhoneのキーチェーンに保存され、リクエストはiPhoneから各社へ直接送信されます。">Sasu sends a screenshot or selected text only when you ask, and collects no analytics. With Sasu Private Cloud, Sasu’s server keeps an anonymous ID for your copy of Sasu and a count of its requests each day, and never what you translate. If you switch to OpenAI or Claude with your own API key, the key stays in your iPhone’s Keychain and requests go straight from your iPhone to them.</p>
+      <p class="privacy-source"><span data-label-en="The source code is on GitHub, for both " data-label-ja="ソースコードは、">The source code is on GitHub, for both </span><a href="https://github.com/littlebobert/yubi" data-label-en="the app" data-label-ja="アプリ">the app</a><span data-label-en=" and " data-label-ja="も"> and </span><a href="https://github.com/littlebobert/yubi-backend" data-label-en="Sasu’s server" data-label-ja="Sasuのサーバー">Sasu’s server</a><span data-label-en="." data-label-ja="もGitHubで公開しています。">.</span></p>
+    </section>
+
+    <section class="yubi-detail">
+      <h2 data-label-en="Requirements:" data-label-ja="動作要件：">Requirements:</h2>
+      <p data-label-en="Requires iPhone with iOS 17 or newer and an internet connection. Enable Sasu Keyboard in Settings and grant Full Access for translation. Screenshot translation uses the Shortcuts app." data-label-ja="iOS 17以降のiPhoneとインターネット接続が必要です。設定でSasuキーボードを有効にし、翻訳のためにフルアクセスを許可してください。スクリーンショット翻訳にはショートカットアプリを使います。">Requires iPhone with iOS 17 or newer and an internet connection. Enable Sasu Keyboard in Settings and grant Full Access for translation. Screenshot translation uses the Shortcuts app.</p>
+    </section>
+
+    <section class="yubi-detail">
+      <h2 data-label-en="Also for Mac:" data-label-ja="Mac版もあります：">Also for Mac:</h2>
+      <p><span data-label-en="Sasu for Mac explains websites, forms and apps in another language, right on your screen. " data-label-ja="Mac版Sasuは、外国語のWebサイト・フォーム・アプリを画面上でそのまま案内します。">Sasu for Mac explains websites, forms and apps in another language, right on your screen. </span><a href="sasu.html" data-label-en="See Sasu for Mac." data-label-ja="Mac版Sasuを見る。">See Sasu for Mac.</a></p>
+    </section>
+
+    <section class="yubi-detail yubi-download-again">
+      <a class="download-link" data-product="yubi" data-product-action="join-testflight" href="https://testflight.apple.com/join/f1tdPGTj" data-label-en="Join the Beta" data-label-ja="ベータに参加">Join the Beta</a>
+      <div class="small-note" data-label-en="Free, with no in-app purchases." data-label-ja="無料で、アプリ内課金はありません。">Free, with no in-app purchases.</div>
+    </section>
+
+    <footer class="yubi-footer">
+      <p class="footer-links"><a href="sasu-iphone-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="sasu-iphone-support.html" data-label-en="Support" data-label-ja="サポート">Support</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="https://github.com/littlebobert/yubi" data-label-en="App Source" data-label-ja="アプリのソース">App Source</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="https://github.com/littlebobert/yubi-backend" data-label-en="Server Source" data-label-ja="サーバーのソース">Server Source</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="https://tinfoil.sh">Tinfoil</a></p>
+      <p class="sasu-maker"><span class="sasu-maker-marks"><a href="https://karui.jp/seal" class="sasu-maker-link" aria-label="About the name seal"><img class="sasu-maker-seal" src="assets/karui-seal.png?v=10" alt="" width="24" height="51"></a></span><span class="sasu-maker-text"><span data-label-en="Designed by " data-label-ja="東京の個人開発者 ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作"> in Tokyo</span></span></p>
+    </footer>
+  </main>
+
+  <script>
+    const supportedLanguages = ['en', 'ja'];
+    const languageSwitch = document.querySelector('.language-switch');
+    let currentLanguage = 'en';
+
+    function preferredLanguage() {
+      const language = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
+      return language.startsWith('ja') ? 'ja' : 'en';
+    }
+
+    function setLanguage(language, persist = true) {
+      const selected = supportedLanguages.includes(language) ? language : 'en';
+      document.querySelectorAll('[data-label-en][data-label-ja]').forEach((element) => {
+        const label = selected === 'ja' ? element.dataset.labelJa : element.dataset.labelEn;
+        if (element instanceof HTMLMetaElement) element.content = label;
+        else element.textContent = label;
+      });
+      document.querySelectorAll('[data-aria-label-en][data-aria-label-ja]').forEach((element) => {
+        element.setAttribute('aria-label', selected === 'ja' ? element.dataset.ariaLabelJa : element.dataset.ariaLabelEn);
+      });
+      document.documentElement.lang = selected;
+      currentLanguage = selected;
+      languageSwitch.textContent = selected === 'ja' ? 'English' : '日本語';
+      languageSwitch.setAttribute('aria-label', selected === 'ja' ? 'Switch to English' : '日本語に切り替える');
+      if (persist) localStorage.setItem('sasu-language', selected);
+    }
+
+    languageSwitch.addEventListener('click', () => setLanguage(currentLanguage === 'ja' ? 'en' : 'ja'));
+    // The choice is shared with Sasu for Mac's page, which also offers Chinese; this page
+    // shows English for those.
+    const savedLanguage = localStorage.getItem('sasu-language');
+    setLanguage(savedLanguage ? (supportedLanguages.includes(savedLanguage) ? savedLanguage : 'en') : preferredLanguage(), false);
+
+    // The demo: the Action Button translating a notice on screen, or the Sasu keyboard
+    // translating a selected draft. One shows at a time.
+    const demo = document.querySelector('#yubi-demo');
+    const demoParts = document.querySelectorAll('[data-demo-part]');
+    const demoTabs = [...document.querySelectorAll('.yubi-demo-tab')];
+    const actionButton = document.querySelector('#action-button');
+    const translation = document.querySelector('.translation');
+    const translateButton = document.querySelector('#translate-button');
+    const composeText = document.querySelector('.compose-text');
+    const resetButton = document.querySelector('.demo-reset');
+    // What the keyboard was given, and what Sasu Private Cloud answered with Polite on.
+    const draft = composeText.textContent;
+    const draftInJapanese = '一番近い駅はどこか教えていただけますか。';
+    const translateLabels = {
+      ready: { en: 'Translate Selection', ja: '選択範囲を翻訳' },
+      working: { en: 'Translating', ja: '翻訳中' },
+      done: { en: 'Select text to translate', ja: '翻訳するテキストを選択' },
+    };
+    let currentDemo = 'screen';
+    let translateTimer = 0;
+
+    function setTranslateButton(state) {
+      translateButton.dataset.labelEn = translateLabels[state].en;
+      translateButton.dataset.labelJa = translateLabels[state].ja;
+      translateButton.textContent = translateLabels[state][currentLanguage];
+      translateButton.disabled = state !== 'ready';
+    }
+
+    function resetDemo() {
+      clearTimeout(translateTimer);
+      translation.hidden = true;
+      actionButton.disabled = false;
+      actionButton.classList.remove('is-pressed');
+      composeText.textContent = draft;
+      composeText.lang = 'en';
+      composeText.classList.add('is-selected');
+      composeText.classList.remove('is-working');
+      setTranslateButton('ready');
+      demo.classList.remove('is-done');
+      resetButton.hidden = true;
+    }
+
+    function showDemo(name) {
+      currentDemo = name;
+      resetDemo();
+      demoParts.forEach((part) => { part.hidden = part.dataset.demoPart !== name; });
+      demoTabs.forEach((tab) => {
+        const selected = tab.dataset.demo === name;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+    }
+
+    demoTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => showDemo(tab.dataset.demo));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        const next = demoTabs[(index + (event.key === 'ArrowRight' ? 1 : demoTabs.length - 1)) % demoTabs.length];
+        showDemo(next.dataset.demo);
+        next.focus();
+        event.preventDefault();
+      });
+    });
+
+    actionButton.addEventListener('click', () => {
+      translation.hidden = false;
+      actionButton.disabled = true;
+      actionButton.classList.add('is-pressed');
+      demo.classList.add('is-done');
+      resetButton.hidden = false;
+    });
+
+    translateButton.addEventListener('click', () => {
+      setTranslateButton('working');
+      demo.classList.add('is-done');
+      composeText.classList.add('is-working');
+      translateTimer = setTimeout(() => {
+        composeText.textContent = draftInJapanese;
+        composeText.lang = 'ja';
+        composeText.classList.remove('is-selected', 'is-working');
+        setTranslateButton('done');
+        resetButton.hidden = false;
+      }, 700);
+    });
+
+    resetButton.addEventListener('click', () => {
+      resetDemo();
+      (currentDemo === 'screen' ? actionButton : translateButton).focus();
+    });
+  </script>
+  <script src="product-click-tracking.js"></script>
+  <script src="yubi-animated-icon.js?v=1"></script>
+</body>
+
+</html>

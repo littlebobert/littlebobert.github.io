@@ -30,8 +30,9 @@ const assetFiles = [
   'kaketa-qr-seal.png',
   'kaketa-qr-seal-name.png',
   'kaketa-qr-seal.json',
-  // The maker's photo and name seal, shared with Karui's page.
+  // The maker's photo no page shows any more, kept for copies of the pages still in caches.
   'karui-developer.jpg',
+  // The maker's name seal, shared with Karui's page.
   'karui-seal.png',
   'karui-seal-large.png',
   'kaketa-seal-tagline.png',

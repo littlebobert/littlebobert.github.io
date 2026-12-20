@@ -32,8 +32,9 @@ const assetFiles = [
   'umete-landing-fill.webp',
   'umete-landing-remembers.webp',
   'umete-landing-private.webp',
-  // The maker's photo and name seal, shared with Karui's page.
+  // The maker's photo no page shows any more, kept for copies of the pages still in caches.
   'karui-developer.jpg',
+  // The maker's name seal, shared with Karui's page.
   'karui-seal.png',
 ];
 

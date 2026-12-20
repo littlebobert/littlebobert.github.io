@@ -357,15 +357,7 @@ body.sasu-site {
   gap: 6pt;
 }
 
-.sasu-maker-photo {
-  width: 40px;
-  height: 51px;
-  border-radius: 5px;
-  object-fit: cover;
-  flex: none;
-}
-
-/* A surname seal beside the photo, as tall and with the same corners. */
+/* A surname seal under the maker’s name. */
 .sasu-maker-seal {
   width: 24px;
   height: 51px;
@@ -378,13 +370,9 @@ body.sasu-site {
   color: black;
 }
 
-/* The photo and seal are links; the pointer covers all of each, not just the drawn lines. */
+/* The seal is a link; the pointer covers all of it, not just the drawn lines. */
 .sasu-maker-link {
   display: flex;
   flex: none;
   cursor: pointer;
-}
-
-.sasu-maker-link + .sasu-maker-link {
-  margin-left: -2pt;
 }

@@ -27,8 +27,9 @@ const assetFiles = [
   'shadan-demo-poster.jpg',
   // The header icon: the app icon's body at 3x of 56 points.
   'shadan-icon-header.png',
-  // The maker's photo and name seal in the footer, as on Karui's pages.
+  // The maker's photo no page shows any more, kept for copies of the pages still in caches.
   'karui-developer.jpg',
+  // The maker's name seal in the footer, as on Karui's pages.
   'karui-seal.png',
 ];
 

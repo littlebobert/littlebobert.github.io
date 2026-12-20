@@ -101,7 +101,7 @@ test('the icon opens the QR page, whose seal turns into a tested code', async ()
 test('the footer seal opens a page with the bigger copy', async () => {
   const homePage = await readOutputFile('index.html');
   assert.match(homePage, /<a href="\/seal" class="kaketa-seal-trigger"/);
-  assert.match(homePage, /<img class="kaketa-maker-photo" src="\/assets\/karui-developer\.jpg\?v=\d+"/);
+  assert.doesNotMatch(homePage, /kaketa-maker-photo|karui-developer/);
   const sealPage = await readOutputFile('seal/index.html');
   assert.match(sealPage, /<link rel="canonical" href="https:\/\/kaketa\.jp\/seal">/);
   assert.match(sealPage, /<img src="\/assets\/karui-seal-large\.png\?v=\d+"/);

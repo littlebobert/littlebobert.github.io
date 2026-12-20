@@ -1,4 +1,4 @@
-// Plays the header's pencil sketch for Yubi, except with Reduce Motion or while the page
+// Plays the header's ink-printed shogi pawn for Sasu for iPhone, except with Reduce Motion or while the page
 // is hidden. The still underneath shows until the video is playing.
 (() => {
   const clip = document.querySelector('.yubi-sketch-icon video');

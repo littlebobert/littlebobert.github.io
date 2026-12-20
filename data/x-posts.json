@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T19:09:31.369Z",
+  "updatedAt": "2026-12-20T19:23:22.974Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
@@ -491,31 +491,6 @@
           "alt": "",
           "type": "video",
           "image": "assets/generated/x/mine-post-2126950944118276493-14.webp"
-        }
-      ]
-    },
-    {
-      "id": "2126801354786226515",
-      "text": "I miss the old Apple, straight from ‘tino Apple.\nSteve in control Apple, products with soul Apple.\nI hate the new Apple, the bad News Apple.\nThe always shrewd Apple, Eddy Cue’s Apple,\nI miss the sweet Apple, creative feats Apple,\nI gotta say at that time I’d have liked to work at https://t.co/1YV1DqBkAk",
-      "createdAt": "2026-11-28T22:12:11.000Z",
-      "url": "https://x.com/_bobertdowney/status/2126801354786226515",
-      "urls": [
-        {
-          "url": "https://t.co/1YV1DqBkAk",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2126801354786226515/photo/1",
-          "displayUrl": "pic.x.com/1YV1DqBkAk",
-          "start": 281,
-          "end": 304
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": [
-        {
-          "alt": "",
-          "type": "photo",
-          "image": "assets/generated/x/mine-post-2126801354786226515-0.webp"
         }
       ]
     }

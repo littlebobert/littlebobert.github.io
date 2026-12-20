@@ -1,18 +1,12 @@
 {
-  "version": "1.3.6",
-  "date": "December 16, 2026",
+  "version": "1.3.7",
+  "date": "December 19, 2026",
   "notes": {
     "en": [
-      "With Siri AI on iOS 27.3, you can ask Siri what you missed, have it search your messages and notifications, or open History, all of it or one category.",
-      "Tapping one of Siri's cards opens that notification in History.",
-      "Karui Private Cloud's daily limit is now 500, up from 300.",
-      "Settings → Cloud Categorization shows a changed limit right away, instead of after the iPhone's token is next renewed."
+      "Karui has a new icon, designed by Japanese artist @tae___art (Instagram)."
     ],
     "ja": [
-      "iOS 27.3のSiri AIで、見逃した通知をSiriに尋ねたり、メッセージや通知を検索してもらったり、履歴をすべて、またはカテゴリを選んで開いたりできるようになりました。",
-      "Siriが表示したカードをタップすると、その通知が履歴で開きます。",
-      "Karui Private Cloudの1日あたりの上限を300から500に引き上げました。",
-      "「設定」→「クラウド分類」で、iPhoneのトークンが次回更新されるのを待たず、変更後の上限がすぐに表示されるようになりました。"
+      "Karuiのアイコンが新しくなりました。日本のアーティスト @tae___art（Instagram）によるデザインです。"
     ]
   }
 }

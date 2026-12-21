@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.5.3</title>
+            <pubDate>Tue, 22 Dec 2026 06:42:08 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>123</sparkle:version>
+            <sparkle:shortVersionString>1.5.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Karui Private Cloud uses Tinfoil's latest SDK, so it keeps working when Tinfoil moves to its new attestation on January 16.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.3/Karui-1.5.3-mac.zip" length="18865955" type="application/octet-stream" sparkle:edSignature="0Mb9AscOTiObvM1Sc8wes2bTU9IpcCt9DC3hBHh/6mxZWtCFNgpp3Z0TCbOsusMFit7RPH5xYD9fN991j+rfCQ=="/>
+        </item>
+        <item>
             <title>1.5.2</title>
             <pubDate>Sat, 19 Dec 2026 20:47:35 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,19 +37,6 @@
             <description sparkle:format="markdown"><![CDATA[- Karui has a new icon designed by Japanese artist @tae___art (Instagram).
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.1/Karui-1.5.1-mac.zip" length="18835753" type="application/octet-stream" sparkle:edSignature="MWe117U3ozmnQ9e8o50614tuI/VbLs+VgEPkJC21Cq+VhryQmybqRX5IQ5BSX6N2U2qX8pXzX/RCqGB6ikKZDQ=="/>
-        </item>
-        <item>
-            <title>1.5.0</title>
-            <pubDate>Sun, 13 Dec 2026 19:45:00 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>120</sparkle:version>
-            <sparkle:shortVersionString>1.5.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- A Slack post whose iPhone notification begins with its #channel now shows once and opens at the message, instead of also appearing as a copy that only opened Slack.
-- Slack group messages that reach both your Mac and your iPhone now show once, with the link to the message.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.0/Karui-1.5.0-mac.zip" length="16155495" type="application/octet-stream" sparkle:edSignature="em++qswgHSW5dI2dfBSHB2M2U3s76v9JM/C8liaiAtHKfMX9FzmmAFSdjrqabcp6tOFIs89aQa52dUGJ2yMwCA=="/>
         </item>
     </channel>
 </rss>

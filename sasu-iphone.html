@@ -441,6 +441,9 @@
 
 
     .yubi-download-again { padding-top: 10pt; text-align: center; }
+    /* Apple's App Store badge, as on the Karui pages; its picture follows the language. */
+    .app-store-badge { display: inline-block; vertical-align: middle; line-height: 0; }
+    .app-store-badge img { display: block; height: 40px; width: auto; }
     /* Release notes, as on the Mac page: closed until asked for. */
     .release-notes summary { cursor: pointer; font-weight: bold; font-size: 10pt; margin: 0; padding-bottom: 5pt; }
     .release-notes h3 { display: inline-block; }
@@ -488,7 +491,7 @@
         </div>
       </div>
       <div class="sasu-tagline" data-label-en="Press the Action Button to translate what’s on screen. Translate what you type, in any app." data-label-ja="アクションボタンを押して画面を翻訳。どのアプリでも、入力した文を翻訳。">Press the Action Button to translate what’s on screen. Translate what you type, in any app.</div>
-      <a class="download-link" data-product="yubi" data-product-action="join-testflight" href="https://testflight.apple.com/join/f1tdPGTj" data-label-en="Join the Beta" data-label-ja="ベータに参加">Join the Beta</a>
+      <a class="app-store-badge" data-product="yubi" data-product-action="download-ios" href="https://apps.apple.com/app/sasu-screen-translator/id6788248994"><img src="/assets/karui-app-store-badge-en.svg?v=1" data-src-en="/assets/karui-app-store-badge-en.svg?v=1" data-src-ja="/assets/karui-app-store-badge-ja.svg?v=1" alt="Download on the App Store" data-alt-en="Download on the App Store" data-alt-ja="App Storeからダウンロード" height="40"></a>
       <div class="small-note yubi-pitch"><span data-label-en="Free, with no in-app purchases. " data-label-ja="無料で、アプリ内課金なし。">Free, with no in-app purchases. </span><a href="#private-cloud" data-label-en="Private" data-label-ja="プライベート">Private</a><span data-label-en=". No sign-up or API key." data-label-ja="。登録もAPIキーも不要。">. No sign-up or API key.</span></div>
     </section>
 
@@ -629,7 +632,7 @@
     </section>
 
     <section class="yubi-detail yubi-download-again">
-      <a class="download-link" data-product="yubi" data-product-action="join-testflight" href="https://testflight.apple.com/join/f1tdPGTj" data-label-en="Join the Beta" data-label-ja="ベータに参加">Join the Beta</a>
+      <a class="app-store-badge" data-product="yubi" data-product-action="download-ios" href="https://apps.apple.com/app/sasu-screen-translator/id6788248994"><img src="/assets/karui-app-store-badge-en.svg?v=1" data-src-en="/assets/karui-app-store-badge-en.svg?v=1" data-src-ja="/assets/karui-app-store-badge-ja.svg?v=1" alt="Download on the App Store" data-alt-en="Download on the App Store" data-alt-ja="App Storeからダウンロード" height="40"></a>
       <div class="small-note" data-label-en="Free, with no in-app purchases." data-label-ja="無料で、アプリ内課金はありません。">Free, with no in-app purchases.</div>
     </section>
 
@@ -655,6 +658,10 @@
         const label = selected === 'ja' ? element.dataset.labelJa : element.dataset.labelEn;
         if (element instanceof HTMLMetaElement) element.content = label;
         else element.textContent = label;
+      });
+      document.querySelectorAll('img[data-src-en][data-src-ja]').forEach((image) => {
+        image.src = selected === 'ja' ? image.dataset.srcJa : image.dataset.srcEn;
+        image.alt = selected === 'ja' ? image.dataset.altJa : image.dataset.altEn;
       });
       document.querySelectorAll('[data-aria-label-en][data-aria-label-ja]').forEach((element) => {
         element.setAttribute('aria-label', selected === 'ja' ? element.dataset.ariaLabelJa : element.dataset.ariaLabelEn);

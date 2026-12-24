@@ -1027,8 +1027,8 @@ function setLanguage(language) {
   });
   // Matches the static <title> for English, so the rendered title and the indexed one agree.
   document.title = currentLanguage === 'ja'
-    ? 'Justin Garcia、東京のプロダクトエンジニア'
-    : 'Justin Garcia, product engineer in Tokyo';
+    ? 'Justin Garcia、東京のモバイルソフトウェアエンジニア'
+    : 'Justin Garcia, mobile software engineer in Tokyo';
   localStorage.setItem('site-language', currentLanguage);
   if (selectedMapCountryCode) {
     selectedMapPlace = getRegionName(selectedMapCountryCode);

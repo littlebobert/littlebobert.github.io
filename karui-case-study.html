@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="classic">
+
+<head>
+  <meta charset="utf-8">
+  <title>Karui: a case study by Justin Garcia</title>
+  <link rel="icon" href="assets/karui-bell-favicon.png?v=1" type="image/png">
+  <link rel="apple-touch-icon" href="assets/karui-bell-icon.png?v=1">
+  <link href="style.css?v=169" rel="stylesheet">
+  <link href="karui-animated-icon.css?v=2" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://onemorething.tokyo/karui-case-study.html">
+  <meta name="description" content="How I built Karui, a private notification filter for iPhone and Mac: testing the AI on my own notifications, finding out why people install it, and what I got wrong.">
+  <meta property="og:title" content="Karui: a case study">
+  <meta property="og:description" content="How I built a private notification filter for iPhone and Mac, and what I got wrong.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://onemorething.tokyo/karui-case-study.html">
+  <meta property="og:image" content="https://karui.jp/assets/karui-social.png?v=12">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .case-study { padding-bottom: 32pt; }
+    .case-study h1 { margin: 0; font-size: 12pt; line-height: 1.3; }
+    .case-study h2 { margin: 20pt 0 0; font-size: 10pt; line-height: 1.4; }
+    .case-study p { margin: 7pt 0 0; }
+    .case-study ul, .case-study ol { margin: 7pt 0 0; padding-left: 18pt; }
+    .case-study li + li { margin-top: 4pt; }
+    .case-study .byline, .case-study .note { color: #555; font-size: 9pt; }
+    .case-header { display: flex; align-items: center; gap: 12pt; margin-bottom: 14pt; }
+    .case-study .case-header .byline { margin: 2pt 0 0; }
+    .case-study table { width: 100%; margin: 10pt 0 0; border-collapse: collapse; font-size: 9pt; line-height: 1.45; }
+    .case-study caption { padding-bottom: 4pt; font-weight: bold; text-align: left; }
+    .case-study th, .case-study td { padding: 4pt 8pt 4pt 0; border-top: 1px solid #ddd; text-align: left; vertical-align: top; font-weight: normal; }
+    .case-study thead th, .case-study thead td { border-top: 0; color: #555; }
+    .case-study .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .case-study .bar-cell { width: 42%; vertical-align: middle; padding-right: 0; }
+    .case-study .bar { display: block; height: 10px; border-radius: 0 4px 4px 0; background: #333; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cpi { margin-top: 12pt; }
+    .cpi-buttons { display: flex; gap: 5pt; }
+    .cpi-buttons[hidden] { display: none; }
+    .case-study .cpi-buttons button { appearance: none; -webkit-appearance: none; margin: 0; padding: 3pt 8pt; border: 1px solid #aaa; border-radius: 4px; background: #fff; box-shadow: none; color: #000; font: inherit; font-size: 9pt; cursor: pointer; transform: none; }
+    .case-study .cpi-buttons button[aria-pressed="true"] { border-color: #000; background: #000; color: #fff; }
+    .case-study .cpi-buttons button:focus-visible { outline: 2px solid #2a78d6; outline-offset: 2px; }
+    .cpi [data-region="us"] .bar { background: #2a78d6; }
+    .cpi [data-region="jp"] .bar { background: #c8371f; }
+    /* Both, without the script: a period's two rows read as a pair, with its dates once. */
+    .cpi[data-view="both"] [data-region="us"] > * { padding-bottom: 1pt; }
+    .cpi[data-view="both"] [data-region="jp"] > * { padding-top: 1pt; border-top: 0; }
+    .cpi[data-view="both"] [data-region="jp"] .period { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .cpi[data-view="us"] [data-region="jp"], .cpi[data-view="jp"] [data-region="us"], .cpi:not([data-view="both"]) .region { display: none; }
+    @media (max-width: 480px) {
+      .case-study .bar-cell { width: 24%; }
+      .case-study .cpi th, .case-study .cpi td { padding-right: 6pt; font-size: 8pt; }
+      .case-study .cpi .bar-cell { padding-right: 0; }
+    }
+    @media print { .cpi-buttons { display: none; } }
+  </style>
+</head>
+
+<body class="resume-page">
+  <main class="resume case-study">
+    <div class="case-header">
+      <span class="karui-icon"><span class="karui-icon-shape"><img src="assets/karui-icon-bell.jpg?v=3" alt="Karui’s icon, an ink print of a bell with a red dot" width="64" height="64"><video src="assets/karui-icon-bell.mp4?v=3" muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video></span></span>
+      <div>
+        <h1>Karui: hiding unimportant notifications</h1>
+        <p class="byline"><a href="./">Justin Garcia</a> · December 2026 · <a href="https://karui.jp">karui.jp</a> · <a href="resume.html">Resume</a></p>
+      </div>
+    </div>
+
+    <p><a href="https://karui.jp">Karui</a> is a free notification filter for iPhone, with a Mac companion. It reads each notification, decides whether it’s Important, Neutral or Spam, and only lets the Important ones interrupt me. I design, build and run it on my own.</p>
+    <p>This is what I learned from its first three months: how I tested the AI, why people really install it, and what I got wrong.</p>
+
+    <h2>The problem</h2>
+    <p>I get around 180 notifications a day. Turning them off means missing a delivery or a friend changing plans. Leaving them on means being constantly interrupted.</p>
+    <p>iOS 27 made a fix possible. A new Shortcuts trigger can run an app for every notification that arrives, and Apple’s on-device model can read it without sending it anywhere. My first commit was on September 20, 2026, and Karui was on the App Store by early October.</p>
+
+    <h2>What happens to a notification</h2>
+    <ol>
+      <li>It arrives silently, and a Shortcut hands it to Karui.</li>
+      <li>A model picks Important, Neutral or Spam. That can be Apple’s on-device model, Apple’s Private Cloud Compute, or an open model in a secure hardware enclave run by <a href="https://tinfoil.sh">Tinfoil Private Intelligence</a>.</li>
+      <li>If it’s Important, Karui alerts me. If not, it waits quietly in Karui’s History.</li>
+    </ol>
+
+    <h2>The first plan didn’t survive real use</h2>
+    <p>I wanted everything to run on the iPhone. Then iOS began refusing Karui’s requests. Apple limits how often an app can use the on-device model in the background, but doesn’t say by how much, so I logged every request for 40 days.</p>
+    <p>With the iPhone unplugged, <strong>82% of 3,721 background requests were refused</strong> (<a href="https://karui.jp/technotes/kn001">KN001</a>). So Karui needed a private cloud to fall back on.</p>
+
+    <h2>Choosing a model with my own notifications</h2>
+    <p>I graded 830 of my notifications by hand, without seeing Karui’s answer, and ran each model on the same set.</p>
+    <table>
+      <caption>Right about Important or not, 830 notifications</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Right</th><th scope="col">Important ones caught</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Open decision model on Tinfoil</th><td class="num">85%</td><td class="num">171 of 221</td></tr>
+        <tr><th scope="row">OpenAI’s decision model</th><td class="num">83%</td><td class="num">164 of 221</td></tr>
+        <tr><th scope="row">Apple’s on-device model</th><td class="num">74%</td><td class="num">155 of 221</td></tr>
+      </tbody>
+    </table>
+    <p>Tinfoil runs its model inside a secure hardware enclave. I got the same accuracy without asking people to trust me, or OpenAI, with their messages (<a href="https://karui.jp/technotes/kn010">KN010</a>).</p>
+
+    <h2>Finding out why people install it</h2>
+    <p>I built a filter, so I described Karui as one. Then I ran small Apple Ads campaigns and looked at what people had searched for before they installed it.</p>
+    <p>Of 193 installs from ads, <strong>at least 131 came from searches about unsent or deleted messages</strong>. Karui keeps a copy of each notification, so it can show a message after the sender takes it back. For me that was a side effect. For most people who found Karui through an ad, it was the reason.</p>
+    <p>Two smaller reasons turned up later: looking back through notification history, and, in Japan, reading a message without marking it as read.</p>
+    <div class="cpi" data-view="both">
+      <div class="cpi-buttons" role="group" aria-label="Campaigns to show" hidden>
+        <button type="button" data-show="us" aria-pressed="true">US and UK</button>
+        <button type="button" data-show="jp" aria-pressed="false">Japan</button>
+      </div>
+      <table>
+        <caption>Cost per install from Apple Ads, 2026</caption>
+        <thead><tr><th scope="col">Period</th><th scope="col" class="region">Campaign</th><th scope="col">Installs</th><th scope="col">Cost each</th><td></td></tr></thead>
+        <tbody>
+          <tr data-region="us"><th scope="row" class="num"><span class="period">Oct 3–31</span></th><td class="num region">US and UK</td><td class="num">5</td><td class="num">¥1,663</td><td class="bar-cell"><span class="bar" style="width:100.0%"></span></td></tr>
+          <tr data-region="jp"><th scope="row" class="num"><span class="period">Oct 3–31</span></th><td class="num region">Japan</td><td class="num">16</td><td class="num">¥181</td><td class="bar-cell"><span class="bar" style="width:10.9%"></span></td></tr>
+          <tr data-region="us"><th scope="row" class="num"><span class="period">Nov 1–20</span></th><td class="num region">US and UK</td><td class="num">16</td><td class="num">¥1,154</td><td class="bar-cell"><span class="bar" style="width:69.4%"></span></td></tr>
+          <tr data-region="jp"><th scope="row" class="num"><span class="period">Nov 1–20</span></th><td class="num region">Japan</td><td class="num">16</td><td class="num">¥170</td><td class="bar-cell"><span class="bar" style="width:10.2%"></span></td></tr>
+          <tr data-region="us"><th scope="row" class="num"><span class="period">Nov 21–27</span></th><td class="num region">US and UK</td><td class="num">12</td><td class="num">¥1,233</td><td class="bar-cell"><span class="bar" style="width:74.1%"></span></td></tr>
+          <tr data-region="jp"><th scope="row" class="num"><span class="period">Nov 21–27</span></th><td class="num region">Japan</td><td class="num">12</td><td class="num">¥144</td><td class="bar-cell"><span class="bar" style="width:8.7%"></span></td></tr>
+          <tr data-region="us"><th scope="row" class="num"><span class="period">Nov 28–Dec 9</span></th><td class="num region">US and UK</td><td class="num">29</td><td class="num">¥838</td><td class="bar-cell"><span class="bar" style="width:50.4%"></span></td></tr>
+          <tr data-region="jp"><th scope="row" class="num"><span class="period">Nov 28–Dec 9</span></th><td class="num region">Japan</td><td class="num">18</td><td class="num">¥202</td><td class="bar-cell"><span class="bar" style="width:12.2%"></span></td></tr>
+          <tr data-region="us"><th scope="row" class="num"><span class="period">Dec 10–16</span></th><td class="num region">US and UK</td><td class="num">17</td><td class="num">¥809</td><td class="bar-cell"><span class="bar" style="width:48.6%"></span></td></tr>
+          <tr data-region="jp"><th scope="row" class="num"><span class="period">Dec 10–16</span></th><td class="num region">Japan</td><td class="num">13</td><td class="num">¥163</td><td class="bar-cell"><span class="bar" style="width:9.8%"></span></td></tr>
+          <tr data-region="us"><th scope="row" class="num"><span class="period">Dec 17–23</span></th><td class="num region">US and UK</td><td class="num">22</td><td class="num">¥607</td><td class="bar-cell"><span class="bar" style="width:36.5%"></span></td></tr>
+          <tr data-region="jp"><th scope="row" class="num"><span class="period">Dec 17–23</span></th><td class="num region">Japan</td><td class="num">16</td><td class="num">¥198</td><td class="bar-cell"><span class="bar" style="width:11.9%"></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Most of the ads work was cutting things: turning off automatic matching, blocking searches that never led to installs, and adding the searches that did. In Japan, an install has cost about ¥180 throughout.</p>
+
+    <h2>What I got wrong</h2>
+    <ul>
+      <li><strong>I paid ¥20,950 for one install.</strong> An early campaign showed Karui to people who hadn’t searched for anything. It was shown 9,307 times. I had set it up by mistake and should have caught it sooner.</li>
+      <li><strong>I raised bids where there was nothing more to buy.</strong> In Japan, taps on my main search went from about ¥33 to ¥79 each, and there were no more of them. I put the bids back a week later.</li>
+    </ul>
+
+    <h2>Where it stands</h2>
+    <p>Over a month of using Karui, the times I picked up my iPhone and put it down without opening anything fell from 34 a day to 23 (<a href="https://karui.jp/technotes/kn007">KN007</a>). That’s just one person, and I don’t have numbers from before Karui, so I treat it as a good sign that Karui is useful and not as proof.</p>
+    <p>The biggest thing I don’t know is why people drop off. I can only see some limited anonymous analytics in App Store Connect. Karui sends me no analytics, by design. The cost of that promise is that I can see what brings people in, but not what makes them stay.</p>
+    <p class="note">The accuracy numbers come from my own notifications, graded by me, so they say how well Karui matches my judgment, not everyone’s. Ad figures are from Apple Ads, October 3 to December 23, 2026.</p>
+    <p class="note"><a href="https://karui.jp/technotes">All of Karui’s tech notes</a> · <a href="resume.html">Resume</a> · <a href="./">onemorething.tokyo</a></p>
+  </main>
+  <script src="karui-animated-icon.js?v=1"></script>
+  <script>
+    // Without this the table lists both campaigns; with it, one at a time, US and UK first.
+    // The bars keep one scale, so Japan's stay short.
+    (() => {
+      const chart = document.querySelector('.cpi');
+      const group = chart.querySelector('.cpi-buttons');
+      group.hidden = false;
+      chart.dataset.view = 'us';
+      group.addEventListener('click', (event) => {
+        const pressed = event.target.closest('button');
+        if (!pressed) return;
+        chart.dataset.view = pressed.dataset.show;
+        group.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button === pressed)));
+      });
+    })();
+  </script>
+</body>
+
+</html>

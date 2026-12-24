@@ -1,0 +1,234 @@
+/* Hatsumode mode: only applies while <html> has the `hatsumode` class (see the inline script in
+   <head>). data-hatsumode on <html> is `eve` until midnight on New Year's Day, then `newyear`. */
+
+/* A hamaya, the arrow shrines sell at New Year's to ward off bad luck */
+html.hatsumode body {
+  cursor: url('assets/hatsumode-cursor.png') 0 0, auto;
+  cursor: -webkit-image-set(url('assets/hatsumode-cursor.png') 1x, url('assets/hatsumode-cursor@2x.png') 2x) 0 0, auto;
+}
+
+html.hatsumode :is(a, button, label, summary, select, [role="button"]) {
+  cursor: url('assets/hatsumode-cursor.png') 0 0, pointer !important;
+  cursor: -webkit-image-set(url('assets/hatsumode-cursor.png') 1x, url('assets/hatsumode-cursor@2x.png') 2x) 0 0, pointer !important;
+}
+
+.hatsumode-eve-only,
+.hatsumode-newyear-only {
+  display: none;
+}
+
+html.hatsumode[data-hatsumode="eve"] .hatsumode-eve-only,
+html.hatsumode[data-hatsumode="newyear"] .hatsumode-newyear-only {
+  display: block;
+}
+
+/* Plum petals. They sit above feature windows but below Balloon Help and modal overlays, and never
+   intercept input. */
+html.hatsumode .desktop {
+  isolation: isolate;
+}
+
+.hatsumode-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hatsumode-petals i {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 3px;
+  background: #e0688a;
+  box-shadow: 1px 1px 0 #b84468;
+  animation: hatsumode-petal-fall 18s steps(140) infinite;
+}
+
+.hatsumode-petals i.is-white {
+  background: #fff;
+  box-shadow: 1px 1px 0 #c48a9c;
+}
+
+@keyframes hatsumode-petal-fall {
+  from { transform: translate3d(0, -8px, 0); }
+  to { transform: translate3d(var(--petal-drift), 110vh, 0); }
+}
+
+/* The shimenawa (setUpRope() in hatsumode.js), along the top of the page from edge to edge. */
+.shimenawa {
+  position: absolute;
+  top: calc(-1 * var(--rope-top, 0px) - 3px);
+  right: calc(-1 * var(--rope-gutter, 0px));
+  left: calc(-1 * var(--rope-gutter, 0px));
+  z-index: 0;
+  height: 44px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shimenawa svg {
+  display: block;
+}
+
+/* Without a column either side, About starts right at the top, so make room for the rope. */
+@media (max-width: 859px) {
+  html.hatsumode body.home-page {
+    padding-top: 40px;
+  }
+}
+
+/* The Shrine desk accessory: below Speak on the left on wide screens, above the clocks on narrow
+   ones, followed by After Hours (with First Dream). */
+html.hatsumode body.home-page .shrine {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+}
+
+@media (max-width: 859px) {
+  html.hatsumode body.home-page .shrine {
+    order: -2;
+  }
+
+  html.hatsumode body.home-page .tokyo-night {
+    order: -1;
+  }
+}
+
+@media (min-width: 860px) {
+  html.hatsumode body.home-page .shrine {
+    grid-area: clocks;
+    justify-self: end;
+    align-self: start;
+    position: relative;
+    top: var(--desk-accessory-top, 0);
+    margin-bottom: -10000px;
+  }
+}
+
+.shrine-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 8px 8px;
+}
+
+.shrine-icon {
+  flex: 0 0 64px;
+  border: 1px solid #000;
+}
+
+html[data-hatsumode="eve"] .shrine-dawn,
+html[data-hatsumode="newyear"] .shrine-night {
+  display: none;
+}
+
+.shrine-controls {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 78px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  text-align: left;
+}
+
+.shrine-status {
+  font-variant-numeric: tabular-nums;
+}
+
+.shrine-fortune {
+  word-break: auto-phrase;
+}
+
+.shrine-fortune:empty {
+  display: none;
+}
+
+.shrine-button {
+  flex-shrink: 0;
+}
+
+.shrine.is-drawing .shrine-icon {
+  animation: shrine-shake 0.14s steps(2) infinite;
+}
+
+@keyframes shrine-shake {
+  from { transform: translateX(-1px); }
+  to { transform: translateX(2px); }
+}
+
+/* Boot: dark until the orange lands, then a warm glow. The Happy Mac's own styles are in
+   christmas.css. */
+html.hatsumode-boot,
+html.hatsumode-boot body {
+  background: #080b17 !important;
+}
+
+html.hatsumode-boot body > :not(.happy-mac-screen) {
+  visibility: hidden;
+}
+
+.hatsumode-mac-screen.is-lit .happy-mac-icon {
+  filter: drop-shadow(0 0 8px rgba(255, 176, 74, 0.75));
+}
+
+/* First Dream screensaver. Sprite frames share halloween.css's primitives. */
+.first-dream-screen {
+  background: #0c1533;
+}
+
+.first-dream-screen canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.after-dark-preview[data-module="first-dream"] {
+  padding: 2px;
+  background: #33437c;
+}
+
+/* Kagami mochi Balloon Help. The shape is mochiSvg() in hatsumode.js. */
+.help-balloon.is-mochi {
+  min-width: 84px;
+  max-width: 200px;
+  padding: 0 14px 9px;
+  text-align: center;
+}
+
+.hatsumode-balloon-orange {
+  stroke: #000;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.hatsumode-balloon-orange circle {
+  fill: #ef8a24;
+}
+
+.hatsumode-balloon-orange path {
+  fill: #4f9a5b;
+}
+
+.hatsumode-balloon-face path {
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hatsumode-petals {
+    display: none;
+  }
+
+  .shrine.is-drawing .shrine-icon {
+    animation: none;
+  }
+}

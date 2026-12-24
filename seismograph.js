@@ -479,13 +479,13 @@
   }
 
   // --- Placement: under Settings on wide screens, stacked with the other right-column desk
-  // accessories. Christmas Tree has its own placement under Speak on the left instead.
+  // accessories. Christmas Tree and the Shrine have their own placement under Speak on the left instead.
 
   const settings = document.getElementById('appearance-panel');
   function place() {
     if (!settings) return;
     let top = 36 + settings.offsetHeight + 12;
-    document.querySelectorAll('.desk-accessory:not(.christmas-tree)').forEach((accessory) => {
+    document.querySelectorAll('.desk-accessory:not(.left-accessory)').forEach((accessory) => {
       if (!accessory.offsetHeight) return;
       accessory.style.setProperty('--desk-accessory-top', `${top}px`);
       top += accessory.offsetHeight + 12;

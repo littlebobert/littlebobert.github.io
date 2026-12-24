@@ -8,7 +8,7 @@
 // It starts after a while with no input, or from the Sleep Now corner, and any input wakes the
 // desktop. The After Hours desk accessory under Settings has a preview, the module's sliders, and
 // Sleep Now. Seasonal modes add their own modules to window.afterHoursModules before this runs
-// (christmas.js adds Christmas Delivery); the seasonal one is the default in its season, and the
+// (christmas.js adds Christmas Delivery, hatsumode.js First Dream); the seasonal one is the default in its season, and the
 // accessory gets a list for switching between them. Year-round modules go after Tokyo Sky, which
 // stays the default. Halloween still has its own In the Dark. To see any sky: ?tokyo-sky=day|dawn|dusk|night|HH:MM, ?tokyo-weather=clear|clouds|
 // overcast|fog|drizzle|rain|snow|storm, ?tokyo-moon=0–1 (0 new, 0.5 full).
@@ -763,7 +763,7 @@
     if (saved?.season === season) current = modules.find((module) => module.id === saved.id) || current;
   } catch (error) {}
 
-  const booting = () => root.classList.contains('christmas-boot');
+  const booting = () => root.classList.contains('christmas-boot') || root.classList.contains('hatsumode-boot');
   let lastInputAt = Date.now();
   let lastPointer = null;
   let saver = null;
@@ -954,12 +954,12 @@
   syncMotion();
 
   // Placement: under Settings on wide screens, stacked with the other desk accessories (but not
-  // Christmas Tree, which sits on the left).
+  // Christmas Tree or the Shrine, which sit on the left).
   const settings = document.getElementById('appearance-panel');
   function place() {
     if (!settings) return;
     let top = 36 + settings.offsetHeight + 12;
-    document.querySelectorAll('.desk-accessory:not(.christmas-tree)').forEach((accessory) => {
+    document.querySelectorAll('.desk-accessory:not(.left-accessory)').forEach((accessory) => {
       if (!accessory.offsetHeight) return;
       accessory.style.setProperty('--desk-accessory-top', `${top}px`);
       top += accessory.offsetHeight + 12;

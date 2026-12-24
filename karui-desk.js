@@ -174,25 +174,25 @@
     render();
   }
 
-  // --- Placement: on wide screens, under Speak (and the seasonal Tree) on the left, or under
+  // --- Placement: on wide screens, under Speak (and the seasonal Tree or Shrine) on the left, or under
   // the clocks without them.
 
   const clocks = document.querySelector('.clock-row');
   const speak = document.getElementById('speak');
-  const christmasTree = document.querySelector('.christmas-tree');
+  const seasonal = document.querySelector('.left-accessory');
   function place() {
     if (!clocks) return;
     let top = 36 + clocks.offsetHeight + 12;
     if (speak?.isConnected) top += speak.offsetHeight + 12;
-    if (christmasTree?.isConnected) top += christmasTree.offsetHeight + 12;
+    if (seasonal?.isConnected) top += seasonal.offsetHeight + 12;
     widget.style.setProperty('--karui-desk-top', `${top}px`);
   }
 
   const placement = new ResizeObserver(place);
   if (clocks) placement.observe(clocks);
   if (speak) placement.observe(speak);
-  if (christmasTree) placement.observe(christmasTree);
-  document.addEventListener('christmas-tree-layout', place);
+  if (seasonal) placement.observe(seasonal);
+  document.addEventListener('left-accessory-layout', place);
   document.addEventListener('desk-layout', place);
 
   widget.querySelector('.close-box').addEventListener('click', () => {

@@ -10,6 +10,7 @@
   <link href='style.css?v=173' rel='stylesheet'>
   <link href='halloween.css?v=12' rel='stylesheet'>
   <link href='christmas.css?v=11' rel='stylesheet'>
+  <link href='hatsumode.css?v=1' rel='stylesheet'>
   <script>
     // Halloween mode, every year Oct 25 – Nov 1 in Japan time. ?halloween forces it on, ?halloween=0 off.
     // The Sad Mac boot screen shows once a year per visitor, never with reduced motion.
@@ -41,6 +42,9 @@
       var root = document.documentElement;
       if (root.classList.contains('halloween')) return;
       var param = new URLSearchParams(location.search).get('christmas');
+      // Previewing hatsumode mode takes over from this one.
+      var hatsumode = new URLSearchParams(location.search).get('hatsumode');
+      if (hatsumode !== null && hatsumode !== '0') return;
       var japan = new Date(Date.now() + 9 * 60 * 60 * 1000);
       var inSeason = (japan.getUTCMonth() === 10 && japan.getUTCDate() >= 7)
         || (japan.getUTCMonth() === 11 && japan.getUTCDate() <= 26);
@@ -57,6 +61,35 @@
       root.classList.add('christmas-boot');
       // Never leave the page hidden if christmas.js fails to load.
       setTimeout(function () { root.classList.remove('christmas-boot'); }, 5000);
+    })();
+
+    // Hatsumode mode, every year from Dec 27, when Christmas mode ends, until noon on Jan 2 in Japan
+    // time. ?hatsumode forces it on, ?hatsumode=0 off, and ?hatsumode=eve or =newyear picks the side
+    // of midnight. The Happy Mac boot screen shows once a season per visitor, never with reduced motion.
+    (function () {
+      var root = document.documentElement;
+      if (root.classList.contains('halloween') || root.classList.contains('christmas')) return;
+      var param = new URLSearchParams(location.search).get('hatsumode');
+      var japan = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      var month = japan.getUTCMonth();
+      var day = japan.getUTCDate();
+      var eve = month === 11 && day >= 27;
+      var newYear = month === 0 && (day === 1 || (day === 2 && japan.getUTCHours() < 12));
+      var forced = param !== null && param !== '0';
+      if (param === '0' || !(eve || newYear || forced)) return;
+
+      // The new year being welcomed, on either side of midnight.
+      var year = String(japan.getUTCFullYear() + (month >= 6 ? 1 : 0));
+      root.classList.add('hatsumode');
+      root.dataset.hatsumodeYear = year;
+      root.dataset.hatsumode = param === 'eve' || (eve && param !== 'newyear') ? 'eve' : 'newyear';
+
+      var seen = false;
+      try { seen = localStorage.getItem('hatsumode-happy-mac') === year; } catch (error) {}
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || (seen && !forced)) return;
+      root.classList.add('hatsumode-boot');
+      // Never leave the page hidden if hatsumode.js fails to load.
+      setTimeout(function () { root.classList.remove('hatsumode-boot'); }, 5000);
     })();
   </script>
   <style>
@@ -292,6 +325,16 @@
                 data-label-en="Stay Hungry. Stay Jolly. Merry Christmas."
                 data-label-ja="<span class='ja-text'>ハングリーであれ。ジョリーであれ。メリークリスマス！</span>"
               >Stay Hungry. Stay Jolly. Merry Christmas.</p>
+              <p
+                class="hatsumode-eve-only"
+                data-label-en="Stay Hungry. Stay Lucky. See you next year."
+                data-label-ja="<span class='ja-text'>ハングリーであれ。ラッキーであれ。よいお年を！</span>"
+              >Stay Hungry. Stay Lucky. See you next year.</p>
+              <p
+                class="hatsumode-newyear-only"
+                data-label-en="Stay Hungry. Stay Lucky. Happy New Year."
+                data-label-ja="<span class='ja-text'>ハングリーであれ。ラッキーであれ。あけましておめでとう！</span>"
+              >Stay Hungry. Stay Lucky. Happy New Year.</p>
             </div>
           </div>
           <nav class="stack-actions" aria-label="Justin Garcia links">
@@ -1340,14 +1383,15 @@
   
   <script src="data/x-posts.js"></script>
   <script src="halloween.js?v=10"></script>
-  <script src="christmas.js?v=13"></script>
+  <script src="christmas.js?v=14"></script>
+  <script src="hatsumode.js?v=1"></script>
   <script src="signature-ink.js?v=1"></script>
-  <script src="index.js?v=33"></script>
+  <script src="index.js?v=34"></script>
 <script src="wrapped.js?v=4"></script>
-  <script src="seismograph.js?v=3"></script>
+  <script src="seismograph.js?v=4"></script>
   <script src="speak.js?v=9"></script>
-  <script src="tokyo-night.js?v=10"></script>
-  <script src="karui-desk.js?v=7"></script>
+  <script src="tokyo-night.js?v=11"></script>
+  <script src="karui-desk.js?v=8"></script>
   <script src="product-sketches.js?v=2"></script>
   <script>
     const MUD_LEADERBOARD_STORAGE_KEY = 'tokyo-mud-leaderboard';

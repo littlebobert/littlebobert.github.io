@@ -2935,7 +2935,7 @@ if (recentUpdatesButton && recentUpdatesDialog) {
 
 // System 7 Balloon Help. On by default, with a checkbox in Settings. Mouse only, since a balloon shows
 // for whatever the pointer rests on, and only for things whose labels don't explain themselves, plus
-// a few jokes. Seasonal modes (halloween.js / christmas.js, which run first) swap in their own balloon
+// a few jokes. Seasonal modes (halloween.js, christmas.js and hatsumode.js, which run first) swap in their own balloon
 // shape and things to say, which take priority over these.
 const BALLOON_CITIES = { Tokyo: '東京', Tampa: 'タンパ' };
 const balloonCity = (target) => target.closest('.clock-widget').querySelector('.clock-title').textContent.trim();
@@ -3020,13 +3020,14 @@ const classicBalloonShape = {
 const rootClasses = document.documentElement.classList;
 const halloweenBalloons = rootClasses.contains('halloween') ? window.halloweenBalloonHelp : null;
 const christmasBalloons = rootClasses.contains('christmas') ? window.christmasBalloonHelp : null;
-const seasonalBalloons = halloweenBalloons || christmasBalloons;
+const hatsumodeBalloons = rootClasses.contains('hatsumode') ? window.hatsumodeBalloonHelp : null;
+const seasonalBalloons = halloweenBalloons || christmasBalloons || hatsumodeBalloons;
 const balloonHelp = [...(seasonalBalloons?.help || []), ...BALLOON_HELP];
 const balloonPrisoner = seasonalBalloons?.prisoner || BALLOON_PRISONER;
 const balloonShape = seasonalBalloons?.shape || classicBalloonShape;
 const balloonHelpCheckbox = document.getElementById('balloon-help-checkbox');
 const balloon = document.createElement('div');
-balloon.className = `help-balloon${halloweenBalloons ? ' is-ghost' : christmasBalloons ? ' is-christmas' : ''}`;
+balloon.className = `help-balloon${halloweenBalloons ? ' is-ghost' : christmasBalloons ? ' is-christmas' : hatsumodeBalloons ? ' is-mochi' : ''}`;
 balloon.setAttribute('aria-hidden', 'true');
 balloon.hidden = true;
 balloon.innerHTML = '<svg class="help-balloon-shape"></svg><span class="help-balloon-text"></span>';
@@ -3114,7 +3115,8 @@ document.addEventListener('pointermove', (event) => {
   optionKeyDown = event.altKey;
   const showable = balloonHelpEnabled
     && !document.documentElement.classList.contains('sad-mac-boot')
-    && !document.documentElement.classList.contains('christmas-boot');
+    && !document.documentElement.classList.contains('christmas-boot')
+    && !document.documentElement.classList.contains('hatsumode-boot');
   const found = showable ? balloonHelpFor(event.target) : null;
   if (found?.target === hoveredForBalloon) return;
   hideBalloon();
@@ -3155,13 +3157,13 @@ function setupDesktopSideHeight() {
 
   function sync() {
     let leftBottom = clocks ? 36 + clocks.offsetHeight : 0;
-    ['#speak', '.christmas-tree', '#karui-desk'].forEach((selector) => {
+    ['#speak', '.left-accessory', '#karui-desk'].forEach((selector) => {
       const el = bottomRow.querySelector(selector);
       if (el && el.offsetHeight > 0) leftBottom += 12 + el.offsetHeight;
     });
 
     let rightBottom = settings ? 36 + settings.offsetHeight : 0;
-    bottomRow.querySelectorAll('.desk-accessory:not(.christmas-tree)').forEach((el) => {
+    bottomRow.querySelectorAll('.desk-accessory:not(.left-accessory)').forEach((el) => {
       if (el.offsetHeight > 0) rightBottom += 12 + el.offsetHeight;
     });
 
@@ -3177,7 +3179,7 @@ function setupDesktopSideHeight() {
   observeChildren();
   new MutationObserver(observeChildren).observe(bottomRow, { childList: true });
   document.addEventListener('desk-layout', sync);
-  document.addEventListener('christmas-tree-layout', sync);
+  document.addEventListener('left-accessory-layout', sync);
 }
 
 const savedLanguage = localStorage.getItem('site-language');

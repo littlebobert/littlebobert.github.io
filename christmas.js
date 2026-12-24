@@ -174,11 +174,11 @@
   // Desk accessories share the Settings grid cell, just as they do in Halloween mode.
   function addDeskAccessory(widget) {
     const settings = document.getElementById('appearance-panel');
-    const stack = [...document.querySelectorAll('.desk-accessory:not(.christmas-tree)')];
+    const stack = [...document.querySelectorAll('.desk-accessory:not(.left-accessory)')];
     (stack[stack.length - 1] || settings).after(widget);
     const place = () => {
       let top = 36 + settings.offsetHeight + 12;
-      document.querySelectorAll('.desk-accessory:not(.christmas-tree)').forEach((accessory) => {
+      document.querySelectorAll('.desk-accessory:not(.left-accessory)').forEach((accessory) => {
         if (!accessory.offsetHeight) return;
         accessory.style.setProperty('--desk-accessory-top', `${top}px`);
         top += accessory.offsetHeight + 12;
@@ -425,7 +425,7 @@
       </g>`).join('');
 
     const widget = document.createElement('div');
-    widget.className = 'clock-widget desk-accessory christmas-tree';
+    widget.className = 'clock-widget desk-accessory left-accessory christmas-tree';
     widget.innerHTML = `
       <div class="clock-title-bar">
         <div class="close-box"></div>
@@ -477,7 +477,7 @@
       publishedPlacement.disconnect();
       document.removeEventListener('desk-layout', place);
       widget.remove();
-      document.dispatchEvent(new Event('christmas-tree-layout'));
+      document.dispatchEvent(new Event('left-accessory-layout'));
       document.dispatchEvent(new Event('desk-layout'));
     });
     place();

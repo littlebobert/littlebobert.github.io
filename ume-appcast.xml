@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.2</title>
+            <pubDate>Fri, 25 Dec 2026 13:33:11 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>60.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.6.2
+
+A new look for the Mac download’s install window. The app itself is unchanged.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="oN+SOruq/Iokgr3BR1M5SSZ3qcw3fgAMtVh2TRq32SVYLHiWaoU3xqEd56woAYQLbvZ0G/87boFbyrJL/z/UAQ==" sparkle:length="331">https://umete.jp/Umete-0.6.2-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="G+3hBzWjP0GvwoU14NWonUgBSFXvoIkfoyHMu+L1YJZGFqvT3NTeOjS7FG0BJIdiuXQQTaPlqa8l18mRKEgnBQ==" sparkle:length="389">https://umete.jp/Umete-0.6.2-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.2/Umete-0.6.2-macOS.dmg" length="25766097" type="application/octet-stream" sparkle:edSignature="OyekgRx/Nm+jpfxxFAAiwlKd5SCJBhYUQeADOcVdRkPc9EUhSuUMgcyLtrBVcEFESDQE0zH6U6UXaCcjYWNbAA=="/>
+        </item>
+        <item>
             <title>0.6.1</title>
             <pubDate>Fri, 25 Dec 2026 12:58:56 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -200,6 +216,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 3eLIC2Zx2cpJPuDdXDv/m7Y9GPvzWZaV/0bPiEU20xTV+7huZ13d62Wq2ZEAk9jvjN0sV/BD+U4cvLZvNxZnBw==
-length: 19247
+edSignature: 3MDZWrNLF8nVSfnv7DVNHgv/82LPAwnUgY/HgjyTIvmTcyVdvgF0b51SY1+w+FKu3pstibq18d1Mx8pZpML4BA==
+length: 20677
 -->

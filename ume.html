@@ -116,6 +116,12 @@
     .ume-detail { padding: 6pt 0 5pt; }
     .ume-detail p { margin: 0; }
     .ume-detail p + p { margin-top: 7pt; }
+    /* Umete Assist at work, as filmed on an iPhone, set into Apple's iPhone 18 Pro Max frame on the page's
+       white; it plays only while it's in view. */
+    .ume-video { margin: 10pt auto; text-align: center; }
+    .ume-video video { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+    .ume-video figcaption { max-width: 340px; margin: 6pt auto 0; font-size: 9pt; line-height: 1.45; color: #555; }
+    .ume-video-toggle { margin: 0; padding: 0; border: 0; background: none; color: var(--ume-blue); font: inherit; text-decoration: underline; cursor: pointer; }
     .feature-list { margin: 3pt 0 0; padding-left: 20pt; }
     .feature-list li + li { margin-top: 3pt; }
     .ume-footer { padding: 10pt 0 8pt; color: #555; text-align: center; }
@@ -187,6 +193,17 @@
       <p data-label-en="After filling a few forms manually, Umete will remember your answers. Later, open Umete’s Safari extension and tap “Fill this form” to autofill everything saved." data-label-ja="いくつかのフォームを手で入力すると、Umeteが回答を覚えます。後でUmeteのSafari機能拡張を開き「このフォームに入力」をタップすると、保存した内容をまとめて自動入力します。">After filling a few forms manually, Umete will remember your answers. Later, open Umete’s Safari extension and tap “Fill this form” to autofill everything saved.</p>
     </section>
 
+    <section class="ume-detail ume-assist">
+      <h2 data-label-en="Umete Assist:" data-label-ja="Umeteアシスト：">Umete Assist:</h2>
+      <p data-label-en="It can work through a website for you, too. Say what you need and tap “Do it for me.” Umete does the tapping and typing in your own Safari while you watch." data-label-ja="Webサイトでの操作も、Umeteにおまかせ。したいことを伝えて「代わりにやってもらう」をタップすると、ご自身のSafariで、Umeteが代わりにタップや入力をします。画面でその様子を確認できます。">It can work through a website for you, too. Say what you need and tap “Do it for me.” Umete does the tapping and typing in your own Safari while you watch.</p>
+      <figure class="ume-video">
+        <video src="assets/umete-assist-booking.mp4?v=1" poster="assets/umete-assist-booking.jpg?v=1" width="640" height="1306" muted loop playsinline preload="none" aria-label="Umete Assist searching Booking.com on an iPhone: it types Karuizawa, picks December 31 to January 1, presses Search, and sets the filter to 2 bedrooms." data-aria-label-en="Umete Assist searching Booking.com on an iPhone: it types Karuizawa, picks December 31 to January 1, presses Search, and sets the filter to 2 bedrooms." data-aria-label-ja="iPhoneのBooking.comで検索するUmeteアシスト：「Karuizawa」と入力し、12月31日から1月1日を選び、検索を押して、寝室を2つに絞り込む様子"></video>
+        <figcaption><span data-label-en="“2+ bedrooms from December 31st to January 1st near Karuizawa.” Shown at 4× speed. " data-label-ja="「12月31日から1月1日まで、軽井沢の近くで寝室2つ以上」と英語で依頼。4倍速。">“2+ bedrooms from December 31st to January 1st near Karuizawa.” Shown at 4× speed. </span><button class="ume-video-toggle" type="button" data-label-en="Play" data-label-ja="再生">Play</button></figcaption>
+      </figure>
+      <p data-label-en="You enter passwords yourself, and Umete asks before anything final, like booking or sending. Prefer to do the tapping? “Guide me” shows you what to press next." data-label-ja="パスワードはご自身で入力します。予約や送信など、取り消せない操作の前には確認します。自分でタップしたいときは、「案内してもらう」が次に押す場所を示します。">You enter passwords yourself, and Umete asks before anything final, like booking or sending. Prefer to do the tapping? “Guide me” shows you what to press next.</p>
+      <p data-label-en="Free, with a daily limit. To use it on a Mac, open Umete on your iPhone or iPad once first, with iCloud sync on." data-label-ja="1日の上限付きで、無料です。Macで使うには、先にiPhoneまたはiPadでiCloud同期をオンにしてUmeteを一度開いてください。">Free, with a daily limit. To use it on a Mac, open Umete on your iPhone or iPad once first, with iCloud sync on.</p>
+    </section>
+
     <section class="ume-detail">
       <h2 data-label-en="Also:" data-label-ja="その他の機能：">Also:</h2>
       <ul class="feature-list">
@@ -199,7 +216,7 @@
 
     <section class="ume-detail">
       <h2 data-label-en="Privacy:" data-label-ja="プライバシー：">Privacy:</h2>
-      <p><span data-label-en="Umete has no account and no analytics. Saved answers are encrypted on your device and in your own iCloud, and are never sent to an AI. For fields Umete can’t match itself, Umete sends only descriptions of the fields, like their labels, to OpenAI. " data-label-ja="Umeteにはアカウントも分析もありません。保存した回答はデバイス上とご自身のiCloudで暗号化され、AIに送信されることはありません。Umete自身で照合できない項目については、ラベルなど項目の説明だけをOpenAIに送信します。">Umete has no account and no analytics. Saved answers are encrypted on your device and in your own iCloud, and are never sent to an AI. For fields Umete can’t match itself, Umete sends only descriptions of the fields, like their labels, to OpenAI. </span><a href="ume-privacy.html" data-label-en="Details" data-label-ja="詳しく">Details</a><span data-label-en="." data-label-ja="">.</span></p>
+      <p><span data-label-en="Umete has no account and no analytics. Saved answers are encrypted on your device and in your own iCloud, and are never sent to an AI. For fields Umete can’t match itself, Umete sends only descriptions of the fields, like their labels, to OpenAI. Umete Assist sends the text of each page it works on to an AI in a sealed enclave run by Tinfoil, encrypted so that neither I nor Tinfoil can read it. " data-label-ja="Umeteにはアカウントも分析もありません。保存した回答はデバイス上とご自身のiCloudで暗号化され、AIに送信されることはありません。Umete自身で照合できない項目については、ラベルなど項目の説明だけをOpenAIに送信します。Umeteアシストは、操作中の各ページの文章を、Tinfoilが運用する保護されたエンクレーブ内のAIに送信します。文章は、私もTinfoilも読み取れないように暗号化されます。">Umete has no account and no analytics. Saved answers are encrypted on your device and in your own iCloud, and are never sent to an AI. For fields Umete can’t match itself, Umete sends only descriptions of the fields, like their labels, to OpenAI. Umete Assist sends the text of each page it works on to an AI in a sealed enclave run by Tinfoil, encrypted so that neither I nor Tinfoil can read it. </span><a href="ume-privacy.html" data-label-en="Details" data-label-ja="詳しく">Details</a><span data-label-en="." data-label-ja="">.</span></p>
     </section>
 
     <section class="ume-detail">
@@ -267,6 +284,26 @@
         else return;
         event.preventDefault();
       });
+    })();
+  </script>
+  <script>
+    // The Umete Assist clip plays while it's in view, unless they paused it or prefer
+    // less motion; the link under it plays and pauses it either way.
+    (() => {
+      const video = document.querySelector('.ume-video video');
+      const toggle = document.querySelector('.ume-video-toggle');
+      let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let inView = false;
+      const label = () => {
+        const [en, ja] = video.paused ? ['Play', '再生'] : ['Pause', '一時停止'];
+        toggle.dataset.labelEn = en;
+        toggle.dataset.labelJa = ja;
+        toggle.textContent = document.documentElement.lang === 'ja' ? ja : en;
+      };
+      const update = () => { if (wanted && inView) video.play().catch(() => {}); else video.pause(); };
+      ['play', 'pause'].forEach((event) => video.addEventListener(event, label));
+      toggle.addEventListener('click', () => { wanted = video.paused; inView = true; update(); });
+      new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }, { threshold: 0.4 }).observe(video);
     })();
   </script>
   <script src="umete-animated-icon.js?v=1"></script>

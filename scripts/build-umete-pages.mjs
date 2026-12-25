@@ -60,6 +60,7 @@ export function createDeployedPage(source) {
     .replaceAll('href="assets/', 'href="/assets/')
     .replaceAll('src="assets/', 'src="/assets/')
     .replaceAll('srcset="assets/', 'srcset="/assets/')
+    .replaceAll('poster="assets/', 'poster="/assets/')
     .replaceAll('href="ume.html"', 'href="/"')
     .replaceAll('href="ume-privacy.html"', 'href="/privacy"')
     .replaceAll('href="ume-support.html"', 'href="/support"')

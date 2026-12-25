@@ -3,6 +3,19 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.6.1</title>
+            <pubDate>Fri, 25 Dec 2026 19:14:15 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>125</sparkle:version>
+            <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Reading a notification on your Mac no longer leaves a “Notifications from while you were at your Mac” alert on your iPhone.
+- Karui now checks its iCloud connection each time it opens, so changes made on your iPhone reach your Mac sooner.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.6.1/Karui-1.6.1-mac.zip" length="19046578" type="application/octet-stream" sparkle:edSignature="qZN9ohgB57L7D234VaTYbE0vmpdG0sYjyrTScwkDC/K1gsAWqeafr8MwHDR7fWPkbKdZCQGaIHcQJAOI2EfoDg=="/>
+        </item>
+        <item>
             <title>1.6.0</title>
             <pubDate>Fri, 25 Dec 2026 16:33:00 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[- Karui Private Cloud uses Tinfoil's latest SDK, so it keeps working when Tinfoil moves to its new attestation on January 16.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.3/Karui-1.5.3-mac.zip" length="18865955" type="application/octet-stream" sparkle:edSignature="0Mb9AscOTiObvM1Sc8wes2bTU9IpcCt9DC3hBHh/6mxZWtCFNgpp3Z0TCbOsusMFit7RPH5xYD9fN991j+rfCQ=="/>
-        </item>
-        <item>
-            <title>1.5.2</title>
-            <pubDate>Sat, 19 Dec 2026 20:47:35 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>122</sparkle:version>
-            <sparkle:shortVersionString>1.5.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Karui's icon no longer has a red dot.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.2/Karui-1.5.2-mac.zip" length="18820365" type="application/octet-stream" sparkle:edSignature="aPEV06UWAX9sUERALHX4D98lYs+HueBg9RvjyhXa+XR7otC4DgsDAoVIjPBCT0whrlsgXxE4y5tjR+aWCje1CQ=="/>
         </item>
     </channel>
 </rss>

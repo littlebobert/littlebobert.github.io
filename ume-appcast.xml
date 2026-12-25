@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.1</title>
+            <pubDate>Fri, 25 Dec 2026 12:58:56 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>59.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.6.1
+
+“Do it for me” and “Guide me” are now called Umete Assist. You can ask in your own language on a site in another: say “a hotel in Kyoto with breakfast,” and it searches a Japanese site for 京都.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="qqUqX3YuoVbE6BL1puxQhNcFZCQfrx+Ng3ZkIVblqeWg+c//DRHJS0JrHAzfMHVOsFKXNeI7Yv8+mCV3TktDCA==" sparkle:length="459">https://umete.jp/Umete-0.6.1-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="IdEgbVlFsVrTrAZ3dGgqZxTBckNd0HRaflmU08cs3iwGC9RMcdT3mEj9pwKoLoJH+lGp/yK/ElJClwZ4yOScBw==" sparkle:length="523">https://umete.jp/Umete-0.6.1-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.1/Umete-0.6.1-macOS.dmg" length="23697889" type="application/octet-stream" sparkle:edSignature="iIitSvuy4VykAgDeXS0ta7+5Krh1a4eVpMgwdHsoeMRxQwOcdUS7ft7a7odQTBgYHa1hIFtuWNKNcALt6FcoDA=="/>
+        </item>
+        <item>
             <title>0.6.0</title>
             <pubDate>Fri, 25 Dec 2026 12:21:50 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -184,6 +200,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: rCH7tTwuvC1k5U80Z++y2CrVS4EvFEvEBsbvVmrrlaleUTfxvX70OTYUMm13dAf1D5aVzxBqo3VNX3cj6PYzDQ==
-length: 17689
+edSignature: 3eLIC2Zx2cpJPuDdXDv/m7Y9GPvzWZaV/0bPiEU20xTV+7huZ13d62Wq2ZEAk9jvjN0sV/BD+U4cvLZvNxZnBw==
+length: 19247
 -->

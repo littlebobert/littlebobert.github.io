@@ -1,6 +1,6 @@
 # Umete
 
-> Umete (埋めて, "fill it in") is a Safari extension, with an app for Mac, iPhone, and iPad, that remembers answers you type into web forms and fills them in when you ask. Complete a form once and choose "Remember my answers"; on forms later, choose "Fill this form". It never submits a form. Free, open source (MIT), no account.
+> Umete (埋めて, "fill it in") is a Safari extension, with an app for Mac, iPhone, and iPad, that remembers answers you type into web forms and fills them in when you ask. Complete a form once and choose "Remember my answers"; on forms later, choose "Fill this form". Filling never submits a form. "Do it for me" works through a website for you and asks before anything final. Free, open source (MIT), no account.
 
 ## Features
 
@@ -33,4 +33,4 @@ No account, no ads, no analytics. Saved answers are encrypted with AES-GCM; the 
 
 ## Requirements
 
-- macOS 12 or later, or iOS or iPadOS 15 or later, with Safari. The iPhone and iPad app is on the [App Store](https://apps.apple.com/app/umete/id6800449141). The Mac app is downloaded from umete.jp and updates itself with Sparkle.
+- macOS 14 or later, or iOS or iPadOS 17 or later, with Safari. The iPhone and iPad app is on the [App Store](https://apps.apple.com/app/umete/id6800449141). The Mac app is downloaded from umete.jp and updates itself with Sparkle.

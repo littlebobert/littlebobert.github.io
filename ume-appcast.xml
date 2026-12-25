@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.0</title>
+            <pubDate>Fri, 25 Dec 2026 12:21:50 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>57.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.6.0
+
+New: Do it for me. Say what you need, and Umete works through the website in Safari while you watch, leaving passwords to you and asking before anything final. Guide me shows you what to press next instead. Pages are read by a private AI, encrypted so that neither we nor its operator can read them. On a Mac, open Umete on your iPhone or iPad once first, with iCloud sync on. Also fixes your name being filled into unrelated boxes. Now needs iOS 17 or macOS 14.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="TGaZ6MI2clAMT7BZ+eIIGl8Mb5t0NdMjmjmsLRZalcjDloCt1YIiAcU//iixrzll7r5l923xawBd+dMSOgmrDQ==" sparkle:length="713">https://umete.jp/Umete-0.6.0-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="4f0wfdHLP+6zC6SZKxFGiwnIGADuutk+VeWu2fdhKnXBtBZX2dbdmj/zJ+u2uaen00qh7oDovM4XE5ozJPDmDA==" sparkle:length="940">https://umete.jp/Umete-0.6.0-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.0/Umete-0.6.0-macOS.dmg" length="23682017" type="application/octet-stream" sparkle:edSignature="VGGSCJac+WaTMS8giSAktgX67UsxSVQgvuqVAdUcZsjtSa4W8u54L9CA3wIPbVAnYEnJJYpt9OFbDl0oShpgDw=="/>
+        </item>
+        <item>
             <title>0.5.15</title>
             <pubDate>Fri, 18 Dec 2026 08:48:30 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -168,6 +184,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: VxXGJThOUARxyI0W4hfD+Ea/OkToQ9w6kmI8p8ue9T/Q0PiL9hIDQQVTbE0Fp9/Ur6hMV+5PWA2nQabTb9VoAA==
-length: 15877
+edSignature: rCH7tTwuvC1k5U80Z++y2CrVS4EvFEvEBsbvVmrrlaleUTfxvX70OTYUMm13dAf1D5aVzxBqo3VNX3cj6PYzDQ==
+length: 17689
 -->

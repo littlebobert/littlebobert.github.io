@@ -58,16 +58,18 @@
     .karui-app-store-badge { display: inline-block; vertical-align: middle; line-height: 0; }
     .karui-app-store-badge img { display: block; height: 40px; width: auto; }
     .karui-requirements { display: inline-block; margin-left: 8pt; color: #5C6380; font-size: 9pt; line-height: 1.3; vertical-align: middle; }
+    .karui-guide-shot { display: block; width: 260px; max-width: 100%; height: auto; margin: 10pt auto 0; border-radius: 12px; }
     @media (max-width: 560px) { .karui-requirements { display: block; margin: 5pt 0 0; } }
   </style>
   <link rel="canonical" href="https://karui.jp/guides/unsent-messages">
-  <meta name="description" content="What happens when someone unsends a message in Messages, LINE, Instagram, or WhatsApp, why you can’t get it back afterward, and how to keep a copy of messages as they arrive." data-label-en="What happens when someone unsends a message in Messages, LINE, Instagram, or WhatsApp, why you can’t get it back afterward, and how to keep a copy of messages as they arrive." data-label-ja="メッセージ、LINE、Instagram、WhatsAppで送信取り消しされたときに何が起きるのか、あとから取り戻せない理由、そして届いたメッセージを残しておく方法。">
+  <meta name="description" content="Since iOS 27, an iPhone app can keep messages people unsend in Messages, WhatsApp, Instagram, and LINE. How to set it up for free, and what it can’t bring back." data-label-en="Since iOS 27, an iPhone app can keep messages people unsend in Messages, WhatsApp, Instagram, and LINE. How to set it up for free, and what it can’t bring back." data-label-ja="iOS 27から、メッセージ、WhatsApp、Instagram、LINEで送信取り消しされたメッセージもiPhoneに残せます。無料で設定する方法と、取り戻せないもの。">
   <meta property="og:title" content="How to See Unsent Messages on iPhone" data-label-en="How to See Unsent Messages on iPhone" data-label-ja="iPhoneで送信取り消しされたメッセージを見る方法">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-11-21">
+  <meta property="article:modified_time" content="2026-12-26">
   <meta property="og:url" content="https://karui.jp/guides/unsent-messages">
   <meta property="og:site_name" content="Karui">
-  <meta property="og:description" content="What happens when someone unsends a message in Messages, LINE, Instagram, or WhatsApp, why you can’t get it back afterward, and how to keep a copy of messages as they arrive." data-label-en="What happens when someone unsends a message in Messages, LINE, Instagram, or WhatsApp, why you can’t get it back afterward, and how to keep a copy of messages as they arrive." data-label-ja="メッセージ、LINE、Instagram、WhatsAppで送信取り消しされたときに何が起きるのか、あとから取り戻せない理由、そして届いたメッセージを残しておく方法。">
+  <meta property="og:description" content="Since iOS 27, an iPhone app can keep messages people unsend in Messages, WhatsApp, Instagram, and LINE. How to set it up for free, and what it can’t bring back." data-label-en="Since iOS 27, an iPhone app can keep messages people unsend in Messages, WhatsApp, Instagram, and LINE. How to set it up for free, and what it can’t bring back." data-label-ja="iOS 27から、メッセージ、WhatsApp、Instagram、LINEで送信取り消しされたメッセージもiPhoneに残せます。無料で設定する方法と、取り戻せないもの。">
   <meta property="og:image" content="https://karui.jp/assets/karui-social.png?v=12">
   <meta property="og:image:secure_url" content="https://karui.jp/assets/karui-social.png?v=12">
   <meta property="og:image:type" content="image/png">
@@ -76,7 +78,7 @@
   <meta property="og:image:alt" content="Karui: Spam filter for iPhone notifications. Privately with Apple Intelligence. With a 通知をかるく (lighten your notifications) seal." data-label-en="Karui: Spam filter for iPhone notifications. Privately with Apple Intelligence. With a 通知をかるく (lighten your notifications) seal." data-label-ja="Karui：iPhoneの迷惑通知フィルター。Apple Intelligenceでプライベートに。「通知をかるく」の印。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to See Unsent Messages on iPhone" data-label-en="How to See Unsent Messages on iPhone" data-label-ja="iPhoneで送信取り消しされたメッセージを見る方法">
-  <meta name="twitter:description" content="What happens when someone unsends a message in Messages, LINE, Instagram, or WhatsApp, why you can’t get it back afterward, and how to keep a copy of messages as they arrive." data-label-en="What happens when someone unsends a message in Messages, LINE, Instagram, or WhatsApp, why you can’t get it back afterward, and how to keep a copy of messages as they arrive." data-label-ja="メッセージ、LINE、Instagram、WhatsAppで送信取り消しされたときに何が起きるのか、あとから取り戻せない理由、そして届いたメッセージを残しておく方法。">
+  <meta name="twitter:description" content="Since iOS 27, an iPhone app can keep messages people unsend in Messages, WhatsApp, Instagram, and LINE. How to set it up for free, and what it can’t bring back." data-label-en="Since iOS 27, an iPhone app can keep messages people unsend in Messages, WhatsApp, Instagram, and LINE. How to set it up for free, and what it can’t bring back." data-label-ja="iOS 27から、メッセージ、WhatsApp、Instagram、LINEで送信取り消しされたメッセージもiPhoneに残せます。無料で設定する方法と、取り戻せないもの。">
   <meta name="twitter:image" content="https://karui.jp/assets/karui-social.png?v=12">
   <meta name="twitter:image:alt" content="Karui: Spam filter for iPhone notifications. Privately with Apple Intelligence. With a 通知をかるく (lighten your notifications) seal." data-label-en="Karui: Spam filter for iPhone notifications. Privately with Apple Intelligence. With a 通知をかるく (lighten your notifications) seal." data-label-ja="Karui：iPhoneの迷惑通知フィルター。Apple Intelligenceでプライベートに。「通知をかるく」の印。">
 </head>
@@ -91,20 +93,22 @@
       </div>
     </section>
     <section class="karui-section">
-      <p class="karui-note-meta" data-label-en="Updated November 21, 2026 · iOS 27" data-label-ja="2026年11月21日更新 · iOS 27">Updated November 21, 2026 · iOS 27</p>
+      <p class="karui-note-meta" data-label-en="Updated December 26, 2026 · iOS 27" data-label-ja="2026年12月26日更新 · iOS 27">Updated December 26, 2026 · iOS 27</p>
     </section>
     <section class="karui-section">
       <h2 data-label-en="The short answer" data-label-ja="結論">The short answer</h2>
-      <p><span data-label-en="An app like " data-label-ja="通知の履歴を残す">An app like </span><a href="karui.html" data-label-en="Karui" data-label-ja="Karui">Karui</a><span data-label-en=", which keeps a history of your notifications, can show it to you afterward if you had it installed and set up before the message was originally sent. Otherwise it’s gone from the conversation, and no setting in iOS or in apps like Messages or LINE brings it back." data-label-ja="のようなアプリなら、メッセージが送られる前にインストールして設定していれば、あとから表示できます。そうでなければ、メッセージはトークから消えたままで、iOSにも、メッセージやLINEなどのアプリにも、それを元に戻す設定はありません。">, which keeps a history of your notifications, can show it to you afterward if you had it installed and set up before the message was originally sent. Otherwise it’s gone from the conversation, and no setting in iOS or in apps like Messages or LINE brings it back.</span></p>
+      <p><span data-label-en="On iOS 27 or later, an app can keep a copy of each message’s notification as it arrives, so you can still read it after the sender unsends it. " data-label-ja="iOS 27以降なら、届いたメッセージの通知をアプリに保存しておけるので、あとから送信が取り消されても読めます。">On iOS 27 or later, an app can keep a copy of each message’s notification as it arrives, so you can still read it after the sender unsends it. </span><a href="karui.html" data-label-en="Karui" data-label-ja="Karui">Karui</a><span data-label-en=" does this for free. It has to be set up before the message arrives: nothing can bring back a message that was unsent before that." data-label-ja="なら無料でできます。ただし、メッセージが届く前に設定しておく必要があります。それより前に取り消されたメッセージは、どんな方法でも取り戻せません。"> does this for free. It has to be set up before the message arrives: nothing can bring back a message that was unsent before that.</span></p>
+      <p data-label-en="Many older articles say this isn’t possible on iPhone, or only on Android. That was true until iOS 27, which lets a Shortcuts automation pass each notification to an app." data-label-ja="「iPhoneではできない」「Androidだけ」と書かれた古い記事も多くあります。以前はそのとおりでしたが、iOS 27では、ショートカットのオートメーションで通知をアプリに渡せるようになりました。">Many older articles say this isn’t possible on iPhone, or only on Android. That was true until iOS 27, which lets a Shortcuts automation pass each notification to an app.</p>
     </section>
     <section class="karui-section">
-      <h2 data-label-en="What unsending does" data-label-ja="送信取り消しで起きること">What unsending does</h2>
+      <h2 data-label-en="What unsending does in each app" data-label-ja="アプリごとの送信取り消し">What unsending does in each app</h2>
       <ul>
-        <li data-label-en="In Messages, someone can unsend an iMessage for a couple of minutes after sending it. It disappears from both sides of the conversation, and you see that a message was unsent." data-label-ja="メッセージでは、iMessageを送ってから数分間は送信を取り消せます。メッセージは双方のトークから消え、取り消されたことだけが表示されます。">In Messages, someone can unsend an iMessage for a couple of minutes after sending it. It disappears from both sides of the conversation, and you see that a message was unsent.</li>
-        <li data-label-en="In LINE, the sender can unsend a message within 24 hours. It’s removed for everyone, leaving a note that a message was unsent." data-label-ja="LINEでは、送信から24時間以内ならメッセージの送信を取り消せます。全員のトークから消え、送信が取り消されたことだけが表示されます。">In LINE, the sender can unsend a message within 24 hours. It’s removed for everyone, leaving a note that a message was unsent.</li>
-        <li data-label-en="Instagram, Messenger, and WhatsApp’s Delete for Everyone work the same way: the message is removed for everyone in the chat." data-label-ja="Instagram、Messenger、WhatsAppの「全員から削除」も同じで、トークの全員からメッセージが消えます。">Instagram, Messenger, and WhatsApp’s Delete for Everyone work the same way: the message is removed for everyone in the chat.</li>
+        <li data-label-en="Messages: an iMessage can be unsent for up to 2 minutes. It disappears from the conversation, and a note says a message was unsent." data-label-ja="メッセージ：iMessageは送信から2分以内なら取り消せます。メッセージはチャットから消え、取り消されたことだけが表示されます。">Messages: an iMessage can be unsent for up to 2 minutes. It disappears from the conversation, and a note says a message was unsent.</li>
+        <li data-label-en="WhatsApp: Delete for Everyone replaces the message with “This message was deleted.”" data-label-ja="WhatsApp：「全員から削除」を使うと、メッセージの代わりに、削除されたことを示す文が表示されます。">WhatsApp: Delete for Everyone replaces the message with “This message was deleted.”</li>
+        <li data-label-en="Instagram: an unsent message is no longer visible to anyone in the chat." data-label-ja="Instagram：送信を取り消すと、チャットの全員に表示されなくなります。">Instagram: an unsent message is no longer visible to anyone in the chat.</li>
+        <li data-label-en="LINE: a message can be unsent within 24 hours. It’s removed for everyone, leaving a note that a message was unsent." data-label-ja="LINE：送信から24時間以内なら取り消せます。全員のトークから消え、送信が取り消されたことだけが表示されます。">LINE: a message can be unsent within 24 hours. It’s removed for everyone, leaving a note that a message was unsent.</li>
       </ul>
-      <p data-label-en="The notification you got when the message arrived can be deleted when the message is unsent." data-label-ja="メッセージが届いたときの通知は、送信が取り消されると削除されることがあります。">The notification you got when the message arrived can be deleted when the message is unsent.</p>
+      <p data-label-en="The notification you got when the message arrived can disappear too." data-label-ja="メッセージが届いたときの通知も、一緒に消えることがあります。">The notification you got when the message arrived can disappear too.</p>
     </section>
     <section class="karui-section">
       <h2 data-label-en="How Karui keeps unsent messages" data-label-ja="Karuiで送信取り消しされたメッセージを残す">How Karui keeps unsent messages</h2>
@@ -112,11 +116,12 @@
       <ol>
         <li data-label-en="Install Karui from the App Store. It’s free, with no account." data-label-ja="App StoreからKaruiをインストールします。無料で、アカウントも不要です。">Install Karui from the App Store. It’s free, with no account.</li>
         <li data-label-en="Open it and follow the setup. If you only want to keep unsent messages, without filtering notifications, choose to just keep unsent messages." data-label-ja="Karuiを開き、セットアップを進めます。通知の振り分けは使わず、送信取り消しされたメッセージを残すだけでよければ、「送信取り消しされたメッセージだけ残す」を選びます。">Open it and follow the setup. If you only want to keep unsent messages, without filtering notifications, choose to just keep unsent messages.</li>
-        <li data-label-en="Make sure the apps you use, like Messages, LINE, or Instagram, are in the Karui Shortcut’s list of apps." data-label-ja="メッセージ、LINE、Instagramなど、使っているアプリがKaruiのショートカットのアプリ一覧に入っていることを確認します。">Make sure the apps you use, like Messages, LINE, or Instagram, are in the Karui Shortcut’s list of apps.</li>
+        <li data-label-en="Make sure the apps you use, like Messages, WhatsApp, Instagram, or LINE, are in the Karui Shortcut’s list of apps." data-label-ja="メッセージ、WhatsApp、Instagram、LINEなど、使っているアプリがKaruiのショートカットのアプリ一覧に入っていることを確認します。">Make sure the apps you use, like Messages, WhatsApp, Instagram, or LINE, are in the Karui Shortcut’s list of apps.</li>
         <li data-label-en="When an app says someone unsent a message, open Karui’s History to read it." data-label-ja="アプリで「送信を取り消しました」と表示されたら、Karuiの履歴を開いて読みます。">When an app says someone unsent a message, open Karui’s History to read it.</li>
       </ol>
       <p data-label-en="Keeping unsent messages works without Apple Intelligence. You need iOS or iPadOS 27 or later." data-label-ja="送信取り消しされたメッセージを残す機能は、Apple Intelligenceがなくても使えます。iOSまたはiPadOS 27以降が必要です。">Keeping unsent messages works without Apple Intelligence. You need iOS or iPadOS 27 or later.</p>
       <p><a class="karui-app-store-badge" href="https://apps.apple.com/app/karui-notifications/id6814134614"><img src="assets/karui-app-store-badge-en.svg?v=1" data-src-en="assets/karui-app-store-badge-en.svg?v=1" data-src-ja="assets/karui-app-store-badge-ja.svg?v=1" alt="Download on the App Store" data-alt-en="Download on the App Store" data-alt-ja="App Storeからダウンロード" height="40"></a></p>
+      <img class="karui-guide-shot" src="assets/karui-demo-en-1.jpg?v=10" data-src-en="assets/karui-demo-en-1.jpg?v=10" data-src-ja="assets/karui-demo-ja-1.jpg?v=10" width="720" height="1004" loading="lazy" alt="Karui’s History, still showing Sam’s message about the party." data-alt-en="Karui’s History, still showing Sam’s message about the party." data-alt-ja="Karuiの履歴に、パーティーについてのメッセージが残っています。">
     </section>
     <section class="karui-section">
       <h2 data-label-en="When it can’t help" data-label-ja="できないこと">When it can’t help</h2>
@@ -130,16 +135,17 @@
     </section>
     <section class="karui-section">
       <h2 data-label-en="Privacy" data-label-ja="プライバシー">Privacy</h2>
-      <p data-label-en="Karui only keeps what your iPhone already received as a notification, and it stays on your iPhone: Karui has no server, needs no account, and sends no analytics. The sender won’t be told that you read it." data-label-ja="Karuiが残すのは、iPhoneに通知としてすでに届いた内容だけで、それはiPhoneの中にとどまります。Karuiにはサーバーがなく、アカウントも不要で、分析データも送りません。読んだことが送信者に伝わることもありません。">Karui only keeps what your iPhone already received as a notification, and it stays on your iPhone: Karui has no server, needs no account, and sends no analytics. The sender won’t be told that you read it.</p>
+      <p><span data-label-en="The sender won’t be told that you read an unsent message. Karui’s History stays on your iPhone, unless you use Karui for Mac and choose to show it on your Mac. Karui needs no account and sends no analytics. If you turn on filtering with a cloud option, notifications are sent to be categorized; see " data-label-ja="取り消されたメッセージを読んだことは、送信者には伝わりません。Karuiの履歴はiPhoneの中に保存されます。Karui for Macを使い、Macに履歴を表示する設定にした場合だけ、Macにも送られます。アカウントは不要で、分析データも送りません。フィルタリングでクラウドを使う設定をオンにすると、通知は分類のために送信されます。詳しくは">The sender won’t be told that you read an unsent message. Karui’s History stays on your iPhone, unless you use Karui for Mac and choose to show it on your Mac. Karui needs no account and sends no analytics. If you turn on filtering with a cloud option, notifications are sent to be categorized; see </span><a href="karui-privacy.html" data-label-en="Karui’s privacy policy" data-label-ja="プライバシーポリシー">Karui’s privacy policy</a><span data-label-en="." data-label-ja="をご覧ください。">.</span></p>
     </section>
     <section class="karui-section">
       <h2 data-label-en="Questions" data-label-ja="よくある質問">Questions</h2>
       <h3 data-label-en="Can I see an unsent message without an app?" data-label-ja="アプリなしで、取り消されたメッセージを見られる？">Can I see an unsent message without an app?</h3>
       <p data-label-en="Sometimes. If the notification is still in Notification Center, it may still show the text. Once it’s cleared, or the app removes it, iOS keeps no copy." data-label-ja="場合によります。通知がまだ通知センターに残っていれば、内容が表示されていることがあります。通知を消去したり、アプリが通知を消したりすると、iOSにはコピーが残りません。">Sometimes. If the notification is still in Notification Center, it may still show the text. Once it’s cleared, or the app removes it, iOS keeps no copy.</p>
-      <h3 data-label-en="Does it work with LINE?" data-label-ja="LINEでも使える？">Does it work with LINE?</h3>
-      <p data-label-en="Yes, as long as LINE is in the Karui Shortcut’s list of apps and LINE’s notifications show message content." data-label-ja="はい。LINEがKaruiのショートカットのアプリ一覧に入っていて、LINEの通知にメッセージの内容が表示されていれば使えます。">Yes, as long as LINE is in the Karui Shortcut’s list of apps and LINE’s notifications show message content.</p>
+      <h3 data-label-en="Does it work with WhatsApp, Instagram, and LINE?" data-label-ja="WhatsApp、Instagram、LINEでも使える？">Does it work with WhatsApp, Instagram, and LINE?</h3>
+      <p data-label-en="Yes, for text, as long as the app is in the Karui Shortcut’s list and its notifications show message content. Photos and voice messages aren’t kept." data-label-ja="はい。アプリがKaruiのショートカットのアプリ一覧に入っていて、通知にメッセージの内容が表示されていれば、テキストを残せます。写真や音声メッセージは残せません。">Yes, for text, as long as the app is in the Karui Shortcut’s list and its notifications show message content. Photos and voice messages aren’t kept.</p>
       <h3 data-label-en="Can I get back messages unsent before I installed Karui?" data-label-ja="Karuiを入れる前に取り消されたメッセージは取り戻せる？">Can I get back messages unsent before I installed Karui?</h3>
       <p data-label-en="No. Karui can only keep notifications that arrive after it’s set up." data-label-ja="いいえ。Karuiが残せるのは、セットアップ後に届いた通知だけです。">No. Karui can only keep notifications that arrive after it’s set up.</p>
+      <p><a href="karui-guide-notification-history.html" data-label-en="How to see your notification history on iPhone" data-label-ja="iPhoneで通知の履歴を見る方法">How to see your notification history on iPhone</a></p>
       <p><a href="karui-guide-unwanted-notifications.html" data-label-en="How to stop unwanted notifications on iPhone" data-label-ja="iPhoneの迷惑通知を止める方法">How to stop unwanted notifications on iPhone</a></p>
       <p><a href="karui-guides.html" data-label-en="← All Guides" data-label-ja="← ガイド一覧">← All Guides</a></p>
     </section>

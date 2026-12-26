@@ -20,12 +20,13 @@ Karui works alongside Apple's Focus modes. A Shortcuts automation passes each no
 
 ## Privacy
 
-Classification runs on the iPhone with Apple's on-device model. Notifications, contacts, and calendar events never leave the device, unless you turn on the optional Apple Private Cloud feature, which has your Shortcut ask Apple's Private Cloud Compute about notifications. Contact details and calendar events are never sent. Karui has no server, requires no account, and sends no analytics.
+Classification runs on the iPhone with Apple's on-device model. Notifications, contacts, and calendar events never leave the device, unless you turn on an optional feature: Apple Private Cloud, which has your Shortcut ask Apple's Private Cloud Compute about notifications, or Karui Private Cloud, which encrypts them for an open model in Tinfoil's secure hardware, so Karui's server passes them along but can't read them. Contact details and calendar events are never sent. Karui requires no account and sends no analytics.
 
 ## Guides
 
 - [How to Stop Unwanted Notifications on iPhone](https://karui.jp/guides/unwanted-notifications): every way iOS lets you cut down unwanted and spam notifications (app settings, Scheduled Summary, Focus, Apple Intelligence and Intelligent Breakthrough & Silencing, unknown senders), when each one helps, and what Karui adds.
-- [How to See Unsent Messages on iPhone](https://karui.jp/guides/unsent-messages): what unsending does in Messages, LINE, Instagram, Messenger, and WhatsApp, why the message can't be recovered afterward, and how Karui keeps a copy from its notification.
+- [How to See Unsent Messages on iPhone](https://karui.jp/guides/unsent-messages): what unsending does in Messages, WhatsApp, Instagram, and LINE, why the message can't be recovered afterward, and how, since iOS 27, Karui can keep a copy from its notification.
+- [How to See Your Notification History on iPhone](https://karui.jp/guides/notification-history): iPhone keeps no history of cleared notifications; how to see recent ones, and how, since iOS 27, Karui can keep a searchable history from now on.
 
 ## Technical details
 

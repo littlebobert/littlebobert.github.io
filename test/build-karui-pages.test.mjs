@@ -181,7 +181,7 @@ test('publishes llms.txt with links to pages that exist', async () => {
   const llms = await readOutputFile('llms.txt');
   assert.match(llms, /^# Karui\n\n> /);
   const routes = [...llms.matchAll(/\]\(https:\/\/karui\.jp\/([a-z0-9/-]*)\)/g)].map((match) => match[1]);
-  assert.deepEqual(routes, ['guides/unwanted-notifications', 'guides/unsent-messages', 'specs', 'technotes/kn001', 'technotes/kn002', 'technotes/kn004', 'technotes/kn005', 'technotes/kn006', 'technotes/kn007', 'technotes/kn008', 'technotes/kn009', 'technotes/kn010', 'technotes/kn011', '', 'cloud', 'changelog', 'support', 'known-issues', 'privacy', 'technotes', 'guides', 'acknowledgements']);
+  assert.deepEqual(routes, ['guides/unwanted-notifications', 'guides/unsent-messages', 'guides/notification-history', 'specs', 'technotes/kn001', 'technotes/kn002', 'technotes/kn004', 'technotes/kn005', 'technotes/kn006', 'technotes/kn007', 'technotes/kn008', 'technotes/kn009', 'technotes/kn010', 'technotes/kn011', '', 'cloud', 'changelog', 'support', 'known-issues', 'privacy', 'technotes', 'guides', 'acknowledgements']);
   for (const route of routes) {
     await readOutputFile(route ? `${route}/index.html` : 'index.html');
   }
@@ -395,6 +395,7 @@ test('builds the guides in English and Japanese, linked from every page footer',
   for (const [route, title, japaneseTitle] of [
     ['guides/unwanted-notifications', 'How to Stop Unwanted Notifications on iPhone', 'iPhoneの迷惑通知を止める方法'],
     ['guides/unsent-messages', 'How to See Unsent Messages on iPhone', 'iPhoneで送信取り消しされたメッセージを見る方法'],
+    ['guides/notification-history', 'How to See Your Notification History on iPhone', 'iPhoneで通知の履歴を見る方法'],
   ]) {
     const english = await readOutputFile(`${route}/index.html`);
     const japanese = await readOutputFile(`ja/${route}/index.html`);
@@ -406,6 +407,11 @@ test('builds the guides in English and Japanese, linked from every page footer',
     assert.match(japanese, /href="\/ja\/guides"/);
   }
   assert.match(await readOutputFile('guides/index.html'), /href="\/guides\/unsent-messages"/);
+  // The home page links straight to the two guides people search for.
+  for (const guide of ['unsent-messages', 'notification-history']) {
+    assert.match(await readOutputFile('index.html'), new RegExp(`href="/guides/${guide}"`));
+    assert.match(await readOutputFile('ja/index.html'), new RegExp(`href="/ja/guides/${guide}"`));
+  }
   for (const file of ['index.html', 'specs/index.html', 'support/index.html', 'technotes/kn007/index.html']) {
     assert.match(await readOutputFile(file), /<p class="footer-links">.*href="\/guides"/, file);
   }

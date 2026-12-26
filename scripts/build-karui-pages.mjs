@@ -110,6 +110,7 @@ await Promise.all([
   mkdir(lightningTalkDirectory, { recursive: true }),
   mkdir(path.join(outputDirectory, 'guides', 'unwanted-notifications'), { recursive: true }),
   mkdir(path.join(outputDirectory, 'guides', 'unsent-messages'), { recursive: true }),
+  mkdir(path.join(outputDirectory, 'guides', 'notification-history'), { recursive: true }),
   mkdir(path.join(outputDirectory, 'known-issues'), { recursive: true }),
   mkdir(path.join(outputDirectory, 'cloud'), { recursive: true }),
 ]);
@@ -173,7 +174,8 @@ function createDeployedPage(source) {
     .replaceAll('href="karui-lightning-talk.html"', 'href="/technotes/lightning-talk"')
     .replaceAll('href="karui-guides.html"', 'href="/guides"')
     .replaceAll('href="karui-guide-unwanted-notifications.html"', 'href="/guides/unwanted-notifications"')
-    .replaceAll('href="karui-guide-unsent-messages.html"', 'href="/guides/unsent-messages"');
+    .replaceAll('href="karui-guide-unsent-messages.html"', 'href="/guides/unsent-messages"')
+    .replaceAll('href="karui-guide-notification-history.html"', 'href="/guides/notification-history"');
 }
 
 const [homeSource, privacySource, supportSource, acknowledgementsSource, changelogSource] =
@@ -235,6 +237,7 @@ const technicalPages = [
   ['karui-guides.html', ['guides.html', 'guides/index.html']],
   ['karui-guide-unwanted-notifications.html', ['guides/unwanted-notifications.html', 'guides/unwanted-notifications/index.html']],
   ['karui-guide-unsent-messages.html', ['guides/unsent-messages.html', 'guides/unsent-messages/index.html']],
+  ['karui-guide-notification-history.html', ['guides/notification-history.html', 'guides/notification-history/index.html']],
 ];
 await Promise.all(
   technicalPages.map(async ([source, outputs]) => {
@@ -405,6 +408,7 @@ const sitemapRoutes = [
   'guides',
   'guides/unwanted-notifications',
   'guides/unsent-messages',
+  'guides/notification-history',
   'acknowledgements',
   'hanko',
   'seal',

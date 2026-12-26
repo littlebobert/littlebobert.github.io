@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.11</title>
+            <pubDate>Sat, 26 Dec 2026 23:39:51 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>71.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Umete Assist asks less often while it searches for you, and no longer stops doing it for you partway. Pressing Return now always starts Do it for me.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="e83fWUMSuJmDRHuDIfdjXYk+9Fc4cSBg9bm1cpcqHcNePIsp5vohIES4fd6HrPjWFPSaY/g2u2B36PW6b9QBCA==" sparkle:length="385">https://umete.jp/Umete-0.6.11-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="yIs7HbrhpgxrKHBfqpjpizuNuF/UpBOirQl2WaQRj8bqYsrHklxDXzyGnEH06Hcjbyp7mGlyuyYseQ7Tsf+QCw==" sparkle:length="506">https://umete.jp/Umete-0.6.11-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.11/Umete-0.6.11-macOS.dmg" length="25782081" type="application/octet-stream" sparkle:edSignature="yATa7Hse48vkYn7/KzWdy0HJeEsUz+FxZdk7RT5N9BWJ64JDdRd2vAx0Kpy3WtkDtsn7PTfwjErR84dRb/UpAg=="/>
+        </item>
+        <item>
             <title>0.6.10</title>
             <pubDate>Sat, 26 Dec 2026 22:12:51 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -138,22 +152,6 @@ A new look for the Mac download’s install window. The app itself is unchanged.
             <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="oN+SOruq/Iokgr3BR1M5SSZ3qcw3fgAMtVh2TRq32SVYLHiWaoU3xqEd56woAYQLbvZ0G/87boFbyrJL/z/UAQ==" sparkle:length="331">https://umete.jp/Umete-0.6.2-macOS.en.md</sparkle:releaseNotesLink>
             <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="G+3hBzWjP0GvwoU14NWonUgBSFXvoIkfoyHMu+L1YJZGFqvT3NTeOjS7FG0BJIdiuXQQTaPlqa8l18mRKEgnBQ==" sparkle:length="389">https://umete.jp/Umete-0.6.2-macOS.ja.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.2/Umete-0.6.2-macOS.dmg" length="25766097" type="application/octet-stream" sparkle:edSignature="OyekgRx/Nm+jpfxxFAAiwlKd5SCJBhYUQeADOcVdRkPc9EUhSuUMgcyLtrBVcEFESDQE0zH6U6UXaCcjYWNbAA=="/>
-        </item>
-        <item>
-            <title>0.6.1</title>
-            <pubDate>Fri, 25 Dec 2026 12:58:56 +0000</pubDate>
-            <link>https://umete.jp/</link>
-            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>59.1</sparkle:version>
-            <sparkle:shortVersionString>0.6.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Umete 0.6.1
-
-“Do it for me” and “Guide me” are now called Umete Assist. You can ask in your own language on a site in another: say “a hotel in Kyoto with breakfast,” and it searches a Japanese site for 京都.
-]]></description>
-            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="qqUqX3YuoVbE6BL1puxQhNcFZCQfrx+Ng3ZkIVblqeWg+c//DRHJS0JrHAzfMHVOsFKXNeI7Yv8+mCV3TktDCA==" sparkle:length="459">https://umete.jp/Umete-0.6.1-macOS.en.md</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="IdEgbVlFsVrTrAZ3dGgqZxTBckNd0HRaflmU08cs3iwGC9RMcdT3mEj9pwKoLoJH+lGp/yK/ElJClwZ4yOScBw==" sparkle:length="523">https://umete.jp/Umete-0.6.1-macOS.ja.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.1/Umete-0.6.1-macOS.dmg" length="23697889" type="application/octet-stream" sparkle:edSignature="iIitSvuy4VykAgDeXS0ta7+5Krh1a4eVpMgwdHsoeMRxQwOcdUS7ft7a7odQTBgYHa1hIFtuWNKNcALt6FcoDA=="/>
         </item>
         <item>
             <title>0.5.15</title>
@@ -318,6 +316,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: vDdKltHAK5RcFtsKBZbUgkG1rHdKliEtsx5JlhrgdIJbqTFkH0xlJgKFAiAM/UdIn8uaGYVnsqEBrm+l5hTNBw==
-length: 30661
+edSignature: 2jfrHxFafRrJmM8t/DJST68b7Sfk6lLtCQDnPFS8VLCcU9KARXK5MyfPcIjZ2oslYl6UZvwGBn4gcKNQVgi+Dw==
+length: 30593
 -->

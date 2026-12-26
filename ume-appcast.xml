@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.8</title>
+            <pubDate>Sat, 26 Dec 2026 02:53:41 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>66.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[When a search finds nothing on a website in another language, Umete Assist now tries again with other words for the same thing.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="3bYaKJQmZvXcKaewbt8F4GbZAkUcwnxUu2e4Qpw2lMl4VNLmWzr4eUJNUpVR6nls9B8yj7b813bGYk+pNn8eAg==" sparkle:length="363">https://umete.jp/Umete-0.6.8-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="qyFsULRAUgKRnCdCjBAaDnReFW4OKpAGIpnZ2i565OhOpxznV4FAbQfs8Gse346KEaSst3I3nEtYceyYEVayDQ==" sparkle:length="400">https://umete.jp/Umete-0.6.8-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.8/Umete-0.6.8-macOS.dmg" length="25775626" type="application/octet-stream" sparkle:edSignature="6tk9choIxQsX9zGouGUwKirqYvOoEMcuB1A+m6+GES3btVMfP9y0zmWcRzYyw3EE1bjVH2LeR4rTIOvunjXZBg=="/>
+        </item>
+        <item>
             <title>0.6.7</title>
             <pubDate>Sat, 26 Dec 2026 02:38:00 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -292,6 +306,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 7oQzpLqir4J9HdXqro/OpBdmvNUONoOoqveDyNIOQKgmKodGtY05Rx/kDzpWklRf9PAer/pVJ4V7JStRAQWoBQ==
-length: 28123
+edSignature: sPGJ3TRLYDosEuvXgUwP2kcDRU82giYTQy0F8Zjm+9KKjSOJ7tm/WawTo8/ANTRvAj5OpZAFyPHYzbDPuYW2Aw==
+length: 29585
 -->

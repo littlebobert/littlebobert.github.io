@@ -32,9 +32,11 @@ const assetFiles = [
   'umete-landing-fill.webp',
   'umete-landing-remembers.webp',
   'umete-landing-private.webp',
-  // Umete Assist at work, and its still.
-  'umete-assist-booking.mp4',
-  'umete-assist-booking.jpg',
+  // Umete Assist at work, and its still: trains in English, Booking.com in Japanese.
+  'umete-assist-trains.mp4',
+  'umete-assist-trains.jpg',
+  'umete-assist-shelf.mp4',
+  'umete-assist-shelf.jpg',
   // The maker's photo no page shows any more, kept for copies of the pages still in caches.
   'karui-developer.jpg',
   // The maker's name seal, shared with Karui's page.

@@ -121,6 +121,7 @@
     .ume-video { margin: 10pt auto; text-align: center; }
     .ume-video video { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
     .ume-video figcaption { max-width: 340px; margin: 6pt auto 0; font-size: 9pt; line-height: 1.45; color: #555; }
+    :root:lang(ja) .only-en, :root:not(:lang(ja)) .only-ja { display: none; }
     .ume-video-toggle { margin: 0; padding: 0; border: 0; background: none; color: var(--ume-blue); font: inherit; text-decoration: underline; cursor: pointer; }
     .feature-list { margin: 3pt 0 0; padding-left: 20pt; }
     .feature-list li + li { margin-top: 3pt; }
@@ -196,9 +197,13 @@
     <section class="ume-detail ume-assist" id="assist">
       <h2 data-label-en="Umete Assist:" data-label-ja="Umeteアシスト：">Umete Assist:</h2>
       <p data-label-en="It can work through a website for you, too. Say what you need and tap “Do it for me.” Umete does the tapping and typing in your own Safari while you watch." data-label-ja="Webサイトでの操作も、Umeteにおまかせ。したいことを伝えて「代わりにやってもらう」をタップすると、ご自身のSafariで、Umeteが代わりにタップや入力をします。画面でその様子を確認できます。">It can work through a website for you, too. Say what you need and tap “Do it for me.” Umete does the tapping and typing in your own Safari while you watch.</p>
-      <figure class="ume-video">
-        <video src="assets/umete-assist-booking.mp4?v=2" poster="assets/umete-assist-booking.jpg?v=2" width="640" height="1306" muted loop playsinline preload="none" aria-label="Umete Assist searching Booking.com on an iPhone: it types Karuizawa, picks December 31 to January 1, presses Search, and sets the filter to 2 bedrooms." data-aria-label-en="Umete Assist searching Booking.com on an iPhone: it types Karuizawa, picks December 31 to January 1, presses Search, and sets the filter to 2 bedrooms." data-aria-label-ja="iPhoneのBooking.comで検索するUmeteアシスト：「Karuizawa」と入力し、12月31日から1月1日を選び、検索を押して、寝室を2つに絞り込む様子"></video>
-        <figcaption><span data-label-en="“2+ bedrooms from December 31st to January 1st near Karuizawa.” Shown at 4× speed. " data-label-ja="「12月31日から1月1日まで、軽井沢の近くで寝室2つ以上」と英語で依頼。4倍速。">“2+ bedrooms from December 31st to January 1st near Karuizawa.” Shown at 4× speed. </span><button class="ume-video-toggle" type="button" data-label-en="Play" data-label-ja="再生">Play</button></figcaption>
+      <figure class="ume-video only-en">
+        <video src="assets/umete-assist-trains.mp4?v=1" poster="assets/umete-assist-trains.jpg?v=1" width="640" height="1306" muted loop playsinline preload="none" aria-label="Umete Assist using Yahoo! Japan’s train search on an iPhone, in Japanese: it types 新宿 (Shinjuku) and 鎌倉 (Kamakura), presses Search, and stops at the trains it found."></video>
+        <figcaption><span>“Find trains from Shinjuku to Kamakura,” on a site that’s all in Japanese. Shown at 2× speed. </span><button class="ume-video-toggle" type="button" data-label-en="Play" data-label-ja="再生">Play</button></figcaption>
+      </figure>
+      <figure class="ume-video only-ja">
+        <video src="assets/umete-assist-shelf.mp4?v=1" poster="assets/umete-assist-shelf.jpg?v=1" width="640" height="1306" muted loop playsinline preload="none" aria-label="Umete Assist using IKEA’s US site on an iPhone, asked in Japanese: it types bookshelf, presses Search, and stops at 690 results." data-aria-label-en="Umete Assist using IKEA’s US site on an iPhone, asked in Japanese: it types bookshelf, presses Search, and stops at 690 results." data-aria-label-ja="iPhoneでIKEAのアメリカのサイトを操作するUmeteアシスト：日本語の依頼を受けて「bookshelf」と入力し、検索して、690件の結果で止まる様子"></video>
+        <figcaption><span data-label-en="“Find a bookshelf,” asked in Japanese on a site that’s all in English. Shown at 2× speed, with some waiting cut. " data-label-ja="「本棚を探して」と日本語で依頼。サイトはすべて英語です。2倍速、待ち時間は一部カット。">“Find a bookshelf,” asked in Japanese on a site that’s all in English. Shown at 2× speed, with some waiting cut. </span><button class="ume-video-toggle" type="button" data-label-en="Play" data-label-ja="再生">Play</button></figcaption>
       </figure>
       <p data-label-en="You enter passwords yourself, and Umete asks before anything final, like booking or sending. Prefer to do the tapping? “Guide me” shows you what to press next." data-label-ja="パスワードはご自身で入力します。予約や送信など、取り消せない操作の前には確認します。自分でタップしたいときは、「案内してもらう」が次に押す場所を示します。">You enter passwords yourself, and Umete asks before anything final, like booking or sending. Prefer to do the tapping? “Guide me” shows you what to press next.</p>
       <p data-label-en="Free, with a daily limit. To use it on a Mac, open Umete on your iPhone or iPad once first, with iCloud sync on." data-label-ja="1日の上限付きで、無料です。Macで使うには、先にiPhoneまたはiPadでiCloud同期をオンにしてUmeteを一度開いてください。">Free, with a daily limit. To use it on a Mac, open Umete on your iPhone or iPad once first, with iCloud sync on.</p>
@@ -288,10 +293,11 @@
   </script>
   <script>
     // The Umete Assist clip plays while it's in view, unless they paused it or prefer
-    // less motion; the link under it plays and pauses it either way.
-    (() => {
-      const video = document.querySelector('.ume-video video');
-      const toggle = document.querySelector('.ume-video-toggle');
+    // less motion; the link under it plays and pauses it either way. There's one clip
+    // per language, and the hidden one never comes into view.
+    document.querySelectorAll('.ume-video').forEach((figure) => {
+      const video = figure.querySelector('video');
+      const toggle = figure.querySelector('.ume-video-toggle');
       let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       let inView = false;
       const label = () => {
@@ -304,7 +310,7 @@
       ['play', 'pause'].forEach((event) => video.addEventListener(event, label));
       toggle.addEventListener('click', () => { wanted = video.paused; inView = true; update(); });
       new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); }, { threshold: 0.4 }).observe(video);
-    })();
+    });
   </script>
   <script src="umete-animated-icon.js?v=1"></script>
   <script src="umete-language.js?v=2"></script>

@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.4</title>
+            <pubDate>Sat, 26 Dec 2026 01:07:00 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>62.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.6.4
+
+Umete Assist now fills in both boxes when two look alike, such as the “from” and “to” stations in Yahoo! Japan’s train search on iPhone.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="O2HdCBZBIVcWbar8Qh5ULq8xqogHQqqkNuWEGSnoLeFi9IXoDZ49TEmns7E5Tqvl09goNortXXfbwkz+V7WHDg==" sparkle:length="397">https://umete.jp/Umete-0.6.4-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="LMgqIexAgiGdxzgdffQrUAe/fR6iG9HEteg3o4HvGf26lmQHM/x9JAqr9fTu1LLPcFw8GYu/mbpMXWF5GZIpBQ==" sparkle:length="445">https://umete.jp/Umete-0.6.4-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.4/Umete-0.6.4-macOS.dmg" length="25771567" type="application/octet-stream" sparkle:edSignature="v2H49jqZtjhSYYjzyiZ0A9AIi31Moy+3qoBmPopSGMZQqdDPrgRY7WWLuKY0nugQFTGWbFemVwDeAZtHxX9yAA=="/>
+        </item>
+        <item>
             <title>0.6.3</title>
             <pubDate>Sat, 26 Dec 2026 00:49:32 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -232,6 +248,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 52KO3TX+b208b/48eSJHoIbSVO6Hr/whEY6ZicQAO8wwb6j/T2TRqJEPQvahaPykyWanIiv5HiC5DLYnGosTAQ==
-length: 22212
+edSignature: MWAW7ww/E0P15BE2bD/3AcEyI6hD+bdUExu5/lbDvv/G85ap3dTWgMR7FtR+BrHDZPyPCl1WcrqhXX7JBMDjDw==
+length: 23708
 -->

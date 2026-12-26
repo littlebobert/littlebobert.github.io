@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.9</title>
+            <pubDate>Sat, 26 Dec 2026 03:14:03 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>67.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Umete Assist no longer says there's nothing to do just before it finishes, and no longer waits forever on pages that keep changing.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="Sq8uDjK4om8F7+vkx3dBPcLjWwiSaNnO9u7mls0YDOvTpTQvNI7IbIK4b7RZUmO4r0Dof4KV+ztcMY8wYY4HCQ==" sparkle:length="367">https://umete.jp/Umete-0.6.9-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="f9t8VWgtf194bDWbJz07aw7b0Ll4ugxJ4cUMwx5jDnRNH7f9qqVSrAX4ND/ZF0fb+Q91Bge0vIkTO5QZai27Ag==" sparkle:length="460">https://umete.jp/Umete-0.6.9-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.9/Umete-0.6.9-macOS.dmg" length="25777138" type="application/octet-stream" sparkle:edSignature="1F4X6qGw0BEUCXLoZpG/np+cr8TRX5CA8JasbI6oq0qHjaRDrK3alCHSN/fB5Canb4fczeGZL8PUbhx+jsbiDw=="/>
+        </item>
+        <item>
             <title>0.6.8</title>
             <pubDate>Sat, 26 Dec 2026 02:53:41 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -306,6 +320,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: sPGJ3TRLYDosEuvXgUwP2kcDRU82giYTQy0F8Zjm+9KKjSOJ7tm/WawTo8/ANTRvAj5OpZAFyPHYzbDPuYW2Aw==
-length: 29585
+edSignature: BQMs/xSeR/MRke6/a/wdkjfv0194jOr/TS3YQSQezLgQjJZ2ENAI+LUYbf0AmxwZ8TIrm77oJnAmZtkXtP3tBQ==
+length: 31051
 -->

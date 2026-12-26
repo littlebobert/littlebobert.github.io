@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.10</title>
+            <pubDate>Sat, 26 Dec 2026 22:12:51 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>69.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Phone numbers now keep their leading 0 on forms that don’t show a country code.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="v1k26yPhaCO8LG5qEmJhZrPTVyoD4EtmzrT8IagfbLPSUrwspMkGU9dkL8Alaw0LZIiEQv/MqX+Ag8SxXQGJBQ==" sparkle:length="317">https://umete.jp/Umete-0.6.10-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="CyHapNFu/QDRGJFb44gphCUfO+C9AHt+6p4vcNEnfvyWAKgPtctXunDpeyFtMV1A4LHXJprf5dDAtV/3ctztAQ==" sparkle:length="351">https://umete.jp/Umete-0.6.10-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.10/Umete-0.6.10-macOS.dmg" length="25781860" type="application/octet-stream" sparkle:edSignature="RFvIxclnL+U5W/NqijplQ0T3Ewx5PkmUmyHdiArJy1beiEyEWEDmWGXDkOgwVHW1SoBNjfddIbkz1Kn6CCGKDw=="/>
+        </item>
+        <item>
             <title>0.6.9</title>
             <pubDate>Sat, 26 Dec 2026 03:14:03 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -140,22 +154,6 @@ A new look for the Mac download’s install window. The app itself is unchanged.
             <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="qqUqX3YuoVbE6BL1puxQhNcFZCQfrx+Ng3ZkIVblqeWg+c//DRHJS0JrHAzfMHVOsFKXNeI7Yv8+mCV3TktDCA==" sparkle:length="459">https://umete.jp/Umete-0.6.1-macOS.en.md</sparkle:releaseNotesLink>
             <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="IdEgbVlFsVrTrAZ3dGgqZxTBckNd0HRaflmU08cs3iwGC9RMcdT3mEj9pwKoLoJH+lGp/yK/ElJClwZ4yOScBw==" sparkle:length="523">https://umete.jp/Umete-0.6.1-macOS.ja.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.1/Umete-0.6.1-macOS.dmg" length="23697889" type="application/octet-stream" sparkle:edSignature="iIitSvuy4VykAgDeXS0ta7+5Krh1a4eVpMgwdHsoeMRxQwOcdUS7ft7a7odQTBgYHa1hIFtuWNKNcALt6FcoDA=="/>
-        </item>
-        <item>
-            <title>0.6.0</title>
-            <pubDate>Fri, 25 Dec 2026 12:21:50 +0000</pubDate>
-            <link>https://umete.jp/</link>
-            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
-            <sparkle:version>57.1</sparkle:version>
-            <sparkle:shortVersionString>0.6.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[# Umete 0.6.0
-
-New: Do it for me. Say what you need, and Umete works through the website in Safari while you watch, leaving passwords to you and asking before anything final. Guide me shows you what to press next instead. Pages are read by a private AI, encrypted so that neither we nor its operator can read them. On a Mac, open Umete on your iPhone or iPad once first, with iCloud sync on. Also fixes your name being filled into unrelated boxes. Now needs iOS 17 or macOS 14.
-]]></description>
-            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="TGaZ6MI2clAMT7BZ+eIIGl8Mb5t0NdMjmjmsLRZalcjDloCt1YIiAcU//iixrzll7r5l923xawBd+dMSOgmrDQ==" sparkle:length="713">https://umete.jp/Umete-0.6.0-macOS.en.md</sparkle:releaseNotesLink>
-            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="4f0wfdHLP+6zC6SZKxFGiwnIGADuutk+VeWu2fdhKnXBtBZX2dbdmj/zJ+u2uaen00qh7oDovM4XE5ozJPDmDA==" sparkle:length="940">https://umete.jp/Umete-0.6.0-macOS.ja.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.0/Umete-0.6.0-macOS.dmg" length="23682017" type="application/octet-stream" sparkle:edSignature="VGGSCJac+WaTMS8giSAktgX67UsxSVQgvuqVAdUcZsjtSa4W8u54L9CA3wIPbVAnYEnJJYpt9OFbDl0oShpgDw=="/>
         </item>
         <item>
             <title>0.5.15</title>
@@ -320,6 +318,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: BQMs/xSeR/MRke6/a/wdkjfv0194jOr/TS3YQSQezLgQjJZ2ENAI+LUYbf0AmxwZ8TIrm77oJnAmZtkXtP3tBQ==
-length: 31051
+edSignature: vDdKltHAK5RcFtsKBZbUgkG1rHdKliEtsx5JlhrgdIJbqTFkH0xlJgKFAiAM/UdIn8uaGYVnsqEBrm+l5hTNBw==
+length: 30661
 -->

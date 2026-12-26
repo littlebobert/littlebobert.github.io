@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.3</title>
+            <pubDate>Sat, 26 Dec 2026 00:49:32 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>61.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[# Umete 0.6.3
+
+Umete Assist handles more sites: it can press Enter in search boxes without a button, fill in dates in plain text boxes, choose a sort order, and find the right button on crowded pages.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="Pj0qqjV7By3WtSdqAGyeqIUpWbz5XEfOiaixNEwDdZQT20Z52bxTo7DVjqqbARD8wMVNH3vbba8dlw0ZYQoMCQ==" sparkle:length="436">https://umete.jp/Umete-0.6.3-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="oml2BQdzVtU/Pyw5OOIG+aCAE8f7Z0lrjPwTUj3YlEbbGiQk6yNtdywv7utrbI41aJBdqLH2BrSBRE46eLobDw==" sparkle:length="555">https://umete.jp/Umete-0.6.3-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.3/Umete-0.6.3-macOS.dmg" length="25771195" type="application/octet-stream" sparkle:edSignature="qY1frPJJx5qAVlPowZI1iy6mvu/Mbe/rMq69KZaNCUFJQgHlfrbSln9/W6MJoPz1kSxtDMBXPXGPfbunF9DBAQ=="/>
+        </item>
+        <item>
             <title>0.6.2</title>
             <pubDate>Fri, 25 Dec 2026 13:33:11 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -216,6 +232,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 3MDZWrNLF8nVSfnv7DVNHgv/82LPAwnUgY/HgjyTIvmTcyVdvgF0b51SY1+w+FKu3pstibq18d1Mx8pZpML4BA==
-length: 20677
+edSignature: 52KO3TX+b208b/48eSJHoIbSVO6Hr/whEY6ZicQAO8wwb6j/T2TRqJEPQvahaPykyWanIiv5HiC5DLYnGosTAQ==
+length: 22212
 -->

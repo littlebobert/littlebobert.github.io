@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.6.2</title>
+            <pubDate>Sat, 26 Dec 2026 18:23:27 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>126</sparkle:version>
+            <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[The setup steps for Full Disk Access now match what macOS 27.3 asks for.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.6.2/Karui-1.6.2-mac.zip" length="19047024" type="application/octet-stream" sparkle:edSignature="a3eLOkulcr7g7yrbnV1QCzHwf7+7b5lsvwXGEdZAGDwwbRrt5yP4w5Rf2tmadU+yrTWFZEC7UV68rjjsWp6NBQ=="/>
+        </item>
+        <item>
             <title>1.6.1</title>
             <pubDate>Fri, 25 Dec 2026 19:14:15 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -26,18 +38,6 @@
             <description sparkle:format="markdown"><![CDATA[- For Daily Picks, coming to Karui on your iPhone in 1.3.9: this Mac can leave out events and stories you’ve already opened in Safari. Turn it on in Settings → iPhone.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.6.0/Karui-1.6.0-mac.zip" length="19036235" type="application/octet-stream" sparkle:edSignature="hogoY3xy55fkEkO6sQXDD1xntquL1sldKyltBinNcqc967+OwVgpRbHOPUyaXjWtH56/c1oBsFi3jovmIgj2BA=="/>
-        </item>
-        <item>
-            <title>1.5.3</title>
-            <pubDate>Tue, 22 Dec 2026 06:42:08 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>123</sparkle:version>
-            <sparkle:shortVersionString>1.5.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Karui Private Cloud uses Tinfoil's latest SDK, so it keeps working when Tinfoil moves to its new attestation on January 16.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.5.3/Karui-1.5.3-mac.zip" length="18865955" type="application/octet-stream" sparkle:edSignature="0Mb9AscOTiObvM1Sc8wes2bTU9IpcCt9DC3hBHh/6mxZWtCFNgpp3Z0TCbOsusMFit7RPH5xYD9fN991j+rfCQ=="/>
         </item>
     </channel>
 </rss>

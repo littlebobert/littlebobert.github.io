@@ -37,6 +37,9 @@ const assetFiles = [
   'umete-assist-trains.jpg',
   'umete-assist-shelf.mp4',
   'umete-assist-shelf.jpg',
+  // Link previews for the Umete Assist page (build-umete-assist-social.mjs).
+  'umete-assist-social.png',
+  'umete-assist-social-ja.png',
   // The maker's photo no page shows any more, kept for copies of the pages still in caches.
   'karui-developer.jpg',
   // The maker's name seal, shared with Karui's page.
@@ -47,6 +50,7 @@ const assetFiles = [
 // site moved to umete.jp.
 const pages = [
   ['ume.html', ['index.html', 'ume.html']],
+  ['ume-assist.html', ['assist.html', 'assist/index.html']],
   ['ume-privacy.html', ['privacy.html', 'privacy/index.html']],
   ['ume-support.html', ['support.html', 'support/index.html']],
   ['ume-changelog.html', ['changelog.html', 'changelog/index.html']],
@@ -68,7 +72,7 @@ export function createDeployedPage(source) {
     .replaceAll('srcset="assets/', 'srcset="/assets/')
     .replaceAll('poster="assets/', 'poster="/assets/')
     .replaceAll('href="ume.html"', 'href="/"')
-    .replaceAll('href="ume.html#assist"', 'href="/#assist"')
+    .replaceAll('href="ume-assist.html"', 'href="/assist"')
     .replaceAll('href="ume-privacy.html"', 'href="/privacy"')
     .replaceAll('href="ume-support.html"', 'href="/support"')
     .replaceAll('href="ume-changelog.html"', 'href="/changelog"')
@@ -171,10 +175,17 @@ function withJapaneseLinks(html) {
     (localizedRoutes.has(route) ? `href="${japanesePath(route)}${hash}"` : link));
 }
 
+// A Mac release updates the download link in ume.html alone, so other pages take theirs
+// from it.
+const downloadLink = /(<a\b[^>]*\bdata-ume-download\b[^>]*\bhref=")([^"]*)(")/g;
+const currentDownload = [...(await readFile(path.join(rootDirectory, 'ume.html'), 'utf8')).matchAll(downloadLink)][0]?.[2];
+if (!currentDownload) throw new Error('No data-ume-download link in ume.html');
+const withCurrentDownload = (html) => html.replace(downloadLink, (_, start, _old, end) => `${start}${currentDownload}${end}`);
+
 await Promise.all(
   pages.map(async ([source, outputs]) => {
     const route = routeOf(outputs);
-    const deployed = createDeployedPage(await readFile(path.join(rootDirectory, source), 'utf8'));
+    const deployed = withCurrentDownload(createDeployedPage(await readFile(path.join(rootDirectory, source), 'utf8')));
     const english = withLanguageVersions(deployed, route, 'en');
     const japanese = withLanguageVersions(withJapaneseLinks(translateToJapanese(deployed)), route, 'ja');
     const japaneseOutputs = route ? [`ja/${route}.html`, `ja/${route}/index.html`] : ['ja.html', 'ja/index.html'];
@@ -198,7 +209,7 @@ await writeFile(
   path.join(outputDirectory, '404.html'),
   createDeployedPage(await readFile(path.join(rootDirectory, 'umete-404.html'), 'utf8')),
 );
-const sitemapRoutes = ['', 'specs', 'privacy', 'support', 'changelog', 'technotes', 'technotes/un001', 'technotes/un002', 'acknowledgements'];
+const sitemapRoutes = ['', 'assist', 'specs', 'privacy', 'support', 'changelog', 'technotes', 'technotes/un001', 'technotes/un002', 'acknowledgements'];
 const sitemapPaths = sitemapRoutes.flatMap((route) => [englishPath(route), japanesePath(route)]);
 await Promise.all(
   sitemapPaths.map((pagePath) => readFile(path.join(outputDirectory, pagePath, 'index.html'))),

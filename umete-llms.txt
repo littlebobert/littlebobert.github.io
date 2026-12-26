@@ -7,7 +7,8 @@
 - Fills text fields, text areas, menus, checkboxes, radio buttons, date fields (including split day/month/year), and ARIA comboboxes.
 - Saves addresses and contacts (doctors, emergency contacts) as structured entries and fills each part into the matching field.
 - Matches fields on the device using labels, accessible names, placeholders, names, ids, autocomplete hints, legends, headings, and table headers.
-- For fields it can't match, asks an AI which saved answer fits: Umete (free, default, no API key, 60 requests per device per day) or the user's own OpenAI or Anthropic key.
+- For fields it can't match, asks an AI which saved answer fits: Umete (free, default, no API key, 60 requests per device per day) or the user's own OpenAI or Anthropic key. Umete (free) uses OpenAI's Decisions API.
+- Umete Assist: say what you need, and "Do it for me" taps and types through a website in the user's own Safari, or "Guide me" shows what to press next, including on sites in another language. The user enters passwords and codes, and it asks before anything final. Its AI is DeepSeek V4.1 Flash in a secure enclave run by Tinfoil.
 - Syncs answers between devices through the user's iCloud, encrypted before upload.
 - Optional toolbar badge on pages it can fill, checked on the device.
 - Never reads or fills passwords, card numbers, security codes, secrets, tokens, or Social Security numbers.
@@ -18,11 +19,12 @@ Tested on 220 saved checkout and sign-up forms from Chromium's and Firefox's aut
 
 ## Privacy
 
-No account, no ads, no analytics. Saved answers are encrypted with AES-GCM; the key is in the Apple Keychain (iCloud Keychain when sync is on). AI matching receives only field descriptions and the labels of saved answers, never saved values, values in the form, addresses, or the page's address or title.
+No account, no ads, no analytics. Saved answers are encrypted with AES-GCM; the key is in the Apple Keychain (iCloud Keychain when sync is on). AI matching receives only field descriptions and the labels of saved answers, never saved values, values in the form, addresses, or the page's address or title. Umete Assist, while it is on, sends the request and each page's title, site, visible text, and control names, encrypted to the Tinfoil enclave so that neither Umete nor Tinfoil can read them; never saved answers, passwords, or what the user types.
 
 ## Pages
 
 - [Home](https://umete.jp/)
+- [Umete Assist](https://umete.jp/assist): what it does, what it leaves to you, and its privacy.
 - [Tech Specs](https://umete.jp/specs): how matching, AI matching, encryption, and sync work.
 - [Privacy Policy](https://umete.jp/privacy)
 - [Support](https://umete.jp/support)

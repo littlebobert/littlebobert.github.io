@@ -27,7 +27,7 @@ No account, no ads, no analytics. Saved answers are encrypted with AES-GCM; the 
 - [Privacy Policy](https://umete.jp/privacy)
 - [Support](https://umete.jp/support)
 - [Changelog](https://umete.jp/changelog)
-- [Technical Notes](https://umete.jp/technotes): including UN001, how Umete's form matching is tested and how it does.
+- [Technical Notes](https://umete.jp/technotes): UN001, how Umete's form matching is tested and how it does, and UN002, Umete Assist's private open model against Claude Opus 5.6 and GPT-6 Astra on live web tasks (50 of 56 each).
 - [Acknowledgements](https://umete.jp/acknowledgements)
 - [Source code](https://github.com/littlebobert/umete)
 

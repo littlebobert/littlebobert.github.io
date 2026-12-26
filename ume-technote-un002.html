@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>UN002: A Private Open Model Matched Frontier Closed Models on Web Tasks at a 15th of the Cost</title>
+  <link href="sasu-common.css?v=5" rel="stylesheet">
+  <link href="umete-animated-icon.css?v=2" rel="stylesheet">
+  <link rel="icon" href="assets/umete-glass-favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="assets/umete-glass-icon.png?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body.sasu-site { background: #fff; }
+    .sasu-page { padding-top: 8pt; padding-bottom: 24pt; }
+    .umete-breadcrumbs { color: #666; margin: 2pt 0 12pt; }
+    .umete-breadcrumbs a { color: #666; }
+    .umete-breadcrumb-separator { margin: 0 5pt; color: #999; }
+    .umete-section { padding: 6pt 0 5pt; }
+    .umete-section p { margin: 0; }
+    .umete-section p + p, .umete-section ul + p, .umete-section ol + p, .umete-section table + p { margin-top: 7pt; }
+    .umete-section p + ul, .umete-section p + ol { margin-top: 6pt; }
+    .umete-section ul, .umete-section ol { margin-top: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 2pt; padding-left: 20pt; }
+    .umete-section li + li { margin-top: 3pt; }
+    .umete-section h2 { margin: 6pt 0 4pt; }
+    .umete-section h3 { margin: 8pt 0 3pt; }
+    .umete-section h2 + h3 { margin-top: 0; }
+    .umete-section h2 + ul, .umete-section h2 + ol { margin-top: 0; }
+    .umete-table { border-collapse: collapse; width: 100%; margin: 4pt 0; }
+    .umete-table th, .umete-table td { border-bottom: 1px solid #e3e1da; padding: 5pt 6pt 5pt 0; text-align: left; vertical-align: top; }
+    .umete-table th { color: #555; font-weight: 600; }
+    .umete-table td:first-child, .umete-table th:first-child { padding-right: 14pt; }
+    .umete-table td + td, .umete-table th + th { white-space: nowrap; }
+    .umete-table-note { color: #555; font-size: 0.85em; margin-top: 3pt !important; }
+    .umete-note-meta { color: #555; font-size: 0.9em; }
+    .umete-revision-date { font-weight: 600; }
+    .umete-footer { padding: 10pt 0 8pt; color: #555; text-align: center; }
+    .umete-footer p { margin: 4pt 0; }
+    .footer-links .footer-separator { margin: 0 6pt; color: #777; }
+    /* Keep two-word links like Tech Specs whole; the row wraps at the <wbr> after each separator. */
+    .footer-links a { white-space: nowrap; }
+    @media (max-width: 560px) { .sasu-page { padding-top: 4pt; padding-bottom: 36pt; } }
+  </style>
+  <link rel="canonical" href="https://umete.jp/technotes/un002">
+  <meta name="description" content="DeepSeek V4.1 Flash in a secure enclave, Claude Opus 5.6 and GPT-6 Astra each finished 50 of 56 runs on live websites with Umete Assist." data-label-en="DeepSeek V4.1 Flash in a secure enclave, Claude Opus 5.6 and GPT-6 Astra each finished 50 of 56 runs on live websites with Umete Assist." data-label-ja="Umeteアシストを使った実際のWebサイトでのテストで、セキュアエンクレーブ内のDeepSeek V4.1 Flash、Claude Opus 5.6、GPT-6 Astraが、いずれも56回中50回成功しました。">
+  <meta property="og:title" content="UN002: A Private Open Model Matched Frontier Closed Models on Web Tasks at a 15th of the Cost" data-label-en="UN002: A Private Open Model Matched Frontier Closed Models on Web Tasks at a 15th of the Cost" data-label-ja="UN002：プライベートなオープンモデルが、最先端のクローズドモデルと同じ成績を15分の1のコストで達成">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-26">
+  <meta property="og:url" content="https://umete.jp/technotes/un002">
+  <meta property="og:site_name" content="Umete">
+  <meta property="og:description" content="DeepSeek V4.1 Flash in a secure enclave, Claude Opus 5.6 and GPT-6 Astra each finished 50 of 56 runs on live websites with Umete Assist." data-label-en="DeepSeek V4.1 Flash in a secure enclave, Claude Opus 5.6 and GPT-6 Astra each finished 50 of 56 runs on live websites with Umete Assist." data-label-ja="Umeteアシストを使った実際のWebサイトでのテストで、セキュアエンクレーブ内のDeepSeek V4.1 Flash、Claude Opus 5.6、GPT-6 Astraが、いずれも56回中50回成功しました。">
+  <meta property="og:image" content="https://umete.jp/assets/umete-social.png?v=7">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="sasu-site">
+  <main class="sasu-page">
+    <div class="language-switcher"><button class="language-switch" type="button" aria-label="日本語に切り替える">日本語</button></div>
+    <nav class="umete-breadcrumbs" aria-label="Breadcrumb"><a href="ume.html">Umete</a><span class="umete-breadcrumb-separator" aria-hidden="true">›</span><a href="ume-technotes.html" data-label-en="Technical Notes" data-label-ja="技術ノート">Technical Notes</a><span class="umete-breadcrumb-separator" aria-hidden="true">›</span><span aria-current="page">UN002</span></nav>
+    <section class="sasu-hero">
+      <div class="sasu-hero-header">
+        <a href="ume.html"><span class="ume-icon"><span class="ume-icon-shape"><picture><source srcset="assets/umete-icon-sketch-first.jpg?v=6" media="(prefers-reduced-motion: no-preference)"><img src="assets/umete-icon-sketch.jpg?v=6" alt="Umete app icon, a glass plum" data-alt-en="Umete app icon, a glass plum" data-alt-ja="ガラスの梅の実のUmeteアプリアイコン" width="64" height="64"></picture><video src="assets/umete-icon-sketch.mp4?v=6" muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video></span></span></a>
+        <div><h1 data-label-en="UN002: A Private Open Model Matched Frontier Closed Models on Web Tasks at a 15th of the Cost" data-label-ja="UN002：プライベートなオープンモデルが、最先端のクローズドモデルと同じ成績を15分の1のコストで達成">UN002: A Private Open Model Matched Frontier Closed Models on Web Tasks at a 15th of the Cost</h1><div class="sasu-subtitle">Umete</div></div>
+      </div>
+    </section>
+    <section class="umete-section">
+      <p data-label-en="DeepSeek V4.1 Flash in a secure enclave, Claude Opus 5.6 and GPT-6 Astra each finished 50 of 56 runs on live websites with Umete Assist." data-label-ja="Umeteアシストを使った実際のWebサイトでのテストで、セキュアエンクレーブ内のDeepSeek V4.1 Flash、Claude Opus 5.6、GPT-6 Astraが、いずれも56回中50回成功しました。">DeepSeek V4.1 Flash in a secure enclave, Claude Opus 5.6 and GPT-6 Astra each finished 50 of 56 runs on live websites with Umete Assist.</p>
+      <p class="umete-note-meta" data-label-en="December 26, 2026 · Umete 0.6.4 · 28 tasks, twice per model" data-label-ja="2026年12月26日 · Umete 0.6.4 · 28のタスクを各モデルで2回">December 26, 2026 · Umete 0.6.4 · 28 tasks, twice per model</p>
+    </section>
+    <section class="umete-section">
+      <h2 data-label-en="Overview" data-label-ja="概要">Overview</h2>
+      <p><a href="ume.html#assist" data-label-en="Umete Assist" data-label-ja="Umeteアシスト">Umete Assist</a><span data-label-en=" navigates foreign-language or difficult-to-use websites for you in Safari. An AI model reads each page and picks the next step. Umete uses an open model, DeepSeek V4.1 Flash, that runs in " data-label-ja="は、外国語のサイトや使いにくいサイトを、Safariであなたの代わりに操作します。AIモデルが各ページを読み、次の操作を選びます。Umeteが使っているのは、"> navigates foreign-language or difficult-to-use websites for you in Safari. An AI model reads each page and picks the next step. Umete uses an open model, DeepSeek V4.1 Flash, that runs in </span><a href="https://tinfoil.sh/">Tinfoil</a><span data-label-en="’s secure enclave, designed so that neither I nor Tinfoil can read your pages. I wanted to know how much quality that privacy costs." data-label-ja="のセキュアエンクレーブで動くオープンモデル、DeepSeek V4.1 Flashです。私もTinfoilも、ページの内容を読み取れない設計です。このプライバシーのために、どれだけ品質が犠牲になるのかを調べました。">’s secure enclave, designed so that neither I nor Tinfoil can read your pages. I wanted to know how much quality that privacy costs.</span></p>
+    </section>
+    <section class="umete-section">
+      <h2 data-label-en="The test" data-label-ja="テストの方法">The test</h2>
+      <p data-label-en="28 searches on live sites, all asked in English: 14 on Japanese sites and 14 on English ones, 7 of them based on the WebVoyager benchmark. For example, “Find trains from Shinjuku to Kamakura” or “Find beginner courses about machine learning.”" data-label-ja="実際のサイトでの28件の検索を、すべて英語で依頼しました。日本語サイトが14件、英語サイトが14件で、うち7件はWebVoyagerベンチマークをもとにしています。たとえば「新宿から鎌倉までの電車を探して」「初心者向けの機械学習コースを探して」といった依頼です。">28 searches on live sites, all asked in English: 14 on Japanese sites and 14 on English ones, 7 of them based on the WebVoyager benchmark. For example, “Find trains from Shinjuku to Kamakura” or “Find beginner courses about machine learning.”</p>
+      <p data-label-en="Each ran through Umete’s own page-reading code and safety rules, in the engine behind Safari. Only the model changed. A script checked whether the last page was the right one, and nothing was booked, bought or sent." data-label-ja="どれもUmete自身のページ読み取りコードと安全ルールを使い、Safariと同じエンジンで実行しました。変えたのはモデルだけです。最後のページが正しいかどうかはスクリプトで判定し、予約、購入、送信は一切していません。">Each ran through Umete’s own page-reading code and safety rules, in the engine behind Safari. Only the model changed. A script checked whether the last page was the right one, and nothing was booked, bought or sent.</p>
+    </section>
+    <section class="umete-section">
+      <h2 data-label-en="Results" data-label-ja="結果">Results</h2>
+      <table class="umete-table"><thead><tr><th></th><th data-label-en="Finished" data-label-ja="成功">Finished</th><th data-label-en="Wait" data-label-ja="待ち時間">Wait</th><th data-label-en="Cost" data-label-ja="費用">Cost</th></tr></thead><tbody>
+        <tr><td data-label-en="DeepSeek V4.1 Flash, private" data-label-ja="DeepSeek V4.1 Flash">DeepSeek V4.1 Flash, private</td><td>50 / 56</td><td>0.8 s</td><td>$0.009</td></tr>
+        <tr><td>Claude Opus 5.6</td><td>50 / 56</td><td>2.0 s</td><td>$0.14</td></tr>
+        <tr><td>GPT-6 Astra</td><td>50 / 56</td><td>2.3 s</td><td>$0.24</td></tr>
+      </tbody></table>
+      <p class="umete-table-note" data-label-en="Average wait per page and cost per task." data-label-ja="待ち時間は1ページあたり、費用は1タスクあたりの平均です。">Average wait per page and cost per task.</p>
+      <p data-label-en="20 of the 28 tasks worked every time on all three models. Of the 18 failures:" data-label-ja="28件のうち20件は、3つのモデルすべてで毎回成功しました。失敗した18回の内訳は次のとおりです。">20 of the 28 tasks worked every time on all three models. Of the 18 failures:</p>
+      <ul>
+        <li data-label-en="5 were Rakuten Travel, mostly because Umete can’t recognize its guest picker as a button. Only one run, GPT’s, found a way around it." data-label-ja="5回は楽天トラベルでした。おもな原因は、Umeteが宿泊人数の選択欄をボタンとして認識できないことです。別の方法で成功したのは、GPTの1回だけです。">5 were Rakuten Travel, mostly because Umete can’t recognize its guest picker as a button. Only one run, GPT’s, found a way around it.</li>
+        <li data-label-en="3 were the sites turning the test away: GitHub limiting requests, once each for Claude and GPT, and Open Library asking Claude to prove it’s human." data-label-ja="3回は、サイト側がテストを受け付けませんでした。GitHubのアクセス制限がClaudeとGPTで1回ずつ、Open Libraryの人間かどうかの確認がClaudeで1回です。">3 were the sites turning the test away: GitHub limiting requests, once each for Claude and GPT, and Open Library asking Claude to prove it’s human.</li>
+        <li data-label-en="2 of DeepSeek’s were a bug in Umete: it didn’t recognize IKEA’s “white93” filter, a color and a count run together, as white." data-label-ja="DeepSeekの2回は、Umeteの不具合でした。色と件数がつながったIKEAの「white93」という絞り込みを、白と認識できませんでした。">2 of DeepSeek’s were a bug in Umete: it didn’t recognize IKEA’s “white93” filter, a color and a count run together, as white.</li>
+        <li data-label-en="The other 8 were assorted: 2 for DeepSeek, 2 for Claude and 4 for GPT." data-label-ja="残りの8回の原因はさまざまで、DeepSeekが2回、Claudeが2回、GPTが4回です。">The other 8 were assorted: 2 for DeepSeek, 2 for Claude and 4 for GPT.</li>
+      </ul>
+      <p data-label-en="So Umete is staying with the private model. The next gains should come from how Umete reads pages, not from a bigger model." data-label-ja="そのため、Umeteは今後もプライベートなモデルを使います。次に改善すべきなのは、モデルの大きさではなく、Umeteのページの読み取り方です。">So Umete is staying with the private model. The next gains should come from how Umete reads pages, not from a bigger model.</p>
+    </section>
+    <section class="umete-section">
+      <h2 data-label-en="Limits" data-label-ja="限界">Limits</h2>
+      <ul>
+        <li data-label-en="56 runs each is a small sample. It shows the models are close, not that they’re equal." data-label-ja="各モデル56回は小さなサンプルです。成績が近いことはわかりますが、同等だとまでは言えません。">56 runs each is a small sample. It shows the models are close, not that they’re equal.</li>
+        <li data-label-en="I chose the tasks, and I fixed Umete while testing them with DeepSeek, which may favor it." data-label-ja="タスクは私が選び、DeepSeekで試しながらUmeteを修正しました。そのため、DeepSeekに有利な可能性があります。">I chose the tasks, and I fixed Umete while testing them with DeepSeek, which may favor it.</li>
+        <li data-label-en="These are searches and filters at desktop size. Longer or more open-ended tasks could separate the models more." data-label-ja="デスクトップサイズでの検索と絞り込みだけです。もっと長いタスクや自由度の高いタスクでは、差が開くかもしれません。">These are searches and filters at desktop size. Longer or more open-ended tasks could separate the models more.</li>
+        <li data-label-en="Claude and GPT ran at medium effort, and DeepSeek with reasoning off, as in Umete. Costs are from list prices, and setting up prompt caching for Claude would lower its cost." data-label-ja="ClaudeとGPTのeffortはmedium、DeepSeekはUmeteと同じく推論オフです。費用は公開価格から計算しました。Claudeでプロンプトキャッシュを設定すれば、費用は下がります。">Claude and GPT ran at medium effort, and DeepSeek with reasoning off, as in Umete. Costs are from list prices, and setting up prompt caching for Claude would lower its cost.</li>
+        <li data-label-en="The test called Tinfoil directly. In Umete, requests also pass, still encrypted, through my server, which adds a little time." data-label-ja="テストではTinfoilを直接呼び出しました。Umeteでは、リクエストが暗号化されたまま私のサーバーも経由するため、少し時間が加わります。">The test called Tinfoil directly. In Umete, requests also pass, still encrypted, through my server, which adds a little time.</li>
+      </ul>
+    </section>
+    <section class="umete-section">
+      <p><a href="ume-technotes.html" data-label-en="← All Technical Notes" data-label-ja="← 技術ノート一覧">← All Technical Notes</a></p>
+    </section>
+    <footer class="umete-footer"><p class="footer-links"><a href="ume.html" data-label-en="Home" data-label-ja="ホーム">Home</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="ume-changelog.html" data-label-en="Changelog" data-label-ja="変更履歴">Changelog</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="ume-privacy.html" data-label-en="Privacy" data-label-ja="プライバシー">Privacy</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="ume-support.html" data-label-en="Support" data-label-ja="サポート">Support</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="ume-specs.html" data-label-en="Tech Specs" data-label-ja="技術仕様">Tech Specs</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="ume-technotes.html" data-label-en="Tech Notes" data-label-ja="技術ノート">Tech Notes</a><span class="footer-separator" aria-hidden="true">|</span><wbr><a href="ume-acknowledgements.html" data-label-en="Acknowledgements" data-label-ja="謝辞">Acknowledgements</a></p><p><span data-label-en="Designed by " data-label-ja="東京の個人開発者 ">Designed by </span><a href="https://onemorething.tokyo">Justin Garcia</a><span data-label-en=" in Tokyo" data-label-ja=" 作"> in Tokyo</span></p></footer>
+  </main>
+  <script src="umete-animated-icon.js?v=1"></script>
+  <script src="umete-language.js?v=2"></script>
+</body>
+</html>

@@ -52,6 +52,7 @@ const pages = [
   ['ume-acknowledgements.html', ['acknowledgements.html', 'acknowledgements/index.html']],
   ['ume-technotes.html', ['technotes.html', 'technotes/index.html']],
   ['ume-technote-un001.html', ['technotes/un001.html', 'technotes/un001/index.html']],
+  ['ume-technote-un002.html', ['technotes/un002.html', 'technotes/un002/index.html']],
 ];
 
 export function createDeployedPage(source) {
@@ -65,13 +66,15 @@ export function createDeployedPage(source) {
     .replaceAll('srcset="assets/', 'srcset="/assets/')
     .replaceAll('poster="assets/', 'poster="/assets/')
     .replaceAll('href="ume.html"', 'href="/"')
+    .replaceAll('href="ume.html#assist"', 'href="/#assist"')
     .replaceAll('href="ume-privacy.html"', 'href="/privacy"')
     .replaceAll('href="ume-support.html"', 'href="/support"')
     .replaceAll('href="ume-changelog.html"', 'href="/changelog"')
     .replaceAll('href="ume-specs.html"', 'href="/specs"')
     .replaceAll('href="ume-acknowledgements.html"', 'href="/acknowledgements"')
     .replaceAll('href="ume-technotes.html"', 'href="/technotes"')
-    .replaceAll('href="ume-technote-un001.html"', 'href="/technotes/un001"');
+    .replaceAll('href="ume-technote-un001.html"', 'href="/technotes/un001"')
+    .replaceAll('href="ume-technote-un002.html"', 'href="/technotes/un002"');
 }
 
 // Sparkle release notes referenced from the appcast.
@@ -193,7 +196,7 @@ await writeFile(
   path.join(outputDirectory, '404.html'),
   createDeployedPage(await readFile(path.join(rootDirectory, 'umete-404.html'), 'utf8')),
 );
-const sitemapRoutes = ['', 'specs', 'privacy', 'support', 'changelog', 'technotes', 'technotes/un001', 'acknowledgements'];
+const sitemapRoutes = ['', 'specs', 'privacy', 'support', 'changelog', 'technotes', 'technotes/un001', 'technotes/un002', 'acknowledgements'];
 const sitemapPaths = sitemapRoutes.flatMap((route) => [englishPath(route), japanesePath(route)]);
 await Promise.all(
   sitemapPaths.map((pagePath) => readFile(path.join(outputDirectory, pagePath, 'index.html'))),

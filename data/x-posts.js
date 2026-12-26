@@ -1,8 +1,33 @@
 window.X_POSTS_SNAPSHOT = {
-  "updatedAt": "2026-12-25T20:37:55.497Z",
+  "updatedAt": "2026-12-26T19:27:38.589Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
+    {
+      "id": "2136617947997307076",
+      "text": "一緒に仕事をしている日本のアーティストの手作りの名刺がかっこいい https://t.co/kTBD32YEk8",
+      "createdAt": "2026-12-26T00:19:49.000Z",
+      "url": "https://x.com/_bobertdowney/status/2136617947997307076",
+      "urls": [
+        {
+          "url": "https://t.co/kTBD32YEk8",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2136617947997307076/photo/1",
+          "displayUrl": "pic.x.com/kTBD32YEk8",
+          "start": 33,
+          "end": 56
+        }
+      ],
+      "avatar": "assets/generated/x/mine-avatar.webp",
+      "authorName": "Justin Garcia",
+      "username": "_bobertdowney",
+      "media": [
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2136617947997307076-0.webp"
+        }
+      ]
+    },
     {
       "id": "2136347616686555366",
       "text": "クリスマスのブレーキの中にwi-fiを直しました 🤓 https://t.co/2kVTHDdWgC",
@@ -321,45 +346,6 @@ window.X_POSTS_SNAPSHOT = {
           "alt": "",
           "type": "photo",
           "image": "assets/generated/x/mine-post-2128439178212016422-0.webp"
-        }
-      ]
-    },
-    {
-      "id": "2128287310785740930",
-      "text": "Apple Intelligence now has tight daily quotas, so Karui 1.3 adds Karui Cloud: OpenAI’s decision model can categorize your notifications, free up to 300 a day. It’s optional, off by default, and sent under zero-data-retention terms. https://t.co/1xQr4AiZgQ https://t.co/BPMMzajGt3 https://t.co/Msi2kdqEbY",
-      "createdAt": "2026-12-03T00:36:51.000Z",
-      "url": "https://x.com/_bobertdowney/status/2128287310785740930",
-      "urls": [
-        {
-          "url": "https://t.co/1xQr4AiZgQ",
-          "expandedUrl": "https://karui.jp/cloud",
-          "displayUrl": "karui.jp/cloud",
-          "start": 232,
-          "end": 255
-        },
-        {
-          "url": "https://t.co/BPMMzajGt3",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2128287310785740930/photo/1",
-          "displayUrl": "pic.x.com/BPMMzajGt3",
-          "start": 256,
-          "end": 279
-        },
-        {
-          "url": "https://t.co/Msi2kdqEbY",
-          "expandedUrl": "https://twitter.com/itspdfu/status/2126710709337948615",
-          "displayUrl": "x.com/itspdfu/status…",
-          "start": 280,
-          "end": 303
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": [
-        {
-          "alt": "",
-          "type": "photo",
-          "image": "assets/generated/x/mine-post-2128287310785740930-0.webp"
         }
       ]
     }

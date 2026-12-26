@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.6</title>
+            <pubDate>Sat, 26 Dec 2026 02:06:36 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>64.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Umete Assist now works when Safari is in Japanese. Before, it closed without starting.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="P3IW5wv3RWf78XZ3t7Y5kjqHgr4w1jL5NyQvOfzaKcPYpf8CAl4NaIvKnHROAgsj5rmI6c6jmbcp5+GR41JbCA==" sparkle:length="322">https://umete.jp/Umete-0.6.6-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="Vm9P7EGVcANJj/3ajzPBUk43gPBToLSy386h9iyRi4zoPVDpQPzMnvykpwGd2OWv2jnvxWZob/Sylz2V4EBsAQ==" sparkle:length="352">https://umete.jp/Umete-0.6.6-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.6/Umete-0.6.6-macOS.dmg" length="25772357" type="application/octet-stream" sparkle:edSignature="NCjsxylPAwJRkFVRv7H7ZlHTeT8PB6v4vL/Hk+h9oyPXjssWlnXn0WpE99GoLcc8FPFAXrWxhnP0JLh4+GPOAA=="/>
+        </item>
+        <item>
             <title>0.6.5</title>
             <pubDate>Sat, 26 Dec 2026 01:25:35 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -264,6 +278,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: gvtvmPo7wA3tfJ7CYGmwcFJyVkirEdWBBByxiN3X3pCWaWWuDteFp0SSMWdYR4zZ4ZJR3URJRXjZJGt2X7+CAg==
-length: 25226
+edSignature: sdIMsMiCe3Pnj6TXk21ROR3G+Bd0M2muIlDHa9Y9KvyPMxNEtIx8R3E4rvOpqvfidaDj1iVGz28cpdTTiKfnDw==
+length: 26647
 -->

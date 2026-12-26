@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.7.1</title>
+            <pubDate>Sat, 26 Dec 2026 19:08:35 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>128</sparkle:version>
+            <sparkle:shortVersionString>1.7.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[If you use Daily Picks on your iPhone, Karui now offers to leave out what you've already opened in Safari. New installs start in compact view with the preview pane showing.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.7.1/Karui-1.7.1-mac.zip" length="19084181" type="application/octet-stream" sparkle:edSignature="G4hwPtfbi2D62D6oXtIoKfjTzDMp1gI94ON03vchBBcAHEsrUoohwue54a88rqPbL94638z0rf416O5P3YCZAw=="/>
+        </item>
+        <item>
             <title>1.7.0</title>
             <pubDate>Sat, 26 Dec 2026 18:50:03 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,19 +37,6 @@
             <description sparkle:format="markdown"><![CDATA[The setup steps for Full Disk Access now match what macOS 27.3 asks for.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.6.2/Karui-1.6.2-mac.zip" length="19047024" type="application/octet-stream" sparkle:edSignature="a3eLOkulcr7g7yrbnV1QCzHwf7+7b5lsvwXGEdZAGDwwbRrt5yP4w5Rf2tmadU+yrTWFZEC7UV68rjjsWp6NBQ=="/>
-        </item>
-        <item>
-            <title>1.6.1</title>
-            <pubDate>Fri, 25 Dec 2026 19:14:15 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>125</sparkle:version>
-            <sparkle:shortVersionString>1.6.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Reading a notification on your Mac no longer leaves a “Notifications from while you were at your Mac” alert on your iPhone.
-- Karui now checks its iCloud connection each time it opens, so changes made on your iPhone reach your Mac sooner.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.6.1/Karui-1.6.1-mac.zip" length="19046578" type="application/octet-stream" sparkle:edSignature="qZN9ohgB57L7D234VaTYbE0vmpdG0sYjyrTScwkDC/K1gsAWqeafr8MwHDR7fWPkbKdZCQGaIHcQJAOI2EfoDg=="/>
         </item>
     </channel>
 </rss>

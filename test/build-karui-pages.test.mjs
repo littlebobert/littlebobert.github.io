@@ -394,12 +394,12 @@ test('links every language version with hreflang, its own canonical URL, and the
 test('builds the guides in English and Japanese, linked from every page footer', async () => {
   for (const [route, title, japaneseTitle] of [
     ['guides/unwanted-notifications', 'How to Stop Unwanted Notifications on iPhone', 'iPhoneの迷惑通知を止める方法'],
-    ['guides/unsent-messages', 'How to See Unsent Messages on iPhone', 'iPhoneで送信取り消しされたメッセージを見る方法'],
+    ['guides/unsent-messages', 'How to See Unsent Messages on iPhone (iOS 27)', 'iPhoneで送信取り消しされたメッセージを見る方法（iOS 27）'],
     ['guides/notification-history', 'How to See Your Notification History on iPhone', 'iPhoneで通知の履歴を見る方法'],
   ]) {
     const english = await readOutputFile(`${route}/index.html`);
     const japanese = await readOutputFile(`ja/${route}/index.html`);
-    assert.match(english, new RegExp(`<h1[^>]*>${title}</h1>`));
+    assert.match(english, new RegExp(`<h1[^>]*>${title.replace(/[()]/g, '\\$&')}</h1>`));
     assert.match(japanese, new RegExp(`<title>${japaneseTitle}</title>`));
     assert.match(japanese, new RegExp(`<h1[^>]*>${japaneseTitle}</h1>`));
     assert.match(english, /href="https:\/\/apps\.apple\.com\/app\/karui-notifications\/id6814134614"/);

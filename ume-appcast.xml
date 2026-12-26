@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Ume</title>
         <item>
+            <title>0.6.7</title>
+            <pubDate>Sat, 26 Dec 2026 02:38:00 +0000</pubDate>
+            <link>https://umete.jp/</link>
+            <sparkle:fullReleaseNotesLink>https://umete.jp/changelog</sparkle:fullReleaseNotesLink>
+            <sparkle:version>65.1</sparkle:version>
+            <sparkle:shortVersionString>0.6.7</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Umete Assist now searches in the website's language when you ask in another one. Before, it sometimes typed your own words and found nothing.
+]]></description>
+            <sparkle:releaseNotesLink xml:lang="en" sparkle:edSignature="fiEdJaT7WMB9fLJJIMo9Cpfsm2l1hxeNzUEiy4puURyft3BGGX4+UGgbLe7gtKQJnIHxHTx2TJR3Guz0AkyFCA==" sparkle:length="377">https://umete.jp/Umete-0.6.7-macOS.en.md</sparkle:releaseNotesLink>
+            <sparkle:releaseNotesLink xml:lang="ja" sparkle:edSignature="U9MQUNb08lhtDWf3tZHDbEP+q+YdEwWNe/12PiyTr/JxweVA40xzoOppfAXrZAJRt6T9LAv/N1gByWfny4/fAg==" sparkle:length="469">https://umete.jp/Umete-0.6.7-macOS.ja.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/littlebobert/umete/releases/download/v0.6.7/Umete-0.6.7-macOS.dmg" length="25773157" type="application/octet-stream" sparkle:edSignature="/J6k1exdJTaYOf2XxhzcRKiDTMYaIe1aZnYHyJrRo9cW0MbCIwpllkns260WzAEAiFAXVEQVO/1kH1VCCDBrBg=="/>
+        </item>
+        <item>
             <title>0.6.6</title>
             <pubDate>Sat, 26 Dec 2026 02:06:36 +0000</pubDate>
             <link>https://umete.jp/</link>
@@ -278,6 +292,6 @@ Passports: save one in Settings and Umete fills its number, dates, and nationali
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: sdIMsMiCe3Pnj6TXk21ROR3G+Bd0M2muIlDHa9Y9KvyPMxNEtIx8R3E4rvOpqvfidaDj1iVGz28cpdTTiKfnDw==
-length: 26647
+edSignature: 7oQzpLqir4J9HdXqro/OpBdmvNUONoOoqveDyNIOQKgmKodGtY05Rx/kDzpWklRf9PAer/pVJ4V7JStRAQWoBQ==
+length: 28123
 -->

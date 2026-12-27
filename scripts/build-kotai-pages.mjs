@@ -10,7 +10,6 @@ const siteFiles = [
   'product-click-tracking.js',
   'kotai-appcast.xml',
   'kotai.html',
-  'favicon.ico',
   'sasu-common.css',
 ];
 
@@ -27,6 +26,12 @@ await cp(
   path.join(rootDirectory, 'assets'),
   path.join(outputDirectory, 'assets'),
   { recursive: true },
+);
+
+// The one at the root is Karui's bell, for onemorething.tokyo and karui.jp.
+await cp(
+  path.join(rootDirectory, 'assets/kotai-favicon.ico'),
+  path.join(outputDirectory, 'favicon.ico'),
 );
 
 await cp(

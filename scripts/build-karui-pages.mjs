@@ -122,6 +122,8 @@ await Promise.all(
 );
 
 // Served at karui.jp/llms.txt for AI agents; the portfolio has its own llms.txt.
+// Browsers and search engines also ask for this one by name.
+await cp(path.join(rootDirectory, 'favicon.ico'), path.join(outputDirectory, 'favicon.ico'));
 await cp(path.join(rootDirectory, 'karui-llms.txt'), path.join(outputDirectory, 'llms.txt'));
 
 await Promise.all(

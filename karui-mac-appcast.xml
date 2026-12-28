@@ -3,6 +3,18 @@
     <channel>
         <title>Karui</title>
         <item>
+            <title>1.7.2</title>
+            <pubDate>Mon, 28 Dec 2026 17:39:38 +0900</pubDate>
+            <link>https://karui.jp/mac</link>
+            <sparkle:version>129</sparkle:version>
+            <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[Fixed notifications sometimes staying untranslated.
+]]></description>
+            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.7.2/Karui-1.7.2-mac.zip" length="19099074" type="application/octet-stream" sparkle:edSignature="N09y0d8G87n8a1+vRQFFgG+ZfCisP8CqZ2E/aQrxIYgS9L11L9aUixC6Jy4Rd9su2YalZ2+7RhfG831OnQS2Aw=="/>
+        </item>
+        <item>
             <title>1.7.1</title>
             <pubDate>Sat, 26 Dec 2026 19:08:35 +0900</pubDate>
             <link>https://karui.jp/mac</link>
@@ -25,18 +37,6 @@
             <description sparkle:format="markdown"><![CDATA[On macOS 27.3 or later, Karui no longer needs Full Disk Access. You allow only the folders it reads, with a click for each. If you've already turned on Full Disk Access, everything keeps working.
 ]]></description>
             <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.7.0/Karui-1.7.0-mac.zip" length="19079351" type="application/octet-stream" sparkle:edSignature="tyCItf3cOuPIGomgdqUqIZUupvHLEuKlpZDWa7N4aWKb4BXmQSbq+8sIoWAubino8GOIVrY04Lu57GMJrbvBDA=="/>
-        </item>
-        <item>
-            <title>1.6.2</title>
-            <pubDate>Sat, 26 Dec 2026 18:23:27 +0900</pubDate>
-            <link>https://karui.jp/mac</link>
-            <sparkle:version>126</sparkle:version>
-            <sparkle:shortVersionString>1.6.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[The setup steps for Full Disk Access now match what macOS 27.3 asks for.
-]]></description>
-            <enclosure url="https://github.com/littlebobert/karui-mac/releases/download/1.6.2/Karui-1.6.2-mac.zip" length="19047024" type="application/octet-stream" sparkle:edSignature="a3eLOkulcr7g7yrbnV1QCzHwf7+7b5lsvwXGEdZAGDwwbRrt5yP4w5Rf2tmadU+yrTWFZEC7UV68rjjsWp6NBQ=="/>
         </item>
     </channel>
 </rss>

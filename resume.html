@@ -28,6 +28,15 @@
     html[data-pdf-mode="true"] body.resume-page a:visited {
       color: #0000ee;
     }
+
+    /* The summary's paragraphs sit half a line apart. */
+    body.resume-page .intro p {
+      margin: 0;
+    }
+
+    body.resume-page .intro p + p {
+      margin-top: 0.75em;
+    }
   </style>
   <title>Justin Garcia, mobile software engineer at ElevenLabs</title>
   <link rel="icon" href="assets/karui-bell-favicon.png?v=1" type="image/png">
@@ -58,7 +67,7 @@
     "@id": "https://onemorething.tokyo/resume.html#profile",
     "url": "https://onemorething.tokyo/resume.html",
     "name": "Justin Garcia — Resume",
-    "dateModified": "2026-12-22",
+    "dateModified": "2026-12-28",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://onemorething.tokyo/#justin-garcia",
@@ -115,8 +124,8 @@
     </header>
     <div
       class="intro"
-      data-label-ja="Kotobaの買収により、ElevenLabsに加わったばかりです。Kotobaでは、同社のリアルタイム音声AIモデルを使ったプロダクトを開発しました。以前はAppleで9年間、Siriの初回リリース、iOSのテキスト入力、WebKitの編集エンジンに携わりました。<br><br>また、Appleプラットフォーム向けに、自分の無料アプリのデザインから開発、リリースまで手がけています。"
-    >I just joined ElevenLabs via the Kotoba acquisition. At Kotoba I built products on top of their real-time speech AI models. I previously worked for 9 years at Apple on Siri’s initial release, iOS text input and WebKit’s editing engine.<br><br>I also design, build and ship my own free apps for Apple platforms.</div>
+      data-label-ja="<p>東京のElevenLabsで働くソフトウェアエンジニアです。Kotobaの買収に伴いElevenLabsに加わりました。Kotobaでは、ZoomとGoogle Meet向けの初のボットなど、リアルタイム音声翻訳のアプリと連携機能や、研究者が1日に複数回実行する評価パイプラインを開発しました。</p><p>それ以前は、ProcoreでiOSアプリの開発に約6年間、Appleで9年間携わりました。Appleでは、Siriの初回リリースに向けたキーボードの音声入力の開発をリードし、WebKitのリッチテキスト編集エンジンのオーナーを務めました。</p><p>また、<a href='https://karui.jp/'>Karui</a>や<a href='https://umete.jp/'>Umete</a>など、自分の無料アプリのデザインから開発、リリースまで手がけています。</p>"
+    ><p>I’m a software engineer at ElevenLabs in Tokyo. I joined through the Kotoba acquisition, where I built apps and integrations for real-time speech translation, including our first Zoom and Google Meet bots, and the evaluation pipeline researchers run several times a day.</p><p>Before that I spent about six years on Procore’s iOS app and nine at Apple, where I led keyboard dictation for Siri’s first release and owned WebKit’s rich-text editing engine.</p><p>I also design, build and ship my own free apps, including <a href="https://karui.jp/">Karui</a> and <a href="https://umete.jp/">Umete</a>.</p></div>
     <section class="jobs" aria-labelledby="experience-heading">
       <h2
         class="section-title"

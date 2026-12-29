@@ -1,8 +1,45 @@
 window.X_POSTS_SNAPSHOT = {
-  "updatedAt": "2026-12-29T00:13:37.316Z",
+  "updatedAt": "2026-12-29T21:51:26.913Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
+    {
+      "id": "2137776917759864950",
+      "text": "前は毎年クリスマスに実家に帰って親に会ってた。うちの家族も日本めっちゃ好きなんだよね笑 https://t.co/zJpmNcKF8H",
+      "createdAt": "2026-12-29T05:05:09.000Z",
+      "url": "https://x.com/_bobertdowney/status/2137776917759864950",
+      "urls": [
+        {
+          "url": "https://t.co/zJpmNcKF8H",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2137776917759864950/photo/1",
+          "displayUrl": "pic.x.com/zJpmNcKF8H",
+          "start": 44,
+          "end": 67
+        },
+        {
+          "url": "https://t.co/zJpmNcKF8H",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2137776917759864950/photo/2",
+          "displayUrl": "pic.x.com/zJpmNcKF8H",
+          "start": 44,
+          "end": 67
+        }
+      ],
+      "avatar": "assets/generated/x/mine-avatar.webp",
+      "authorName": "Justin Garcia",
+      "username": "_bobertdowney",
+      "media": [
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2137776917759864950-0.webp"
+        },
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2137776917759864950-1.webp"
+        }
+      ]
+    },
     {
       "id": "2137496364175282541",
       "text": "demo https://t.co/ryHqM7rrMC",
@@ -46,43 +83,6 @@ window.X_POSTS_SNAPSHOT = {
       "authorName": "Justin Garcia",
       "username": "_bobertdowney",
       "media": []
-    },
-    {
-      "id": "2137483030596104584",
-      "text": "15 years later, hoping for a good year for speech AI.\n\n良いお年を https://t.co/8UdLlsGC37",
-      "createdAt": "2026-12-28T09:37:21.000Z",
-      "url": "https://x.com/_bobertdowney/status/2137483030596104584",
-      "urls": [
-        {
-          "url": "https://t.co/8UdLlsGC37",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2137483030596104584/photo/1",
-          "displayUrl": "pic.x.com/8UdLlsGC37",
-          "start": 61,
-          "end": 84
-        },
-        {
-          "url": "https://t.co/8UdLlsGC37",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2137483030596104584/photo/2",
-          "displayUrl": "pic.x.com/8UdLlsGC37",
-          "start": 61,
-          "end": 84
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": [
-        {
-          "alt": "A Japanese New Year's decoration on a dark door: braided straw, a red and gold paper fan, a smiling sheep for 2027, and a strip reading 謹賀新年 (Happy New Year). It hangs from a round metal badge with a microphone on it.",
-          "type": "photo",
-          "image": "assets/generated/x/mine-post-2137483030596104584-0.webp"
-        },
-        {
-          "alt": "Close-up of the badge: a silver disc with a black outline of a studio microphone, its grille half filled in purple. It’s the original Siri icon. The decoration's gold cord is looped behind it.",
-          "type": "photo",
-          "image": "assets/generated/x/mine-post-2137483030596104584-1.webp"
-        }
-      ]
     },
     {
       "id": "2136617947997307076",

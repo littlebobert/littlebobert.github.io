@@ -2598,6 +2598,11 @@ div.school {
     gap: 8px;
   }
 
+  /* "Recent Updates" is just "Recent" on a phone, so the row fits. */
+  .recent-updates-button .label-wide {
+    display: none;
+  }
+
   .stack-card {
     min-height: 0;
     padding: 14px 12px;

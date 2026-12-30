@@ -1,8 +1,57 @@
 window.X_POSTS_SNAPSHOT = {
-  "updatedAt": "2026-12-29T21:51:26.913Z",
+  "updatedAt": "2026-12-30T21:27:59.563Z",
   "username": "_bobertdowney",
   "profileUrl": "https://x.com/_bobertdowney",
   "posts": [
+    {
+      "id": "2138171592622657792",
+      "text": "良いお年を https://t.co/WHpAnZ0eBN",
+      "createdAt": "2026-12-30T07:13:27.000Z",
+      "url": "https://x.com/_bobertdowney/status/2138171592622657792",
+      "urls": [
+        {
+          "url": "https://t.co/WHpAnZ0eBN",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2138171592622657792/photo/1",
+          "displayUrl": "pic.x.com/WHpAnZ0eBN",
+          "start": 6,
+          "end": 29
+        },
+        {
+          "url": "https://t.co/WHpAnZ0eBN",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2138171592622657792/photo/2",
+          "displayUrl": "pic.x.com/WHpAnZ0eBN",
+          "start": 6,
+          "end": 29
+        },
+        {
+          "url": "https://t.co/WHpAnZ0eBN",
+          "expandedUrl": "https://x.com/_bobertdowney/status/2138171592622657792/photo/3",
+          "displayUrl": "pic.x.com/WHpAnZ0eBN",
+          "start": 6,
+          "end": 29
+        }
+      ],
+      "avatar": "assets/generated/x/mine-avatar.webp",
+      "authorName": "Justin Garcia",
+      "username": "_bobertdowney",
+      "media": [
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2138171592622657792-0.webp"
+        },
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2138171592622657792-1.webp"
+        },
+        {
+          "alt": "",
+          "type": "photo",
+          "image": "assets/generated/x/mine-post-2138171592622657792-2.webp"
+        }
+      ]
+    },
     {
       "id": "2137776917759864950",
       "text": "前は毎年クリスマスに実家に帰って親に会ってた。うちの家族も日本めっちゃ好きなんだよね笑 https://t.co/zJpmNcKF8H",
@@ -327,31 +376,6 @@ window.X_POSTS_SNAPSHOT = {
           "alt": "",
           "type": "photo",
           "image": "assets/generated/x/mine-post-2132955135190175980-2.webp"
-        }
-      ]
-    },
-    {
-      "id": "2132798048422314264",
-      "text": "日光でこの猿を見ました https://t.co/hOkSRUrt3P",
-      "createdAt": "2026-12-15T11:20:54.000Z",
-      "url": "https://x.com/_bobertdowney/status/2132798048422314264",
-      "urls": [
-        {
-          "url": "https://t.co/hOkSRUrt3P",
-          "expandedUrl": "https://x.com/_bobertdowney/status/2132798048422314264/video/1",
-          "displayUrl": "pic.x.com/hOkSRUrt3P",
-          "start": 12,
-          "end": 35
-        }
-      ],
-      "avatar": "assets/generated/x/mine-avatar.webp",
-      "authorName": "Justin Garcia",
-      "username": "_bobertdowney",
-      "media": [
-        {
-          "alt": "",
-          "type": "video",
-          "image": "assets/generated/x/mine-post-2132798048422314264-0.webp"
         }
       ]
     }
